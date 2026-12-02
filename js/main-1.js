@@ -130,6 +130,11 @@ function generateBreadcrumb() {
   const currentPath = window.location.pathname;
   const pathParts = currentPath.split('/').filter(Boolean);
 
+  // If the URL ends in index.html, leave it off: /contact/index.html is the same page as /contact/
+  if (pathParts.at(-1) === 'index.html') {
+    pathParts.pop();
+  }
+
   // Create the <ol> element that will hold breadcrumb items
   const breadcrumbList = document.createElement('ol');
   breadcrumbList.classList.add('breadcrumb');
