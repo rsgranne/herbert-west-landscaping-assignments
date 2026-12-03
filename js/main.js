@@ -278,6 +278,7 @@ setupFilterButtons('data-environment', document.querySelectorAll('.filters butto
 // ===================================================================
 
 // https://chnsa.ws/26g
+// The form must be <form name="form">, with no onsubmit or onclick: this script runs validate() for you.
 function validate() {
   // Get the values from the form fields
   var firstName = document.getElementById("first-name").value;
@@ -327,4 +328,15 @@ function validate() {
   // Show a success message
   alert("Thank you. Your form has been submitted successfully!");
   return true;
+}
+
+// Run validate() when the contact form is submitted, and stop the form if something is wrong
+// (because this script is deferred, the form is ready by the time this runs)
+const contactForm = document.querySelector('form[name="form"]');
+if (contactForm) {
+  contactForm.addEventListener('submit', (event) => {
+    if (!validate()) {
+      event.preventDefault();
+    }
+  });
 }
