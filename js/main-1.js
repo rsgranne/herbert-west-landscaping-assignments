@@ -106,6 +106,7 @@ function includeHTML(url, targetElement = null) {
 
 // https://chnsa.ws/25q
 // The page also needs <header id="header">, because the breadcrumb is added to the end of it.
+// On the home page, use <body class="no-breadcrumb">, because the home page shouldn’t have a breadcrumb.
 
 // Capitalizes the first letter of a word
 function capitalizeFirstLetter(string) {

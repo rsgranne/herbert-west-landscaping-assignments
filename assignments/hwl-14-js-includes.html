@@ -244,6 +244,16 @@ Original instructions at https://chnsa.ws/25r
 </p>
 <pre><code>&lt;header id="header"&gt;</code></pre>
 <p>
+  “Hey, Scott,” you may be asking, “what about the home page?” Good question! The home page shouldn’t have a breadcrumb, because when you’re on the home page, you’re already home: there’s no trail to follow back. Right now you’re only adding <code>breadcrumb.js</code> to <code>fertilizers.html</code>, but later in the semester every page on the site will load it, including the home page.
+</p>
+<p>
+  So that the script leaves the home page alone, add a class of <code>no-breadcrumb</code> to the <code>&lt;body&gt;</code> of the home page (the <code>index.html</code> at the top of your site, <em>not</em> the <code>index.html</code> files inside <code>products</code>, <code>services</code>, &amp; the rest), like this:
+</p>
+<pre><code>&lt;body class="no-breadcrumb"&gt;</code></pre>
+<p>
+  That class is a special signal to <code>breadcrumb.js</code> that says, “Don’t make a breadcrumb on this page.” (If you don’t believe me, look at the very end of <code>breadcrumb.js</code>: the script checks for that class before it does anything.)
+</p>
+<p>
   To start with, let&rsquo;s make this ordered list look a lot less like an ordered list. We are going to re-use the CSS we used on the social media icons in the <code>&lt;footer&gt;</code>, so put this in <code>main.css</code>:
 </p>
 <pre><code>.breadcrumb {
@@ -253,7 +263,7 @@ Original instructions at https://chnsa.ws/25r
   display: flex;
 }</code></pre>
 <p>
-  &ldquo;Hey, Scott&rdquo;, you may be asking, &ldquo;We&rsquo;re using this <code>.breadcrumb</code> class, but I don&rsquo;t see where it is in the HTML. Where is it? Huh? Huh? Where?&rdquo; First I&rsquo;m going to ask you to stop being so insistent, calm down, &amp; please back up, because you are in my space. Next, I&rsquo;ll let you know that the JavaScript is writing out the <code>&lt;ol&gt;</code> that we are styling, & part of that process is adding the class of <code>.breadcrumb</code> (if you don&rsquo;t believe me, look at line 30 of <code>breadcrumb.js</code> &amp; you will see it there).
+  &ldquo;Hey, Scott&rdquo;, you may be asking, &ldquo;We&rsquo;re using this <code>.breadcrumb</code> class, but I don&rsquo;t see where it is in the HTML. Where is it? Huh? Huh? Where?&rdquo; First I&rsquo;m going to ask you to stop being so insistent, calm down, &amp; please back up, because you are in my space. Next, I&rsquo;ll let you know that the JavaScript is writing out the <code>&lt;ol&gt;</code> that we are styling, & part of that process is adding the class of <code>.breadcrumb</code> (if you don&rsquo;t believe me, look at line 36 of <code>breadcrumb.js</code> &amp; you will see it there).
 </p>
 <p>
   With that finished, let&rsquo;s add this very complicated looking CSS:
