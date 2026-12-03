@@ -244,16 +244,6 @@ Original instructions at https://chnsa.ws/25r
 </p>
 <pre><code>&lt;header id="header"&gt;</code></pre>
 <p>
-  “Hey, Scott,” you may be asking, “what about the home page?” Good question! The home page shouldn’t have a breadcrumb, because when you’re on the home page, you’re already home: there’s no trail to follow back. Right now you’re only adding <code>breadcrumb.js</code> to <code>fertilizers.html</code>, but later in the semester every page on the site will load it, including the home page.
-</p>
-<p>
-  So that the script leaves the home page alone, add a class of <code>no-breadcrumb</code> to the <code>&lt;body&gt;</code> of the home page (the <code>index.html</code> at the top of your site, <em>not</em> the <code>index.html</code> files inside <code>products</code>, <code>services</code>, &amp; the rest), like this:
-</p>
-<pre><code>&lt;body class="no-breadcrumb"&gt;</code></pre>
-<p>
-  That class is a special signal to <code>breadcrumb.js</code> that says, “Don’t make a breadcrumb on this page.” (If you don’t believe me, look at the very end of <code>breadcrumb.js</code>: the script checks for that class before it does anything.)
-</p>
-<p>
   To start with, let&rsquo;s make this ordered list look a lot less like an ordered list. We are going to re-use the CSS we used on the social media icons in the <code>&lt;footer&gt;</code>, so put this in <code>main.css</code>:
 </p>
 <pre><code>.breadcrumb {
@@ -337,4 +327,25 @@ Original instructions at https://chnsa.ws/25r
 </p>
 <p>
   Use Live Preview to see if the breadcrumb appeared.
+</p>
+
+<!-- No breadcrumb on the home page -->
+<h3>What about the home page?</h3>
+<p>
+  Now that you’ve got a breadcrumb working, go look at the one on your home page. Notice anything? It says <code>Home</code>. That’s it. That’s all it will ever say, because you’re already on the home page! A breadcrumb shows you the trail from the home page to wherever you are now, but on the home page, there is no trail. A breadcrumb there is kind of dumb, so let’s get rid of it.
+</p>
+<p>
+  On <code>index.html</code> (the home page at the top of your site, <em>not</em> the <code>index.html</code> files inside <code>products</code>, <code>services</code>, &amp; the rest), delete the breadcrumb:
+</p>
+<pre><code>&lt;nav aria-label="breadcrumb"&gt;
+  &lt;ol&gt;
+    &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+<p>
+  Right now only <code>fertilizers.html</code> uses <code>breadcrumb.js</code>, but later in the semester every page on the site will use it, including the home page. When that happens, we don’t want the script to put the breadcrumb right back! So add a class of <code>no-breadcrumb</code> to the home page’s <code>&lt;body&gt;</code>, like this:
+</p>
+<pre><code>&lt;body class="no-breadcrumb"&gt;</code></pre>
+<p>
+  That class is a special signal to <code>breadcrumb.js</code> that says, “Don’t make a breadcrumb on this page.” (If you don’t believe me, look at the very end of <code>breadcrumb.js</code>: before it does anything, the script checks to see if the <code>&lt;body&gt;</code> has that class.)
 </p>
