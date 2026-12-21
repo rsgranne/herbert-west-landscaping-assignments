@@ -1,0 +1,663 @@
+<!--
+main-9.css, about/case-managers-1.html;
+~3,220 words;
+managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping-assignments/main/js/managers.js
+-->
+<p>
+  When you are finished with this assignment, text me (314-780-0489) &amp; we will go over it together. <strong>You cannot submit this assignment otherwise.</strong>
+</p>
+<p>
+  In this assignment you will learn:
+</p>
+<ul>
+  <li>How to combine Grid with a little JavaScript to do something really cool: filter a set of cards so that only the ones you want appear, while Grid instantly rearranges whatever is left</li>
+  <li>
+    New HTML elements
+    <ul>
+      <li><code>&lt;fieldset&gt;</code>: Groups related controls together</li>
+      <li><code>&lt;legend&gt;</code>: A caption for a <code>&lt;fieldset&gt;</code></li>
+      <li><code>&lt;button&gt;</code>: A clickable button</li>
+    </ul>
+  </li>
+  <li>
+    New HTML attributes
+    <ul>
+      <li><code>data-*</code>: Attributes you name yourself that hold your own information</li>
+      <li><code>role</code> &amp; <code>aria-label</code>: Extra information for screen readers</li>
+    </ul>
+  </li>
+  <li><i>Mobile-first</i> media queries using <code>min-width</code></li>
+  <li>
+    CSS pseudo-classes
+    <ul>
+      <li><code>:first-child</code></li>
+      <li><code>:nth-of-type()</code></li>
+      <li><code>:hover</code></li>
+    </ul>
+  </li>
+  <li>
+    CSS properties
+    <ul>
+      <li><code>flex-wrap</code></li>
+      <li><code>align-self</code></li>
+      <li><code>text-indent</code></li>
+      <li><code>cursor</code></li>
+    </ul>
+  </li>
+  <li>The difference between <code>auto-fit</code> &amp; <code>auto-fill</code></li>
+</ul>
+
+<h2>Reasoning</h2>
+<p>
+  Herbert West Landscaping assigns every customer a case manager: the person (or… thing) you call when your lawn has a problem. Customers kept asking if they could pick their own, so we’re building a Case Managers page that shows all 12 of them, each on its own card.
+</p>
+<p>
+  Twelve cards are a lot to scroll through, though. What if you only want a manager who is good? Or human? Or one who won’t drag you to the bottom of the sea? So the page also gets filters: rows of buttons that hide every card that doesn’t match what you clicked.
+</p>
+<p>
+  Here’s who does what on this page, &amp; it’s worth understanding before we start:
+</p>
+<ol>
+  <li><b>HTML</b> holds the information. Each card says whether its manager is good or evil, a deity or a human, &amp; where it lives.</li>
+  <li><b>JavaScript</b> listens for clicks on the buttons, compares each card to the buttons you’ve chosen, &amp; adds a class to the cards that don’t match.</li>
+  <li><b>CSS</b> hides any card with that class.</li>
+  <li><b>Grid</b> rearranges the cards that are left. Automatically. Without a single line of JavaScript telling it to.</li>
+</ol>
+<p>
+  That last step is the cool part, &amp; it’s why I wanted you to see Grid &amp; JavaScript working together. As with the JavaScript includes assignment, the purpose of this assignment is not to teach you JavaScript; it’s to teach you how to <em>use</em> JavaScript, &amp; to read it well enough to know what it’s doing.
+</p>
+
+<h3>About all those strange class names</h3>
+<p>
+  You’re going to see a lot of class names in this assignment that look a little odd: <code>btn</code>, <code>btn-primary</code>, <code>btn-group</code>, <code>mb-3</code>, &amp; <code>card-img-top</code>, among others. They all come from Bootstrap, the CSS framework we’ll be using at the end of the semester. We did the same thing in the Flexbox assignment with <code>card</code>, <code>card-body</code>, &amp; <code>h-100</code>.
+</p>
+<p>
+  For now, we’ll write our own CSS for those classes. When we get to Bootstrap, you’ll link to Bootstrap’s CSS &amp; delete most of ours, &amp; the HTML on this page won’t have to change at all. Future you will thank present you.
+</p>
+
+<!-- case-managers.html -->
+<h2 style="font-family: Monaco, Menlo, Consolas, 'Courier New', monospace !important; color: #d01a19;">case-managers.html</h2>
+<h3>Create the page</h3>
+<p>
+  In the <code>about</code> folder, create a new file named <code>case-managers.html</code>. Copy everything in <code>privacy-policy.html</code> &amp; paste it into <code>case-managers.html</code>.
+</p>
+<p>
+  Now make these changes to <code>case-managers.html</code>:
+</p>
+<ul>
+  <li>Change the <code>&lt;title&gt;</code> to <code>Case Managers :: Herbert West Landscaping</code></li>
+  <li>In the breadcrumb, change <code>Privacy Policy</code> to <code>Case Managers</code></li>
+  <li>Delete everything inside <code>&lt;main&gt;</code>, but leave <code>&lt;main&gt;</code> &amp; <code>&lt;/main&gt;</code> where they are</li>
+</ul>
+<p>
+  While you’re in there, make sure that <code>&lt;head&gt;</code> still contains <code>&lt;script src="/js/include.js" defer&gt;&lt;/script&gt;</code> &amp; that the <code>&lt;script&gt;</code> &amp; <code>&lt;noscript&gt;</code> for the footer are still near the bottom of the page. They should be, since you added them to every page in the JavaScript includes assignment.
+</p>
+<p>
+  You’re going to need some new images. Look inside <code>images/about</code>: if you don’t see <code>managers.webp</code> &amp; a folder named <code>managers</code>, download <a href="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/herbert-west-images.zip">herbert-west-images.zip</a> again &amp; copy them from it.
+</p>
+
+<h3>The heading &amp; banner</h3>
+<p>
+  Inside <code>&lt;main&gt;</code>, enter this:
+</p>
+<pre><code>&lt;h1&gt;They’re all perfectly lovely, uh… things&lt;/h1&gt;
+
+&lt;img src="/images/about/managers.webp" alt="Smiling men in glasses &amp; ties sit in an office next to green, tentacled monsters, one of them holding a coffee mug" width="2000" height="400" class="img-fluid"&gt;
+
+&lt;div class="container"&gt;
+  &lt;h2&gt;Choose your customer care manager&lt;/h2&gt;
+&lt;/div&gt;</code></pre>
+<p>
+  You already have <code>.img-fluid</code> in <code>main.css</code> from an earlier assignment (&amp; yes, that’s a Bootstrap class name too). You also have <code>.container</code> from the Flexbox assignment. Everything else we add to the HTML in this assignment goes inside that <code>.container</code>, after the <code>&lt;h2&gt;</code>.
+</p>
+
+<h3>The filters</h3>
+<p>
+  Enter this right after the <code>&lt;h2&gt;</code>:
+</p>
+<pre><code>&lt;fieldset class="filters"&gt;
+  &lt;legend&gt;Narrow down your choices&lt;/legend&gt;
+
+  &lt;!-- Alignment --&gt;
+  &lt;div class="mb-3"&gt;
+    &lt;b&gt;Alignment:&lt;/b&gt;
+    &lt;div class="btn-group" role="group" aria-label="Alignment"&gt;
+      &lt;button type="button" class="btn btn-outline-primary" data-alignment="good"&gt;Good&lt;/button&gt;
+      &lt;button type="button" class="btn btn-outline-primary" data-alignment="neutral"&gt;Neutral&lt;/button&gt;
+      &lt;button type="button" class="btn btn-outline-primary" data-alignment="evil"&gt;Evil&lt;/button&gt;
+      &lt;button type="button" class="btn btn-outline-primary" data-alignment="cosmic"&gt;Cosmic&lt;/button&gt;
+      &lt;button type="button" class="btn btn-primary" data-alignment="all"&gt;All&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Type --&gt;
+  &lt;div class="mb-3"&gt;
+    &lt;b&gt;Type:&lt;/b&gt;
+    &lt;div class="btn-group" role="group" aria-label="Type"&gt;
+      &lt;button type="button" class="btn btn-outline-primary" data-type="deity"&gt;Deity&lt;/button&gt;
+      &lt;button type="button" class="btn btn-outline-primary" data-type="monster"&gt;Monster&lt;/button&gt;
+      &lt;button type="button" class="btn btn-outline-primary" data-type="human"&gt;Human&lt;/button&gt;
+      &lt;button type="button" class="btn btn-primary" data-type="all"&gt;All&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Environment --&gt;
+  &lt;div class="mb-3"&gt;
+    &lt;b&gt;Environment:&lt;/b&gt;
+    &lt;div class="btn-group" role="group" aria-label="Environment"&gt;
+      &lt;button type="button" class="btn btn-outline-primary" data-environment="space"&gt;Space&lt;/button&gt;
+      &lt;button type="button" class="btn btn-outline-primary" data-environment="aquatic"&gt;Aquatic&lt;/button&gt;
+      &lt;button type="button" class="btn btn-outline-primary" data-environment="subterranean"&gt;Subterranean&lt;/button&gt;
+      &lt;button type="button" class="btn btn-outline-primary" data-environment="earth"&gt;Earth&lt;/button&gt;
+      &lt;button type="button" class="btn btn-outline-primary" data-environment="dreams"&gt;Dreams&lt;/button&gt;
+      &lt;button type="button" class="btn btn-primary" data-environment="all"&gt;All&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;
+
+&lt;noscript&gt;
+  &lt;p&gt;
+    You need JavaScript to narrow down the managers, but you can still see all of them below.
+  &lt;/p&gt;
+&lt;/noscript&gt;</code></pre>
+<p>
+  There’s a lot that’s new in there, so let’s go through it.
+</p>
+<p>
+  A <code>&lt;fieldset&gt;</code> groups related controls together, &amp; its <code>&lt;legend&gt;</code> gives that group a caption. Screen readers announce the <code>&lt;legend&gt;</code> when someone moves into the group, so they know what all those buttons are for. You usually see <code>&lt;fieldset&gt;</code> inside a <code>&lt;form&gt;</code>, but it’s perfectly valid HTML without one, &amp; we don’t need a <code>&lt;form&gt;</code>, since these buttons don’t send anything anywhere.
+</p>
+<p>
+  <code>&lt;button&gt;</code> creates, well, a button. Always give it a <code>type</code>. Inside a <code>&lt;form&gt;</code>, a <code>&lt;button&gt;</code> without a <code>type</code> acts like <code>type="submit"</code> &amp; tries to send the form somewhere when you click it. <code>type="button"</code> means “I’m just a button; JavaScript will tell me what to do.”
+</p>
+<p>
+  Now look at the attributes on each button: <code>data-alignment</code>, <code>data-type</code>, &amp; <code>data-environment</code>. You’ve never seen those, because I made them up! HTML lets you invent your own attributes, as long as their names start with <code>data-</code>. The browser ignores them completely: they don’t change how anything looks or works. They exist to hold information for you &amp; your JavaScript. Here, each button holds the value it stands for: the Evil button has <code>data-alignment="evil"</code>, the Space button has <code>data-environment="space"</code>, &amp; so on. Keep that in mind, because it’s going to matter in a minute.
+</p>
+<p>
+  To a screen reader, a <code>&lt;div&gt;</code> means nothing at all. <code>role="group"</code> tells it that the buttons inside belong together, &amp; <code>aria-label</code> gives the group a name, so a screen reader announces “Alignment, group” before it reads the buttons.
+</p>
+<p>
+  Notice that the All button in each row starts with a class of <code>btn-primary</code>, while every other button has <code>btn-outline-primary</code>. In a minute you’ll write CSS so that <code>btn-primary</code> is filled in with color &amp; <code>btn-outline-primary</code> is just an outline. That way you can always see which button in each row is chosen. Later, when you click a button, JavaScript will move <code>btn-primary</code> to it.
+</p>
+<p>
+  Finally, remember <code>&lt;noscript&gt;</code> from the JavaScript includes assignment? Without JavaScript, these buttons do nothing at all, so we let people know that they can still see every manager.
+</p>
+
+<h3>The cards</h3>
+<p>
+  Each manager gets a card. Here’s the first one:
+</p>
+<pre><code>&lt;div class="card" data-alignment="neutral" data-type="human" data-environment="earth"&gt;
+  &lt;img src="/images/about/managers/abdul-alhazred.webp" alt="An old man glares at the screen with a crazed look" width="1024" height="1024" class="card-img-top"&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h3 class="card-title"&gt;Abdul Alhazred&lt;/h3&gt;
+    &lt;p class="card-text"&gt;
+      The mad Arab who was devoured after he wrote the &lt;i&gt;Necronomicon&lt;/i&gt;
+    &lt;/p&gt;
+    &lt;p class="card-text"&gt;
+      “The secrets of perfect lawn care lie hidden… but I’ll translate them for a small fee.”
+    &lt;/p&gt;
+    &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<p>
+  A lot of this should look familiar. <code>card</code>, <code>card-body</code>, <code>card-title</code>, &amp; <code>card-text</code> are the same classes you used in the Flexbox assignment, so the CSS you wrote back then is already working here. <code>card-img-top</code> is new: Bootstrap uses it to round the top corners of a card’s image. Your <code>.card &gt; img</code> rule already does that, so <code>card-img-top</code> doesn’t do anything for us yet, but it will once we get to Bootstrap.
+</p>
+<p>
+  The important part is the three <code>data-</code> attributes on <code>&lt;div class="card"&gt;</code>. They use the same names as the ones on the buttons, &amp; that’s no accident. Abdul Alhazred is <code>data-alignment="neutral"</code>, <code>data-type="human"</code>, &amp; <code>data-environment="earth"</code>. When you click the Neutral button, the JavaScript goes looking for cards whose <code>data-alignment</code> is <code>neutral</code>. The values on the buttons &amp; on the cards have to match exactly (same spelling, same lowercase letters), or the filter won’t find the card.
+</p>
+<p>
+  Here are all 12 managers. Copy them &amp; paste them right after the <code>&lt;noscript&gt;</code>, still inside <code>.container</code>. I’m giving you the whole thing because typing 12 cards wouldn’t teach you anything you don’t already know.
+</p>
+<pre><code>&lt;div class="managers"&gt;
+  &lt;div class="card" data-alignment="neutral" data-type="human" data-environment="earth"&gt;
+    &lt;img src="/images/about/managers/abdul-alhazred.webp" alt="An old man glares at the screen with a crazed look" width="1024" height="1024" class="card-img-top"&gt;
+    &lt;div class="card-body"&gt;
+      &lt;h3 class="card-title"&gt;Abdul Alhazred&lt;/h3&gt;
+      &lt;p class="card-text"&gt;
+        The mad Arab who was devoured after he wrote the &lt;i&gt;Necronomicon&lt;/i&gt;
+      &lt;/p&gt;
+      &lt;p class="card-text"&gt;
+        “The secrets of perfect lawn care lie hidden… but I’ll translate them for a small fee.”
+      &lt;/p&gt;
+      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card" data-alignment="neutral" data-type="monster" data-environment="subterranean"&gt;
+    &lt;img src="/images/about/managers/shoggoth.webp" alt="A writhing mass of tentacles, eyes, and mouths, constantly shifting in form beneath the Earth" width="1024" height="1024" class="card-img-top"&gt;
+    &lt;div class="card-body"&gt;
+      &lt;h3 class="card-title"&gt;Shoggoth&lt;/h3&gt;
+      &lt;p class="card-text"&gt;
+        A shape-shifting creature created by the Elder Things, now out of control
+      &lt;/p&gt;
+      &lt;p class="card-text"&gt;
+        “Need a landscape overhaul? We specialize in transformations.”
+      &lt;/p&gt;
+      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card" data-alignment="evil" data-type="deity" data-environment="aquatic"&gt;
+    &lt;img src="/images/about/managers/cthulhu.webp" alt="A towering, tentacled figure with bat-like wings, exuding cosmic dread" width="1024" height="1024" class="card-img-top"&gt;
+    &lt;div class="card-body"&gt;
+      &lt;h3 class="card-title"&gt;Cthulhu&lt;/h3&gt;
+      &lt;p class="card-text"&gt;
+        A sleeping cosmic god whose awakening brings madness, chaos, &amp; destruction
+      &lt;/p&gt;
+      &lt;p class="card-text"&gt;
+        “Neglect your lawn, and soon all will bow before the madness that grows unchecked.”
+      &lt;/p&gt;
+      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card" data-alignment="good" data-type="human" data-environment="earth"&gt;
+    &lt;img src="/images/about/managers/inspector-legrasse.webp" alt="A rugged detective in a trench coat, holding a strange idol with determination" width="1024" height="1024" class="card-img-top"&gt;
+    &lt;div class="card-body"&gt;
+      &lt;h3 class="card-title"&gt;Inspector Legrasse&lt;/h3&gt;
+      &lt;p class="card-text"&gt;
+        A dedicated police investigator who uncovers dark cult activities
+      &lt;/p&gt;
+      &lt;p class="card-text"&gt;
+        “Your lawn may hide secrets, but trust me — I’ll get to the root of the problem.”
+      &lt;/p&gt;
+      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card" data-alignment="evil" data-type="monster" data-environment="space"&gt;
+    &lt;img src="/images/about/managers/star-vampire.webp" alt="A swirling, chaotic mass of white tentacles, eyes, and a huge fanged mouth, exuding cosmic horror" width="1024" height="1024" class="card-img-top"&gt;
+    &lt;div class="card-body"&gt;
+      &lt;h3 class="card-title"&gt;Star Vampire&lt;/h3&gt;
+      &lt;p class="card-text"&gt;
+        An invisible, predatory creature with a taste for life
+      &lt;/p&gt;
+      &lt;p class="card-text"&gt;
+        “In the void of space, no one can hear your lawn scream… but I will.”
+      &lt;/p&gt;
+      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card" data-alignment="cosmic" data-type="deity" data-environment="space"&gt;
+    &lt;img src="/images/about/managers/yog-sothoth.webp" alt="A swirling mass of glowing spheres and tendrils, radiating cosmic knowledge and otherworldly power" width="1024" height="1024" class="card-img-top"&gt;
+    &lt;div class="card-body"&gt;
+      &lt;h3 class="card-title"&gt;Yog-Sothoth&lt;/h3&gt;
+      &lt;p class="card-text"&gt;
+        An all-knowing, uncaring entity that exists beyond time and space
+      &lt;/p&gt;
+      &lt;p class="card-text"&gt;
+        “Every blade of grass is connected to the infinite — mow wisely.”
+      &lt;/p&gt;
+      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card" data-alignment="evil" data-type="deity" data-environment="earth"&gt;
+    &lt;img src="/images/about/managers/nyarlathotep.webp" alt="Nyarlathotep as a skeletal pharaoh with glowing eyes, surrounded by pyramids and swirling tendrils" width="1024" height="1024" class="card-img-top"&gt;
+    &lt;div class="card-body"&gt;
+      &lt;h3 class="card-title"&gt;Nyarlathotep&lt;/h3&gt;
+      &lt;p class="card-text"&gt;
+        A godlike, shapeshifting entity disguised as an ancient Egyptian pharaoh, delighting in manipulation and chaos
+      &lt;/p&gt;
+      &lt;p class="card-text"&gt;
+        “A lawn is like a kingdom — rule it well, or I will.”
+      &lt;/p&gt;
+      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card" data-alignment="neutral" data-type="deity" data-environment="subterranean"&gt;
+    &lt;img src="/images/about/managers/tsathaggua.webp" alt="Tsathoggua, a cosmic toad-like entity, sits in a glowing cavern with mushrooms and totems" width="1024" height="1024" class="card-img-top"&gt;
+    &lt;div class="card-body"&gt;
+      &lt;h3 class="card-title"&gt;Tsathoggua&lt;/h3&gt;
+      &lt;p class="card-text"&gt;
+        A lazy, ancient god known for slumbering deep underground, indifferent unless disturbed
+      &lt;/p&gt;
+      &lt;p class="card-text"&gt;
+        “Let it grow wild while you take a nap.”
+      &lt;/p&gt;
+      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card" data-alignment="good" data-type="human" data-environment="dreams"&gt;
+    &lt;img src="/images/about/managers/randolph-carter.webp" alt="A contemplative man in Victorian attire, surrounded by cosmic symbols and dreamlike imagery" width="1024" height="1024" class="card-img-top"&gt;
+    &lt;div class="card-body"&gt;
+      &lt;h3 class="card-title"&gt;Randolph Carter&lt;/h3&gt;
+      &lt;p class="card-text"&gt;
+        An explorer who travels to strange, otherworldly realms in the Dreamlands
+      &lt;/p&gt;
+      &lt;p class="card-text"&gt;
+        “A perfect lawn is like a dream — once you enter it, who knows what horrors you’ll find.”
+      &lt;/p&gt;
+      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card" data-alignment="evil" data-type="human" data-environment="earth"&gt;
+    &lt;img src="/images/about/managers/king-in-yellow.webp" alt="A tattered figure shrouded in flowing yellow robes, with claws and tendrils swirling around" width="1024" height="1024" class="card-img-top"&gt;
+    &lt;div class="card-body"&gt;
+      &lt;h3 class="card-title"&gt;The King in Yellow&lt;/h3&gt;
+      &lt;p class="card-text"&gt;
+        A mysterious, human-like figure whose cursed play drives readers mad
+      &lt;/p&gt;
+      &lt;p class="card-text"&gt;
+        “Read the instructions on your fertilizer bag carefully — madness lies in over-application.”
+      &lt;/p&gt;
+      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card" data-alignment="evil" data-type="deity" data-environment="earth"&gt;
+    &lt;img src="/images/about/managers/shub-niggurath.webp" alt="A monstrous, tangled mass with goat-like heads, tendrils, and dark creatures surrounding it" width="1024" height="1024" class="card-img-top"&gt;
+    &lt;div class="card-body"&gt;
+      &lt;h3 class="card-title"&gt;Shub-Niggurath&lt;/h3&gt;
+      &lt;p class="card-text"&gt;
+        The Black Goat of the Woods with a Thousand Young
+      &lt;/p&gt;
+      &lt;p class="card-text"&gt;
+        “My man Bleat! Love ya dude! Maaaaaaa!”
+      &lt;/p&gt;
+      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card" data-alignment="neutral" data-type="human" data-environment="earth"&gt;
+    &lt;img src="/images/about/managers/herbert-west.webp" alt="A crazed looking man in a lab coat intently examines a glowing green serum with a dead body covered by a sheet behind him" width="1024" height="1024" class="card-img-top"&gt;
+    &lt;div class="card-body"&gt;
+      &lt;h3 class="card-title"&gt;Herbert West&lt;/h3&gt;
+      &lt;p class="card-text"&gt;
+        A brilliant but unhinged scientist obsessed with the reanimation of dead bodies
+      &lt;/p&gt;
+      &lt;p class="card-text"&gt;
+        “With a little care and the right serum, even the most lifeless lawn can rise again!”
+      &lt;/p&gt;
+      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<p>
+  Save &amp; look at <code>case-managers.html</code> with Live Preview. Holy mackerel! Twelve enormous pictures, stacked one on top of the other, all the way down. Time for some CSS.
+</p>
+
+<!-- main.css -->
+<h2 style="font-family: Monaco, Menlo, Consolas, 'Courier New', monospace !important; color: #d01a19;">main.css</h2>
+<h3>Bootstrap look-alikes</h3>
+<p>
+  Let’s start with the buttons. Add this to <code>main.css</code>:
+</p>
+<pre><code>.mb-3 {
+  margin-bottom: 1rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: .375rem .75rem;
+  font: inherit;
+  line-height: 1.5;
+  border: 1px solid transparent;
+  border-radius: .375rem;
+  cursor: pointer;
+}
+
+.btn-primary {
+  color: white;
+  background-color: hsl(216, 98%, 52%);
+  border-color: hsl(216, 98%, 52%);
+}
+
+.btn-outline-primary {
+  color: hsl(216, 98%, 52%);
+  background-color: transparent;
+  border-color: hsl(216, 98%, 52%);
+}
+
+.btn-outline-primary:hover {
+  color: white;
+  background-color: hsl(216, 98%, 52%);
+}
+
+.btn-success {
+  color: white;
+  background-color: hsl(150, 70%, 31%);
+  border-color: hsl(150, 70%, 31%);
+}</code></pre>
+<p>
+  A few things to point out:
+</p>
+<ul>
+  <li><code>mb-3</code> is Bootstrap’s way of saying “margin, bottom, step 3,” &amp; step 3 on Bootstrap’s spacing scale is <code>1rem</code>. That’s exactly what ours does, so nothing will change when Bootstrap takes over.</li>
+  <li>Buttons don’t inherit the font of the page around them; browsers give them their own, usually smaller, font. <code>font: inherit</code> tells the button to use the same font as everything else.</li>
+  <li><code>cursor: pointer</code> turns the mouse pointer into a hand when it’s over a button, so people know they can click it.</li>
+  <li><code>:hover</code> is a pseudo-class that matches an element while the mouse is over it, so an outlined button fills in when you point at it.</li>
+  <li><code>hsl(216, 98%, 52%)</code> is Bootstrap’s blue, &amp; <code>hsl(150, 70%, 31%)</code> is the Herbert West green we’ve used all semester (it’s nearly identical to Bootstrap’s green for <code>btn-success</code>).</li>
+</ul>
+<p>
+  Now for the button groups:
+</p>
+<pre><code>.btn-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+.btn-group &gt; .btn:not(:first-child) {
+  margin-left: -1px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.btn-group &gt; .btn:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}</code></pre>
+<p>
+  <code>inline-flex</code> works just like <code>flex</code>, except that the flex container itself sits inline, so the group can sit on the same line as its bold label. <code>flex-wrap: wrap</code> lets the buttons move down to a new line when they run out of room. Without it, the six Environment buttons would run right off the side of a phone’s screen. Don’t believe me? Comment out <code>flex-wrap: wrap</code>, save, &amp; drag your browser window narrow. Then uncomment it.
+</p>
+<p>
+  Remember <code>:not(:last-child)</code> from the breadcrumb? It’s back, &amp; it brought a sibling: <code>:first-child</code>, which selects the first child of a parent element. Together, those two rules make the buttons in each row look like a single control: every button except the first loses its rounded left corners, &amp; every button except the last loses its rounded right corners. <code>margin-left: -1px</code> pulls each button 1 pixel to the left so that the borders of buttons next to each other overlap, instead of doubling up into a 2px line.
+</p>
+<p>
+  Browsers draw a border around a <code>&lt;fieldset&gt;</code> &amp; give it some padding. Bootstrap gets rid of both, so let’s do the same &amp; make the <code>&lt;legend&gt;</code> a little bigger:
+</p>
+<pre><code>.filters {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.filters legend {
+  margin-bottom: .5rem;
+  font-size: 1.25rem;
+}</code></pre>
+
+<h3>The grid</h3>
+<p>
+  Now the main event. Add this:
+</p>
+<pre><code>.managers {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 576px) {
+  .managers {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .managers {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1400px) {
+  .managers {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}</code></pre>
+<p>
+  Save, &amp; then drag the right edge of your browser window to make it narrower &amp; wider. You’ll see 1 column, then 2, then 3, then 4.
+</p>
+<p>
+  In the Grid assignment, we started with a layout for tablets, used <code>max-width</code> to change it for phones, &amp; used both <code>min-width</code> &amp; <code>max-width</code> to change it for bigger screens. This time we’re doing it the other way around, which is called <i>mobile first</i>. The rule without a media query is the layout for phones: 1 column. Every media query after it uses only <code>min-width</code>, &amp; each one says, “At this width <em>or wider</em>, do this instead.”
+</p>
+<p>
+  At 800px wide, for instance, both the <code>576px</code> &amp; the <code>768px</code> media queries match. Which one wins? The one that comes later in <code>main.css</code>: that’s the cascade at work. That’s why mobile-first media queries always go in order from smallest to largest, &amp; at 800px you get 3 columns.
+</p>
+<p>
+  Why <code>576px</code>, <code>768px</code>, &amp; <code>1400px</code>? They’re Bootstrap’s breakpoints (Bootstrap also has <code>992px</code> &amp; <code>1200px</code>, which we don’t need here). Bootstrap is mobile first, &amp; every one of its breakpoints uses <code>min-width</code>, so the way you’re writing media queries now is exactly how Bootstrap thinks.
+</p>
+
+<h3>The cards inside the grid</h3>
+<p>
+  Look at a row of cards. Grid stretches every item in a row to the height of the tallest item, so the borders of all the cards in a row line up at the bottom. Nice! The Select buttons don’t, though. Each one sits right after its card’s text, so they’re all at different heights. Let’s fix that with flexbox:
+</p>
+<pre><code>.managers &gt; .card {
+  display: flex;
+  flex-direction: column;
+}
+
+.managers .card-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.managers .card-body &gt; .btn {
+  margin-top: auto;
+  align-self: center;
+}</code></pre>
+<p>
+  Here’s what’s going on:
+</p>
+<ol>
+  <li>Each card becomes a flex container with <code>flex-direction: column</code>, so its two children (the <code>&lt;img&gt;</code> &amp; <code>.card-body</code>) stack on top of each other.</li>
+  <li><code>.card-body</code> gets <code>flex-grow: 1</code>, so it grows to fill whatever height is left in the card after the image. It’s also a column flex container itself.</li>
+  <li>In a flex container, a margin set to <code>auto</code> soaks up all the extra space. <code>margin-top: auto</code> on the button therefore shoves it down to the bottom of <code>.card-body</code>, no matter how much text is above it.</li>
+  <li><code>align-self</code> lines up one flex item across the flex container. Since our flex container is a column, “across” means left to right, so <code>align-self: center</code> centers the button.</li>
+</ol>
+<p>
+  Grid for the layout of the page, &amp; flexbox inside each card: you’ll use that combination constantly.
+</p>
+
+<h3>Hanging the quotation marks</h3>
+<p>
+  Look closely at the quote in each card. The opening quotation mark pushes the first line in a little, so the words don’t line up with the lines below them. Remember when we talked about typography? Good typographers <i>hang</i> punctuation like that out into the margin so the letters line up. Let’s do that:
+</p>
+<pre><code>.managers .card-body &gt; p:nth-of-type(2) {
+  margin-bottom: 1rem;
+  text-indent: -.45em;
+}</code></pre>
+<p>
+  <code>text-indent</code> normally indents the first line of a paragraph. A negative value does the opposite &amp; pulls the first line out to the left. <code>.45em</code> is about the width of a “ character, so the quotation mark hangs out on its own &amp; the words line up.
+</p>
+<p>
+  In the JavaScript includes assignment you learned about <code>:last-of-type</code>. <code>:nth-of-type()</code> is its cousin: it counts only elements of a particular type &amp; selects the one whose number you put inside the <code>()</code>. Each <code>.card-body</code> contains an <code>&lt;h3&gt;</code>, a <code>&lt;p&gt;</code>, another <code>&lt;p&gt;</code>, &amp; a <code>&lt;button&gt;</code>, so <code>p:nth-of-type(2)</code> selects the second paragraph: the quote. The <code>margin-bottom</code> gives the Select button some room when the quote is the longest text in its row.
+</p>
+<p>
+  (There’s actually a CSS property made for this, <code>hanging-punctuation</code>, but as I write this, only Safari supports it.)
+</p>
+
+<h3>Hiding cards</h3>
+<p>
+  Last bit of CSS:
+</p>
+<pre><code>.managers &gt; .card.is-hidden {
+  display: none;
+}</code></pre>
+<p>
+  <code>is-hidden</code> is the class that the JavaScript will add to every card that doesn’t match your choices. So why not just use <code>.is-hidden</code> as the selector? Specificity! <code>.managers &gt; .card</code> sets <code>display: flex</code> &amp; has a specificity of 2 classes. <code>.is-hidden</code> by itself would be only 1 class, so it would lose, &amp; the cards would never disappear, no matter what the JavaScript did. <code>.managers &gt; .card.is-hidden</code> has 3 classes, so it wins. (<code>.card.is-hidden</code>, with no space between the two classes, means “an element that has <em>both</em> classes.”)
+</p>
+
+<!-- managers.js -->
+<h2 style="font-family: Monaco, Menlo, Consolas, 'Courier New', monospace !important; color: #d01a19;">managers.js</h2>
+<p>
+  Create a new file in <code>js</code>: <code>managers.js</code>.
+</p>
+<p>
+  Copy the code from <a href="https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping-assignments/main/js/managers.js">https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping-assignments/main/js/managers.js</a> into <code>managers.js</code> &amp; save it.
+</p>
+<p>
+  Enter <code>&lt;script src="/js/managers.js" defer&gt;&lt;/script&gt;</code> in the <code>&lt;head&gt;</code> of <code>case-managers.html</code>, right below the <code>&lt;script&gt;</code> for <code>include.js</code>.
+</p>
+<p>
+  Use Live Preview to look at <code>case-managers.html</code>, &amp; try this:
+</p>
+<ol>
+  <li>Click Evil. Five managers are left: Cthulhu, Star Vampire, Nyarlathotep, The King in Yellow, &amp; Shub-Niggurath. Watch the grid as you click: the cards that are left slide over to fill the gaps.</li>
+  <li>Click Deity. Now you’re down to three: Cthulhu, Nyarlathotep, &amp; Shub-Niggurath.</li>
+  <li>Click Earth. Two left.</li>
+  <li>Click All in each row, then click Good &amp; Monster. Nothing at all! There are no good monsters at Herbert West Landscaping. Sounds about right.</li>
+</ol>
+
+<h3>How it works</h3>
+<p>
+  You don’t need to understand every line of <code>managers.js</code>, but you should be able to follow along with what it’s doing. Open it up:
+</p>
+<ul>
+  <li>Line 4 collects every card: every <code>&lt;div&gt;</code> that’s a child of <code>.managers</code>.</li>
+  <li>Lines 67–69 find the buttons in <code>.filters</code> &amp; tell every one of them to listen for clicks. There are 3 lines because there are 3 rows of buttons.</li>
+  <li>When you click a button, line 50 reads its <code>data-</code> attribute (the Evil button says <code>evil</code>) &amp; remembers that as the choice for that row.</li>
+  <li>Lines 15–19 swap <code>btn-primary</code> &amp; <code>btn-outline-primary</code>, so the button you clicked fills in &amp; the rest of its row goes back to outlines.</li>
+  <li>Lines 28–30 read each card’s three <code>data-</code> attributes, &amp; the lines after them compare those to the three choices. All matches anything.</li>
+  <li>Line 39 removes <code>is-hidden</code> from every card that matches all three choices, &amp; line 41 adds <code>is-hidden</code> to every card that doesn’t.</li>
+</ul>
+<p>
+  “Hey, Scott,” you may be asking, “where’s the code that moves the cards around when some of them disappear? I looked &amp; looked &amp; I can’t find it anywhere.” That’s because there isn’t any! The JavaScript only adds &amp; removes a class. Your CSS hides any card with that class, &amp; an element with <code>display: none</code> isn’t part of the layout at all. Grid lays out whatever is left, as if the hidden cards had never existed.
+</p>
+<p>
+  JavaScript decides <em>what</em> to show; Grid decides <em>where</em>. That’s the really cool part.
+</p>
+
+<h3>Why not <code>auto-fit</code>?</h3>
+<p>
+  The Grid assignment ended with a magic line that replaced a whole bunch of media queries: <code>grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));</code>. So why didn’t we use it here? Let’s find out.
+</p>
+<ol>
+  <li>Comment out the three <code>@media</code> blocks for <code>.managers</code>.</li>
+  <li>In <code>.managers</code>, comment out <code>grid-template-columns: 1fr;</code> &amp; add <code>grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));</code> below it.</li>
+  <li>Save &amp; make your browser window wide. With all 12 cards showing, everything looks fine.</li>
+  <li>Click Good, then Dreams, so that only Randolph Carter is left.</li>
+</ol>
+<p>
+  Whoa. Randolph is now as wide as the whole page, &amp; his picture is gigantic. Here’s why: <code>auto-fit</code> collapses any empty tracks down to nothing, &amp; the tracks that are left (each one is allowed to be as wide as <code>1fr</code>) grab all the leftover space. With 12 cards, there are no empty tracks. With 1 card, every track but one is empty.
+</p>
+<p>
+  Now change <code>auto-fit</code> to <code>auto-fill</code> &amp; save. Randolph shrinks back to normal! <code>auto-fill</code> keeps the empty tracks around even when there’s nothing in them, so a lone card stays as wide as one column.
+</p>
+<p>
+  So <code>auto-fill</code> would work on this page. Even so, put everything back the way it was: delete the <code>auto-fill</code> line &amp; uncomment <code>grid-template-columns: 1fr;</code> &amp; the three <code>@media</code> blocks. Why? Because breakpoints are how Bootstrap works, &amp; that’s where we’re headed. Both techniques are good to know: <code>auto-fit</code> is great when the number of items never changes, &amp; <code>auto-fill</code> is safer when items come &amp; go.
+</p>
+
+<h2>Add your own manager</h2>
+<p>
+  Herbert West Landscaping is hiring. In <code>images/about/managers</code> you’ll find pictures of 10 applicants who aren’t on the page yet:
+</p>
+<ul>
+  <li><code>azathoth.webp</code></li>
+  <li><code>charles-dexter-ward.webp</code></li>
+  <li><code>deep-one.webp</code></li>
+  <li><code>elder-thing.webp</code></li>
+  <li><code>hastur.webp</code></li>
+  <li><code>rhan-tegoth.webp</code></li>
+  <li><code>sleeper-cultist.webp</code></li>
+  <li><code>star-spawn.webp</code></li>
+  <li><code>wilbur-whateley.webp</code></li>
+  <li><code>yig-father-of-serpents.webp</code></li>
+</ul>
+<p>
+  Pick one &amp; add a card for it at the end of <code>.managers</code>. Copy an existing card &amp; change:
+</p>
+<ul>
+  <li>The <code>src</code> &amp; the <code>alt</code> (look at the picture &amp; describe it)</li>
+  <li>The name in the <code>&lt;h3&gt;</code></li>
+  <li>The one-line description</li>
+  <li>The quote, which should be about lawn care, in your manager’s voice (have fun with it!)</li>
+  <li>The three <code>data-</code> attributes</li>
+</ul>
+<p>
+  Now test it: click the buttons that match your new manager. Your manager shows up, Grid makes room, &amp; you didn’t touch a single line of JavaScript.
+</p>
+<p>
+  What if your manager needs a value that isn’t on any button yet? Say you picked the Elder Thing, which lives in Antarctica. Give your card <code>data-environment="antarctica"</code>, &amp; then add this button to the Environment row, right before All:
+</p>
+<pre><code>&lt;button type="button" class="btn btn-outline-primary" data-environment="antarctica"&gt;Antarctica&lt;/button&gt;</code></pre>
+<p>
+  Still no changes to the JavaScript! It reads the value straight from whatever button you click, so it works with any value you add, as long as the button &amp; the card match exactly.
+</p>
+<p>
+  When we get to Bootstrap, converting this page will take just a few minutes: link to Bootstrap’s CSS, delete our rules for <code>.mb-3</code>, <code>.btn</code>, &amp; the rest of the Bootstrap look-alikes, &amp; the page will look almost exactly like it does now. The HTML won’t change at all. That’s the payoff for using Bootstrap’s class names all along.
+</p>
