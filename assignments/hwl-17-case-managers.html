@@ -1,6 +1,6 @@
 <!--
-main-9.css, about/index-1.html, about/case-managers-1.html;
-~3,490 words;
+main-9.css, about/index-1.html, about/privacy-policy-4.html, about/case-managers-1.html;
+~3,560 words;
 managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping-assignments/main/js/managers.js
 -->
 <p>
@@ -115,7 +115,15 @@ managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping
   Use Live Preview to look at <code>about/index.html</code>. The breadcrumb should say Home ➤ About.
 </p>
 <p>
-  Now that there’s a page at <code>/about/</code>, open <code>privacy-policy.html</code> &amp; turn About in its breadcrumb into a link: <code>&lt;li&gt;&lt;a href="/about/"&gt;About&lt;/a&gt;&lt;/li&gt;</code>.
+  Now that there’s a page at <code>/about/</code>, switch <code>privacy-policy.html</code> over to <code>breadcrumb.js</code> too, just as you did with <code>fertilizers.html</code> in the JavaScript includes assignment:
+</p>
+<ul>
+  <li>Add an ID of <code>header</code> to the <code>&lt;header&gt;</code>: <code>&lt;header id="header"&gt;</code></li>
+  <li>Replace the breadcrumb <code>&lt;nav&gt; … &lt;/nav&gt;</code> with the comment <code>&lt;!-- /js/breadcrumb.js inserts the breadcrumb here --&gt;</code></li>
+  <li>Enter <code>&lt;script src="/js/breadcrumb.js" defer&gt;&lt;/script&gt;</code> in <code>&lt;head&gt;</code>, right below the <code>&lt;script&gt;</code> for <code>include.js</code></li>
+</ul>
+<p>
+  Use Live Preview to look at <code>privacy-policy.html</code>. The breadcrumb should say Home ➤ About ➤ Privacy Policy, &amp; About should take you to your new About page.
 </p>
 
 <!-- case-managers.html -->
