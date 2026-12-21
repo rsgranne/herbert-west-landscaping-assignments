@@ -154,6 +154,23 @@ footer h2 {
   text-transform: uppercase;
 }
 
+/* JavaScript includes */
+
+body > noscript:last-of-type {
+  padding-bottom: 2rem;
+}
+
+.breadcrumb {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+}
+
+.breadcrumb li:not(:last-child)::after {
+  content: "\00A0➤\00A0";
+}
+
 /* Cards */
 
 .container {
