@@ -1,6 +1,6 @@
 <!--
 main-9.css, about/index-1.html, about/case-managers-1.html;
-~3,370 words;
+~3,490 words;
 managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping-assignments/main/js/managers.js
 -->
 <p>
@@ -78,16 +78,19 @@ managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping
 <!-- about/index.html -->
 <h2 style="font-family: Monaco, Menlo, Consolas, 'Courier New', monospace !important; color: #d01a19;">about/index.html</h2>
 <p>
-  The Case Managers page goes in the <code>about</code> folder, which has never had a home page of its own. Let’s give it one, so that the About link in your breadcrumbs actually goes somewhere. Keep it simple: this page is just a means to an end.
+  The Case Managers page goes in the <code>about</code> folder, which has never had a home page of its own. Let’s give it one. Keep it simple: this page is just a means to an end.
+</p>
+<p>
+  Why bother? Because both new pages are going to use <code>breadcrumb.js</code>, which you’ve only used on <code>fertilizers.html</code> so far. The script builds the breadcrumb from the URL, so on <code>/about/case-managers.html</code> it will make Home ➤ About ➤ Case Managers, with About linking to <code>/about/</code>. Without a page there, that link would lead nowhere.
 </p>
 <p>
   In the <code>about</code> folder, create a new file named <code>index.html</code> using the <code>HTML.html</code> template. Then:
 </p>
 <ul>
   <li>Change the <code>&lt;title&gt;</code> to <code>About :: Herbert West Landscaping</code></li>
-  <li>Enter <code>&lt;script src="/js/include.js" defer&gt;&lt;/script&gt;</code> in <code>&lt;head&gt;</code>, right below the <code>&lt;link&gt;</code></li>
-  <li>Copy <code>&lt;header&gt; … &lt;/header&gt;</code> from <code>privacy-policy.html</code> &amp; paste it right after <code>&lt;body&gt;</code>; in the breadcrumb, delete the <code>&lt;li&gt;</code> for Privacy Policy, so that About is the last item</li>
-  <li>Copy the <code>&lt;script&gt;</code> &amp; <code>&lt;noscript&gt;</code> for the footer from <code>privacy-policy.html</code> &amp; paste them right before <code>&lt;/body&gt;</code></li>
+  <li>Copy the two <code>&lt;script&gt;</code> elements (for <code>include.js</code> &amp; <code>breadcrumb.js</code>) from the <code>&lt;head&gt;</code> of <code>products/fertilizers.html</code> &amp; paste them right below the <code>&lt;link&gt;</code></li>
+  <li>Copy <code>&lt;header id="header"&gt; … &lt;/header&gt;</code> from <code>fertilizers.html</code> &amp; paste it right after <code>&lt;body&gt;</code>; it should have the comment <code>&lt;!-- /js/breadcrumb.js inserts the breadcrumb here --&gt;</code> instead of a breadcrumb, so there’s nothing in it to change</li>
+  <li>Copy the <code>&lt;script&gt;</code> &amp; <code>&lt;noscript&gt;</code> for the footer from <code>fertilizers.html</code> &amp; paste them right before <code>&lt;/body&gt;</code></li>
 </ul>
 <p>
   Between <code>&lt;/header&gt;</code> &amp; the footer’s <code>&lt;script&gt;</code>, enter this:
@@ -109,6 +112,9 @@ managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping
   &lt;/ul&gt;
 &lt;/main&gt;</code></pre>
 <p>
+  Use Live Preview to look at <code>about/index.html</code>. The breadcrumb should say Home ➤ About.
+</p>
+<p>
   Now that there’s a page at <code>/about/</code>, open <code>privacy-policy.html</code> &amp; turn About in its breadcrumb into a link: <code>&lt;li&gt;&lt;a href="/about/"&gt;About&lt;/a&gt;&lt;/li&gt;</code>.
 </p>
 
@@ -116,23 +122,18 @@ managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping
 <h2 style="font-family: Monaco, Menlo, Consolas, 'Courier New', monospace !important; color: #d01a19;">case-managers.html</h2>
 <h3>Create the page</h3>
 <p>
-  In the <code>about</code> folder, create a new file named <code>case-managers.html</code> using the <code>HTML.html</code> template. Then do what you just did on <code>about/index.html</code>:
+  In the <code>about</code> folder, create a new file named <code>case-managers.html</code> using the <code>HTML.html</code> template. Then do what you just did on <code>about/index.html</code>, but copy from <code>about/index.html</code> this time:
 </p>
 <ul>
   <li>Change the <code>&lt;title&gt;</code> to <code>Case Managers :: Herbert West Landscaping</code></li>
-  <li>Enter <code>&lt;script src="/js/include.js" defer&gt;&lt;/script&gt;</code> in <code>&lt;head&gt;</code>, right below the <code>&lt;link&gt;</code></li>
-  <li>Copy <code>&lt;header&gt; … &lt;/header&gt;</code> from <code>about/index.html</code> &amp; paste it right after <code>&lt;body&gt;</code></li>
+  <li>Copy the two <code>&lt;script&gt;</code> elements from the <code>&lt;head&gt;</code> of <code>about/index.html</code> &amp; paste them right below the <code>&lt;link&gt;</code></li>
+  <li>Copy <code>&lt;header id="header"&gt; … &lt;/header&gt;</code> from <code>about/index.html</code> &amp; paste it right after <code>&lt;body&gt;</code></li>
   <li>Copy the <code>&lt;script&gt;</code> &amp; <code>&lt;noscript&gt;</code> for the footer from <code>about/index.html</code> &amp; paste them right before <code>&lt;/body&gt;</code></li>
   <li>Between <code>&lt;/header&gt;</code> &amp; the footer’s <code>&lt;script&gt;</code>, enter <code>&lt;main&gt;</code> &amp; <code>&lt;/main&gt;</code></li>
 </ul>
 <p>
-  Change the breadcrumb so that About is a link &amp; Case Managers is the last item:
+  You don’t have to touch the breadcrumb: <code>breadcrumb.js</code> reads the URL &amp; makes Home ➤ About ➤ Case Managers all by itself. Use Live Preview to check, &amp; click About to make sure it takes you to your new About page.
 </p>
-<pre><code>&lt;ol&gt;
-  &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href="/about/"&gt;About&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;Case Managers&lt;/li&gt;
-&lt;/ol&gt;</code></pre>
 <p>
   You’re going to need some new images. Look inside <code>images/about</code>: if you don’t see <code>managers.webp</code> &amp; a folder named <code>managers</code>, download <a href="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/herbert-west-images.zip">herbert-west-images.zip</a> again &amp; copy them from it.
 </p>
@@ -612,7 +613,7 @@ managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping
   Copy the code from <a href="https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping-assignments/main/js/managers.js">https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping-assignments/main/js/managers.js</a> into <code>managers.js</code> &amp; save it.
 </p>
 <p>
-  Enter <code>&lt;script src="/js/managers.js" defer&gt;&lt;/script&gt;</code> in the <code>&lt;head&gt;</code> of <code>case-managers.html</code>, right below the <code>&lt;script&gt;</code> for <code>include.js</code>.
+  Enter <code>&lt;script src="/js/managers.js" defer&gt;&lt;/script&gt;</code> in the <code>&lt;head&gt;</code> of <code>case-managers.html</code>, right below the <code>&lt;script&gt;</code> for <code>breadcrumb.js</code>.
 </p>
 <p>
   Use Live Preview to look at <code>case-managers.html</code>, &amp; try this:
