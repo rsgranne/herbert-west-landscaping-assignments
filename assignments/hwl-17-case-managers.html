@@ -1,6 +1,6 @@
 <!--
 main-9.css, about/index-1.html, about/privacy-policy-4.html, about/case-managers-1.html;
-~3,560 words;
+~3,520 words;
 managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping-assignments/main/js/managers.js
 -->
 <p>
@@ -27,7 +27,6 @@ managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping
       <li><code>aria-label</code>: Gives an element a name that screen readers read aloud</li>
     </ul>
   </li>
-  <li><i>Mobile-first</i> media queries using <code>min-width</code></li>
   <li>
     CSS pseudo-classes
     <ul>
@@ -73,7 +72,7 @@ managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping
   You’re going to see a lot of class names in this assignment that look a little odd: <code>btn</code>, <code>btn-primary</code>, <code>btn-group</code>, <code>mb-3</code>, &amp; <code>card-img-top</code>, among others. They all come from Bootstrap, the CSS framework we’ll be using at the end of the semester. We did the same thing in the Flexbox assignment with <code>card</code>, <code>card-body</code>, &amp; <code>h-100</code>.
 </p>
 <p>
-  For now, we’ll write our own CSS for those classes. When we get to Bootstrap, you’ll link to Bootstrap’s CSS &amp; delete most of ours, &amp; the HTML on this page won’t have to change at all. Future you will thank present you.
+  For now, we’ll write our own CSS for those classes. When we get to Bootstrap, you’ll link to Bootstrap’s CSS &amp; delete most of ours, &amp; the HTML on this page won’t have to change at all. Future you will thank present you. And will thank me too, of course, for just being such an all-around good fella.
 </p>
 
 <!-- about/index.html -->
@@ -82,7 +81,7 @@ managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping
   The Case Managers page goes in the <code>about</code> folder, which has never had a home page of its own. Let’s give it one. Keep it simple: this page is just a means to an end.
 </p>
 <p>
-  Why bother? Because both new pages are going to use <code>breadcrumb.js</code>, which you’ve only used on <code>fertilizers.html</code> so far. The script builds the breadcrumb from the URL, so on <code>/about/case-managers.html</code> it will make Home ➤ About ➤ Case Managers, with About linking to <code>/about/</code>. Without a page there, that link would lead nowhere.
+  Why bother? Because both new pages are going to use <code>breadcrumb.js</code>, which you’ve only used on <code>fertilizers.html</code> so far. The script builds the breadcrumb from the URL, so on <code>/about/case-managers.html</code> it will make Home ➤ About ➤ Case Managers, with About linking to <code>/about/</code>. Without a page there, that link would lead into the darkest void, a realm of non-Euclidean geometry whose angles would drive any human who saw them utterly insane.
 </p>
 <p>
   In the <code>about</code> folder, create a new file named <code>index.html</code> using the <code>HTML.html</code> template. Then:
@@ -213,6 +212,9 @@ managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping
 &lt;/noscript&gt;</code></pre>
 <p>
   There’s a lot that’s new in there, so let’s go through it.
+</p>
+<p>
+  First, a confession: <code>&lt;fieldset&gt;</code>, <code>&lt;legend&gt;</code>, &amp; <code>&lt;button&gt;</code> are elements you normally find in forms, &amp; we haven’t done forms. We’re not really going to do them now, either. In the same way that you’re using JavaScript in this assignment without learning JavaScript, you’re going to use a few form elements without really learning forms. I’ll explain what each one does so you know why it’s there, but that’s about it. If you want to learn more, take a look at my <a href="https://granneman.com/downloads/web-dev/Forms.pdf">Forms</a> slides.
 </p>
 <p>
   A <code>&lt;fieldset&gt;</code> groups related controls together, &amp; its <code>&lt;legend&gt;</code> gives that group a caption. Screen readers announce the <code>&lt;legend&gt;</code> when someone moves into the group, so they know what all those buttons are for. You usually see <code>&lt;fieldset&gt;</code> inside a <code>&lt;form&gt;</code>, but it’s perfectly valid HTML without one, &amp; we don’t need a <code>&lt;form&gt;</code>, since these buttons don’t send anything anywhere.
@@ -517,39 +519,15 @@ managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping
 </p>
 <pre><code>.managers {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 20px;
   margin-bottom: 2rem;
-}
-
-@media (min-width: 576px) {
-  .managers {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 768px) {
-  .managers {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (min-width: 1400px) {
-  .managers {
-    grid-template-columns: repeat(4, 1fr);
-  }
 }</code></pre>
 <p>
-  Save, &amp; then drag the right edge of your browser window to make it narrower &amp; wider. You’ll see 1 column, then 2, then 3, then 4.
+  Look familiar? That’s the magic line the Grid assignment ended with. Save, &amp; then drag the right edge of your browser window to make it narrower &amp; wider. Grid fits in as many columns as it can, as long as each one is at least <code>250px</code> wide: 1 column on a phone, then 2, then 3, then 4 or more on a big monitor.
 </p>
 <p>
-  In the Grid assignment, we started with a layout for tablets, used <code>max-width</code> to change it for phones, &amp; used both <code>min-width</code> &amp; <code>max-width</code> to change it for bigger screens. This time we’re doing it the other way around, which is called <i>mobile first</i>. The rule without a media query is the layout for phones: 1 column. Every media query after it uses only <code>min-width</code>, &amp; each one says, “At this width <em>or wider</em>, do this instead.”
-</p>
-<p>
-  At 800px wide, for instance, both the <code>576px</code> &amp; the <code>768px</code> media queries match. Which one wins? The one that comes later in <code>main.css</code>: that’s the cascade at work. That’s why mobile-first media queries always go in order from smallest to largest, &amp; at 800px you get 3 columns.
-</p>
-<p>
-  Why <code>576px</code>, <code>768px</code>, &amp; <code>1400px</code>? They’re Bootstrap’s breakpoints (Bootstrap also has <code>992px</code> &amp; <code>1200px</code>, which we don’t need here). Bootstrap is mobile first, &amp; every one of its breakpoints uses <code>min-width</code>, so the way you’re writing media queries now is exactly how Bootstrap thinks.
+  As you’ll see once the filters are working, there’s a problem hiding in that line. We’ll fix it later.
 </p>
 
 <h3>The cards inside the grid</h3>
@@ -633,6 +611,9 @@ managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping
   <li>Click Earth. Two left.</li>
   <li>Click All in each row, then click Good &amp; Monster. Nothing at all! There are no good monsters at Herbert West Landscaping. Sounds about right.</li>
 </ol>
+<p>
+  Did you notice that the cards got bigger as there were fewer of them? Hold on to that thought.
+</p>
 
 <h3>How it works</h3>
 <p>
@@ -653,24 +634,22 @@ managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping
   JavaScript decides <em>what</em> to show; Grid decides <em>where</em>. That’s the really cool part.
 </p>
 
-<h3>Why not <code>auto-fit</code>?</h3>
+<h3><code>auto-fit</code> vs. <code>auto-fill</code></h3>
 <p>
-  The Grid assignment ended with a magic line that replaced a whole bunch of media queries: <code>grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));</code>. So why didn’t we use it here? Let’s find out.
+  Remember how the cards got bigger as you clicked? Let’s push that as far as it will go:
 </p>
 <ol>
-  <li>Comment out the three <code>@media</code> blocks for <code>.managers</code>.</li>
-  <li>In <code>.managers</code>, comment out <code>grid-template-columns: 1fr;</code> &amp; add <code>grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));</code> below it.</li>
-  <li>Save &amp; make your browser window wide. With all 12 cards showing, everything looks fine.</li>
-  <li>Click Good, then Dreams, so that only Randolph Carter is left.</li>
+  <li>Make your browser window wide.</li>
+  <li>Click All in each row, then click Good, then Dreams, so that only Randolph Carter is left.</li>
 </ol>
 <p>
   Whoa. Randolph is now as wide as the whole page, &amp; his picture is gigantic. Here’s why: <code>auto-fit</code> collapses any empty tracks down to nothing, &amp; the tracks that are left (each one is allowed to be as wide as <code>1fr</code>) grab all the leftover space. With 12 cards, there are no empty tracks. With 1 card, every track but one is empty.
 </p>
 <p>
-  Now change <code>auto-fit</code> to <code>auto-fill</code> &amp; save. Randolph shrinks back to normal! <code>auto-fill</code> keeps the empty tracks around even when there’s nothing in them, so a lone card stays as wide as one column.
+  The fix is one word. In <code>.managers</code>, change <code>auto-fit</code> to <code>auto-fill</code> &amp; save. Randolph shrinks back to normal! <code>auto-fill</code> keeps the empty tracks around even when there’s nothing in them, so a lone card stays as wide as one column.
 </p>
 <p>
-  So <code>auto-fill</code> would work on this page. Even so, put everything back the way it was: delete the <code>auto-fill</code> line &amp; uncomment <code>grid-template-columns: 1fr;</code> &amp; the three <code>@media</code> blocks. Why? Because breakpoints are how Bootstrap works, &amp; that’s where we’re headed. Both techniques are good to know: <code>auto-fit</code> is great when the number of items never changes, &amp; <code>auto-fill</code> is safer when items come &amp; go.
+  Both are good to know. <code>auto-fit</code> is great when the number of items never changes, like the employees in the Grid assignment. <code>auto-fill</code> is safer when items come &amp; go, like our case managers.
 </p>
 
 <h2>Add your own manager</h2>

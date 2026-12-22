@@ -370,27 +370,9 @@ body > noscript:last-of-type {
 
 .managers {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 20px;
   margin-bottom: 2rem;
-}
-
-@media (min-width: 576px) {
-  .managers {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 768px) {
-  .managers {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (min-width: 1400px) {
-  .managers {
-    grid-template-columns: repeat(4, 1fr);
-  }
 }
 
 .managers > .card {
