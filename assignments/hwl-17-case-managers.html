@@ -246,7 +246,7 @@ managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping
   Notice that the All button in each row starts with a class of <code>btn-primary</code>, while every other button has <code>btn-outline-primary</code>. In a minute you’ll write CSS so that <code>btn-primary</code> is filled in with color &amp; <code>btn-outline-primary</code> is just an outline. That way you can always see which button in each row is chosen. Later, when you click a button, JavaScript will move <code>btn-primary</code> to it.
 </p>
 <p>
-  Finally, remember <code>&lt;noscript&gt;</code> from the JavaScript includes assignment? Without JavaScript, these buttons do nothing at all, so we let people know that they can still see every manager.
+  Finally, remember <code>&lt;noscript&gt;</code> from the JavaScript includes assignment? If someone isn’t running JavaScript, the filter buttons won’t do anything when they click them, &amp; they’d have no idea why. So the <code>&lt;noscript&gt;</code> tells them that they’re missing out on filtering because JavaScript isn’t running, but that they can still see all of the managers.
 </p>
 
 <h3>The cards</h3>
