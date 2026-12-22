@@ -378,7 +378,7 @@ managers.js: https://chnsa.ws/273
   <li>Buttons don’t inherit the font of the page around them; browsers give them their own, usually smaller, font. <code>font: inherit</code> tells the button to use the same font as everything else.</li>
   <li><code>cursor: pointer</code> turns the mouse pointer into a hand when it’s over a button, so people know they can click it.</li>
   <li><code>:hover</code> is a pseudo-class that matches an element while the mouse is over it, so an outlined button fills in when you point at it.</li>
-  <li><code>hsl(216, 98%, 52%)</code> is Bootstrap’s blue, &amp; <code>hsl(150, 70%, 31%)</code> is the Herbert West green we’ve used all semester (it’s nearly identical to Bootstrap’s green for <code>btn-success</code>).</li>
+  <li><code>hsl(216, 98%, 52%)</code> is Bootstrap’s blue, &amp; <code>hsl(150, 70%, 31%)</code> is the Herbert West green we’ve used all semester.</li>
 </ul>
 <p>
   Now for the button groups:
@@ -399,7 +399,7 @@ managers.js: https://chnsa.ws/273
   border-bottom-right-radius: 0;
 }</code></pre>
 <p>
-  <code>inline-flex</code> works just like <code>flex</code>, except that the flex container itself sits inline, so the group can sit on the same line as its bold label. <code>flex-wrap: wrap</code> lets the buttons move down to a new line when they run out of room. Without it, the six Environment buttons would run right off the side of a phone’s screen. Don’t believe me? Fool! Comment out <code>flex-wrap: wrap</code>, save, &amp; drag your browser window narrow. Then uncomment it.
+  <code>inline-flex</code> works just like <code>flex</code>, except that the flex container itself sits inline, so the group can sit on the same line as its bold label. <code>flex-wrap: wrap</code> lets the buttons move down to a new line when they run out of room. Without it, the six Environment buttons would run right off the side of a phone’s screen. Don’t believe me? Fool! Comment out <code>flex-wrap: wrap</code>, save, &amp; drag your browser window narrow. Then uncomment it. Now you will never doubt me again!
 </p>
 <p>
   Remember <code>:not(:last-child)</code> from the breadcrumb? It’s back, &amp; it brought a sibling: <code>:first-child</code>, which selects the first child of a parent element. Together, those two rules make the buttons in each row look like a single control: every button except the first loses its rounded left corners, &amp; every button except the last loses its rounded right corners. <code>margin-left: -1px</code> pulls each button 1 pixel to the left so that the borders of buttons next to each other overlap, instead of doubling up into a 2px line.
@@ -522,7 +522,7 @@ managers.js: https://chnsa.ws/273
   <li>Click Evil. Five managers are left: Cthulhu, Star Vampire, Nyarlathotep, The King in Yellow, &amp; Shub-Niggurath. Watch the grid as you click: the cards that are left slide over to fill the gaps.</li>
   <li>Click Deity. Now you’re down to three: Cthulhu, Nyarlathotep, &amp; Shub-Niggurath.</li>
   <li>Click Earth. Two left.</li>
-  <li>Click All in each row, then click Good &amp; Monster. Nothing at all! There are no good monsters at Herbert West Landscaping! You silly person — do you really think Cthulhu’s gonna give you a discount if you sign up for monthly landscaping?</li>
+  <li>Click All in each row, then click Good &amp; Monster. Nothing at all! There are no good monsters at Herbert West Landscaping! Oh, you sweet, naïve mortal — do you really think Cthulhu’s gonna give you a discount if you sign up for quarterly tree trimming?</li>
 </ol>
 <p>
   Did you notice that the cards got bigger as there were fewer of them? Hold on to that thought.
