@@ -1,6 +1,6 @@
 <!--
 main-9.css, case-managers-1.txt, about/index-1.html, about/privacy-policy-4.html, about/case-managers-1.html;
-~4,570 words;
+~4,810 words;
 managers.js: https://chnsa.ws/273
 -->
 <p>
@@ -67,9 +67,9 @@ managers.js: https://chnsa.ws/273
   <li>
     <b>HTML</b> holds the information. Each card says the following about its manager:
     <ul>
-      <li>Alignment (good, neutral, evil, or cosmic)</li>
-      <li>Type (deity, human, or monster)</li>
-      <li>Where it lives (e.g., space, aquatic, or dreams)</li>
+      <li>Alignment: good, neutral, evil, or cosmic</li>
+      <li>Type: deity, human, or monster</li>
+      <li>Where it lives: space, the sea, or dreams, for example</li>
     </ul>
   </li>
   <li><b>JavaScript</b> listens for clicks on the buttons, compares each card to the buttons you’ve chosen, &amp; adds the class <code>is-hidden</code> to the cards that don’t match (a perfect use for JavaScript!).</li>
@@ -77,7 +77,7 @@ managers.js: https://chnsa.ws/273
   <li><b>Grid</b> rearranges the cards that are left. Automatically. Without a single line of JavaScript telling it to. Sweet!</li>
 </ol>
 <p>
-  That last step is the cool part, &amp; it’s why I wanted you to see Grid &amp; JavaScript working together. As with the JavaScript includes assignment, the purpose of this assignment is not to teach you JavaScript; it’s to teach you how to <em>use</em> JavaScript, &amp; to read it well enough to know what it’s doing.
+  That last step is the nifty part, &amp; it’s why I wanted you to see Grid &amp; JavaScript working together. As with the JavaScript includes assignment, the purpose of this assignment is not to teach you JavaScript; it’s to teach you how to <em>use</em> JavaScript, &amp; to read it well enough to know what it’s doing.
 </p>
 
 <h3>About all those strange class names</h3>
@@ -143,7 +143,7 @@ managers.js: https://chnsa.ws/273
 <h2 style="font-family: Monaco, Menlo, Consolas, 'Courier New', monospace !important; color: #d01a19;">case-managers.html</h2>
 <h3>Create the page</h3>
 <p>
-  In the <code>about</code> folder, create a new file named <code>case-managers.html</code> using the <code>HTML.html</code> template. Then do what you just did on <code>about/index.html</code>, but copy from <code>about/index.html</code> this time:
+  In the <code>about</code> folder, create a new file named <code>case-managers.html</code> using the <code>HTML.html</code> template. Then set it up, copying from <code>about/index.html</code>:
 </p>
 <ul>
   <li>Change the <code>&lt;title&gt;</code> to <code>Case Managers :: Herbert West Landscaping</code></li>
@@ -165,18 +165,21 @@ managers.js: https://chnsa.ws/273
 </p>
 <pre><code>&lt;h1&gt;They’re all perfectly lovely, uh… things&lt;/h1&gt;
 
-&lt;img src="/images/about/managers.webp" alt="Smiling men in glasses &amp; ties sit in an office next to green, tentacled monsters, one of them holding a coffee mug" width="2000" height="400" class="img-fluid"&gt;
+&lt;img src="/images/about/managers.webp" alt="" width="2000" height="400" class="img-fluid"&gt;
 
 &lt;div class="container"&gt;
   &lt;h2&gt;Choose your customer care manager&lt;/h2&gt;
 &lt;/div&gt;</code></pre>
 <p>
-  You already have <code>.img-fluid</code> in <code>main.css</code> from an earlier assignment (&amp; yes, that’s a Bootstrap class name too). You also have <code>.container</code> from the Flexbox assignment. Everything else we add to the HTML in this assignment goes inside that <code>.container</code>, after the <code>&lt;h2&gt;</code>.
+  Look at <code>managers.webp</code> &amp; write a good <code>alt</code> for it. I left that part to you.
+</p>
+<p>
+  You already have <code>.img-fluid</code> in <code>main.css</code> from an earlier assignment (&amp; yep, that’s a Bootstrap class name too). You also have <code>.container</code> from the Flexbox assignment. Everything else we add to the HTML in this assignment goes inside that <code>.container</code>, after the <code>&lt;h2&gt;</code>.
 </p>
 
 <h3>The filters</h3>
 <p>
-  Enter this right after the <code>&lt;h2&gt;</code>:
+  Enter this right after the <code>&lt;h2&gt;</code> (I could have had you fill this out manually, but out of the goodness in my heart, I’m giving you the code):
 </p>
 <pre><code>&lt;fieldset class="filters"&gt;
   &lt;legend&gt;Narrow down your choices&lt;/legend&gt;
@@ -227,7 +230,7 @@ managers.js: https://chnsa.ws/273
   There’s a lot that’s new in there, so let’s go through it.
 </p>
 <p>
-  First, a confession: <code>&lt;fieldset&gt;</code>, <code>&lt;legend&gt;</code>, &amp; <code>&lt;button&gt;</code> are elements you normally find in forms, &amp; we haven’t done forms. We’re not really going to do them now, either. In the same way that you’re using JavaScript in this assignment without learning JavaScript, you’re going to use a few form elements without really learning forms. I’ll explain what each one does so you know why it’s there, but that’s about it. If you want to learn more, take a look at my <a href="https://granneman.com/downloads/web-dev/Forms.pdf">Forms</a> slides.
+  First, a confession: <code>&lt;fieldset&gt;</code>, <code>&lt;legend&gt;</code>, &amp; <code>&lt;button&gt;</code> are elements you normally find in forms, &amp; we haven’t done forms. We’re not really going to do them now, either. In the same way that you’re using JavaScript in this assignment without learning JavaScript, you’re going to use a few form elements without really learning forms. I’ll explain what each one does so you know why it’s there, but that’s about it. If you want to learn more, take a look at my <a href="https://granneman.com/downloads/web-dev/Forms.pdf"><i>Forms: Collecting Information in a Usable Way</i></a> slides (don’t forget the <a href="https://granneman.com/downloads/web-dev/Forms.txt">notes</a> too).
 </p>
 <p>
   A <code>&lt;fieldset&gt;</code> groups related controls together, &amp; its <code>&lt;legend&gt;</code> gives that group a caption. Screen readers announce the <code>&lt;legend&gt;</code> when someone moves into the group, so they know what all those buttons are for. You usually see <code>&lt;fieldset&gt;</code> inside a <code>&lt;form&gt;</code>, but it’s perfectly valid HTML without one, &amp; we don’t need a <code>&lt;form&gt;</code>, since these buttons don’t send anything anywhere.
@@ -238,16 +241,16 @@ managers.js: https://chnsa.ws/273
 <ul>
   <li><code>submit</code>: Sends a form’s information to the server</li>
   <li><code>reset</code>: Clears every field in a form back to how it started. This is a terrible button that should never be on a production form: one slip of the mouse &amp; everything someone typed is gone. If you ever put one on a real form, I will find out, &amp; I will haunt you.</li>
-  <li><code>button</code>: Does nothing on its own</li>
+  <li><code>button</code>: Does nothing on its own; it waits for JavaScript to tell it what to do</li>
 </ul>
 <p>
-  Inside a <code>&lt;form&gt;</code>, a <code>&lt;button&gt;</code> without a <code>type</code> acts like <code>type="submit"</code> &amp; tries to send the form somewhere when you click it. <code>type="button"</code> means “I’m just a button; JavaScript will tell me what to do.”
+  Inside a <code>&lt;form&gt;</code>, a <code>&lt;button&gt;</code> without a <code>type</code> acts like <code>type="submit"</code> &amp; tries to send the form somewhere when you click it. That’s why we use <code>type="button"</code>.
 </p>
 <p>
-  Now look at the attributes on each button: <code>data-alignment</code>, <code>data-type</code>, &amp; <code>data-environment</code>. I made them up! Remember <code>data-*</code> from the Attributes &amp; Values section of my <a href="https://granneman.com/downloads/web-dev/HTML-Overview-Condensed.pdf"><i>HTML Overview Condensed</i></a> slides? HTML lets you invent your own attributes, as long as their names start with <code>data-</code>, &amp; you get to invent their values too (in the slides, <code>data-lovecraft</code> could be <code>cthulhu</code>, <code>yog-sothoth</code>, or <code>nyarlathotep</code>, because I said so). The browser ignores them completely: they don’t change how anything looks or works. They exist to hold information for you &amp; your JavaScript. Here, each button holds the value it stands for: the Evil button has <code>data-alignment="evil"</code>, the Space button has <code>data-environment="space"</code>, &amp; so on. Keep that in mind, because it’s going to matter in a minute.
+  Now look at the attributes on each button: <code>data-alignment</code>, <code>data-type</code>, &amp; <code>data-environment</code>. I made those up. How, you ask incredulously? Remember <code>data-*</code> from the Attributes &amp; Values section of my <a href="https://granneman.com/downloads/web-dev/HTML-Overview-Condensed.pdf"><i>HTML Overview Condensed</i></a> slides? HTML lets you invent your own attributes, as long as their names start with <code>data-</code>, &amp; you get to invent their values too (in the slides, <code>data-lovecraft</code> could be <code>cthulhu</code>, <code>yog-sothoth</code>, or <code>nyarlathotep</code>, because I said so). The browser ignores them completely: they don’t change how anything looks or works. They exist to hold information for you &amp; your JavaScript. Here, each button holds the value it stands for: the Evil button has <code>data-alignment="evil"</code>, the Space button has <code>data-environment="space"</code>, &amp; so on. Keep that in mind, because it’s going to matter in a minute.
 </p>
 <p>
-  To a screen reader, a <code>&lt;div&gt;</code> means nothing at all. <code>role="group"</code> tells it that the buttons inside belong together, &amp; <code>aria-label</code> gives the group a name, so a screen reader announces “Alignment, group” before it reads the buttons.
+  To a screen reader, a <code>&lt;div&gt;</code> means nothing at all (because it has no semantic meaning, remember?). <code>role="group"</code> tells it that the buttons inside belong together, &amp; <code>aria-label</code> gives the group a name, so a screen reader announces “Alignment, group” before it reads the buttons.
 </p>
 <p>
   Notice that the All button in each row starts with a class of <code>btn-primary</code>, while every other button has <code>btn-outline-primary</code>. In a minute you’ll write CSS so that <code>btn-primary</code> is filled in with color &amp; <code>btn-outline-primary</code> is just an outline. That way you can always see which button in each row is chosen. Later, when you click a button, JavaScript will move <code>btn-primary</code> to it.
@@ -258,7 +261,7 @@ managers.js: https://chnsa.ws/273
 
 <h3>The cards</h3>
 <p>
-  Each manager gets a card, &amp; there are 12 managers. Don’t panic: you are <em>not</em> going to paste in 12 cards’ worth of stuff one little piece at a time. You’ll build the first 2 cards yourself, piece by piece, so that you understand what goes into a card &amp; why. After that, you’ll paste in the other 10 cards all at once. Grand total: 11 pastes.
+  Each manager gets a card, &amp; there are 12 managers. Don’t panic: you are <em>not</em> going to paste in 12 cards’ worth of stuff one little piece at a time, because, unlike Cthulhu, I am not completely evil. Just a little bitty bit evil. You’ll build the first 2 cards yourself, piece by piece, so that you understand what goes into a card &amp; why. After that, you’ll paste in the other 10 cards all at once. Grand total: 11 pastes.
 </p>
 <p>
   First, make the box that will hold all of the cards. Right after the <code>&lt;noscript&gt;</code>, still inside <code>.container</code>, enter this:
@@ -301,19 +304,9 @@ managers.js: https://chnsa.ws/273
 <p>
   Why paste the first line &amp; the <code>&lt;img&gt;</code> instead of typing in the values yourself? Because one typo in those values &amp; the card won’t show up when it should, or its picture won’t appear. When you’re done, the first card should look like this:
 </p>
-<pre><code>&lt;div class=&quot;card&quot; data-alignment=&quot;neutral&quot; data-type=&quot;human&quot; data-environment=&quot;earth&quot;&gt;
-  &lt;img src=&quot;/images/about/managers/abdul-alhazred.webp&quot; alt=&quot;An old man glares at the screen with a crazed look&quot; class=&quot;card-img-top&quot;&gt;
-  &lt;div class=&quot;card-body&quot;&gt;
-    &lt;h3 class=&quot;card-title&quot;&gt;Abdul Alhazred&lt;/h3&gt;
-    &lt;p class=&quot;card-text&quot;&gt;
-      The mad Arab who was devoured after he wrote the &lt;i&gt;Necronomicon&lt;/i&gt;
-    &lt;/p&gt;
-    &lt;p class=&quot;card-text&quot;&gt;
-      “The secrets of perfect lawn care lie hidden… but I’ll translate them for a small fee.”
-    &lt;/p&gt;
-    &lt;button type=&quot;button&quot; class=&quot;btn btn-success&quot;&gt;Select&lt;/button&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre>
+<p>
+  <img style="width: 660px; max-width: 100%; height: auto;" src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/case-managers-card-1-code.webp" alt="The finished code for Abdul Alhazred’s card in VS Code" width="1320" height="900">
+</p>
 <p>
   Now do the same thing with the second empty card, using what’s under the <code>2</code> for the Shoggoth.
 </p>
@@ -329,10 +322,10 @@ managers.js: https://chnsa.ws/273
   The important part is the three <code>data-</code> attributes on <code>&lt;div class="card"&gt;</code>. They use the same names as the ones on the buttons, &amp; that’s no accident. Abdul Alhazred is <code>data-alignment="neutral"</code>, <code>data-type="human"</code>, &amp; <code>data-environment="earth"</code>. When you click the Neutral button, the JavaScript goes looking for cards whose <code>data-alignment</code> is <code>neutral</code>. The values on the buttons &amp; on the cards have to match exactly (same spelling, same lowercase letters), or the filter won’t find the card.
 </p>
 <p>
-  You’ve built 2 cards, so you know exactly what’s in one. There’s no need to do that 10 more times! At the bottom of <code>case-managers-1.txt</code>, under <code>3–12</code>, are the other 10 cards, all in one chunk. Copy all of it &amp; paste it right after the Shoggoth’s card, still inside <code>.managers</code>. That’s paste number 11, &amp; you’re done.
+  You’ve built 2 cards, so you know exactly what’s in one. There’s no need to do that 10 more times! At the bottom of <code>case-managers-1.txt</code>, under <code>3–12</code>, are the other 10 cards, all in one chunk. Copy all of it &amp; paste it right after the Shoggoth’s card, still inside <code>&lt;div class="managers"&gt;</code>. That’s paste number 11, &amp; you’re done.
 </p>
 <p>
-  Save &amp; look at <code>case-managers.html</code> with Live Preview. Holy macaroni! Twelve enormous pictures, stacked one on top of the other, all the way down. Time for some CSS.
+  Save &amp; look at <code>case-managers.html</code> with Live Preview. Holy macaroni! Twelve enormous pictures, stacked one on top of the other, all the way down. Time for some CSS (it’s always time for some CSS!).
 </p>
 
 <!-- main.css -->
@@ -406,7 +399,7 @@ managers.js: https://chnsa.ws/273
   border-bottom-right-radius: 0;
 }</code></pre>
 <p>
-  <code>inline-flex</code> works just like <code>flex</code>, except that the flex container itself sits inline, so the group can sit on the same line as its bold label. <code>flex-wrap: wrap</code> lets the buttons move down to a new line when they run out of room. Without it, the six Environment buttons would run right off the side of a phone’s screen. Don’t believe me? Comment out <code>flex-wrap: wrap</code>, save, &amp; drag your browser window narrow. Then uncomment it.
+  <code>inline-flex</code> works just like <code>flex</code>, except that the flex container itself sits inline, so the group can sit on the same line as its bold label. <code>flex-wrap: wrap</code> lets the buttons move down to a new line when they run out of room. Without it, the six Environment buttons would run right off the side of a phone’s screen. Don’t believe me? Fool! Comment out <code>flex-wrap: wrap</code>, save, &amp; drag your browser window narrow. Then uncomment it.
 </p>
 <p>
   Remember <code>:not(:last-child)</code> from the breadcrumb? It’s back, &amp; it brought a sibling: <code>:first-child</code>, which selects the first child of a parent element. Together, those two rules make the buttons in each row look like a single control: every button except the first loses its rounded left corners, &amp; every button except the last loses its rounded right corners. <code>margin-left: -1px</code> pulls each button 1 pixel to the left so that the borders of buttons next to each other overlap, instead of doubling up into a 2px line.
@@ -483,13 +476,13 @@ managers.js: https://chnsa.ws/273
   text-indent: -.45em;
 }</code></pre>
 <p>
-  <code>text-indent</code> normally indents the first line of a paragraph. A negative value does the opposite &amp; pulls the first line out to the left. <code>.45em</code> is about the width of a “ character, so the quotation mark hangs out on its own &amp; the words line up.
+  <code>text-indent</code> normally indents the first line of a paragraph. A negative value does the opposite &amp; pulls the first line out to the left. <code>.45em</code> is about the width of a left curly quote character (the “), so the quotation mark hangs out on its own &amp; the words line up.
 </p>
 <p>
-  In the JavaScript includes assignment you learned about <code>:last-of-type</code>. <code>:nth-of-type()</code> is its cousin: it counts only elements of a particular type &amp; selects the one whose number you put inside the <code>()</code>. Each <code>.card-body</code> contains an <code>&lt;h3&gt;</code>, a <code>&lt;p&gt;</code>, another <code>&lt;p&gt;</code>, &amp; a <code>&lt;button&gt;</code>, so <code>p:nth-of-type(2)</code> selects the second paragraph: the quote. The <code>margin-bottom</code> gives the Select button some room when the quote is the longest text in its row.
+  In the JavaScript includes assignment you learned about <code>:last-of-type</code>. <code>:nth-of-type()</code> is its cousin: it counts only elements of a particular type &amp; selects the one whose number you put inside the <code>()</code>. Each <code>.card-body</code> contains an <code>&lt;h3&gt;</code>, a <code>&lt;p&gt;</code>, another <code>&lt;p&gt;</code>, &amp; a <code>&lt;button&gt;</code>, so <code>p:nth-of-type(2)</code> selects the second paragraph, the quote, &amp; ignores the <code>&lt;h3&gt;</code> &amp; the <code>&lt;button&gt;</code>, so they don’t count. The <code>margin-bottom</code> gives the Select button some room when the quote is the longest text in its row.
 </p>
 <p>
-  (There’s actually a CSS property made for this, <code>hanging-punctuation</code>, but as I write this, only Safari supports it.)
+  (There’s actually a CSS property made for this, <code>hanging-punctuation</code>, but as I write this, <a href="https://caniuse.com/css-hanging-punctuation">only Safari supports it</a>.)
 </p>
 
 <h3>Hiding cards</h3>
@@ -508,13 +501,13 @@ managers.js: https://chnsa.ws/273
   <li><code>.managers &gt; .card.is-hidden</code> has 3 classes, so it’s <code>0,3,0</code>, &amp; it wins.</li>
 </ul>
 <p>
-  (<code>.card.is-hidden</code> is a compound selector: with no space between the two classes, it means “an element that has <em>both</em> classes.”)
+  (<code>.card.is-hidden</code> is a compound selector: with no space between the two classes, it means “an element that has <em>both</em> classes” — hopefully you remember that.)
 </p>
 
 <!-- managers.js -->
 <h2 style="font-family: Monaco, Menlo, Consolas, 'Courier New', monospace !important; color: #d01a19;">managers.js</h2>
 <p>
-  Create a new file in <code>js</code>: <code>managers.js</code>.
+  Create a new file in the <code>js</code> folder named <code>managers.js</code>.
 </p>
 <p>
   Copy the code from <a href="https://chnsa.ws/273" rel="nofollow">https://chnsa.ws/273</a> into <code>managers.js</code> &amp; save it.
@@ -529,7 +522,7 @@ managers.js: https://chnsa.ws/273
   <li>Click Evil. Five managers are left: Cthulhu, Star Vampire, Nyarlathotep, The King in Yellow, &amp; Shub-Niggurath. Watch the grid as you click: the cards that are left slide over to fill the gaps.</li>
   <li>Click Deity. Now you’re down to three: Cthulhu, Nyarlathotep, &amp; Shub-Niggurath.</li>
   <li>Click Earth. Two left.</li>
-  <li>Click All in each row, then click Good &amp; Monster. Nothing at all! There are no good monsters at Herbert West Landscaping. Sounds about right.</li>
+  <li>Click All in each row, then click Good &amp; Monster. Nothing at all! There are no good monsters at Herbert West Landscaping! You silly person — do you really think Cthulhu’s gonna give you a discount if you sign up for monthly landscaping?</li>
 </ol>
 <p>
   Did you notice that the cards got bigger as there were fewer of them? Hold on to that thought.
