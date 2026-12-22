@@ -493,7 +493,15 @@ managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping
   display: none;
 }</code></pre>
 <p>
-  <code>is-hidden</code> is the class that the JavaScript will add to every card that doesn’t match your choices. So why not just use <code>.is-hidden</code> as the selector? Specificity! <code>.managers &gt; .card</code> sets <code>display: flex</code> &amp; has a specificity of 2 classes. <code>.is-hidden</code> by itself would be only 1 class, so it would lose, &amp; the cards would never disappear, no matter what the JavaScript did. <code>.managers &gt; .card.is-hidden</code> has 3 classes, so it wins. (<code>.card.is-hidden</code>, with no space between the two classes, means “an element that has <em>both</em> classes.”)
+  <code>is-hidden</code> is the class that the JavaScript will add to every card that doesn’t match your choices. So why not just use <code>.is-hidden</code> as the selector? Specificity! Remember the <i>a,b,c</i> numbers from the Specificity section of my <a href="https://granneman.com/downloads/web-dev/CSS-Overview-Condensed.pdf"><i>CSS Overview Condensed</i></a> slides? Let’s figure them out:
+</p>
+<ul>
+  <li><code>.managers &gt; .card</code> is the rule that sets <code>display: flex</code>. It has 2 classes (&amp; the <code>&gt;</code> is a combinator, which doesn’t count), so its specificity is <code>0,2,0</code>.</li>
+  <li><code>.is-hidden</code> by itself would be <code>0,1,0</code>. That loses to <code>0,2,0</code>, so the cards would never disappear, no matter what the JavaScript did.</li>
+  <li><code>.managers &gt; .card.is-hidden</code> has 3 classes, so it’s <code>0,3,0</code>, &amp; it wins.</li>
+</ul>
+<p>
+  (<code>.card.is-hidden</code> is a compound selector: with no space between the two classes, it means “an element that has <em>both</em> classes.”)
 </p>
 
 <!-- managers.js -->
