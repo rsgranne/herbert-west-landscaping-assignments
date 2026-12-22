@@ -429,7 +429,7 @@ managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping
   margin-bottom: 2rem;
 }</code></pre>
 <p>
-  Look familiar? That’s the magic line the Grid assignment ended with. Save, &amp; then drag the right edge of your browser window to make it narrower &amp; wider. Grid fits in as many columns as it can, as long as each one is at least <code>250px</code> wide: 1 column on a phone, then 2, then 3, then 4 or more on a big monitor.
+  Look familiar? <code>grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));</code> is the magic line the Grid assignment ended with. Save, &amp; then drag the right edge of your browser window to make it narrower &amp; wider. Grid fits in as many columns as it can, as long as each one is at least <code>250px</code> wide: 1 column on a phone, then 2, then 3, then 4 or more on a big monitor.
 </p>
 <p>
   As you’ll see once the filters are working, there’s a problem hiding in that line. We’ll fix it later.
