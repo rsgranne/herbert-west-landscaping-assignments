@@ -153,17 +153,17 @@ Original instructions at https://chnsa.ws/25r
   &lt;h2&gt;Nyarlathotep&lt;/h2&gt;
   &lt;p&gt;Abdul Alhazred&lt;/p&gt;
   &lt;p&gt;Randolph Carter&lt;/p&gt;
-  &lt;h2&gt;Hastur&lt;/h2&gt;
-  &lt;p&gt;The King in Yellow&lt;/p&gt;
-&lt;div&gt;</code></pre>
+  &lt;h2&gt;Yog-Sothoth&lt;/h2&gt;
+  &lt;p&gt;Wilbur Whateley&lt;/p&gt;
+&lt;/div&gt;</code></pre>
 <p>
-  Now let&rsquo;s say I had this selector in my CSS: <code>div > *:last-child</code>. That tells the rendering engine to match the element that is the last child of the <code>&lt;div&gt;</code>, which in this case would be the <code>&lt;p&gt;</code> around The King in Yellow.
+  Now let&rsquo;s say I had this selector in my CSS: <code>div > *:last-child</code>. That tells the rendering engine to match the element that is the last child of the <code>&lt;div&gt;</code>, which in this case would be the <code>&lt;p&gt;</code> around Wilbur Whateley.
 </p>
 <p>
   What if I added a <code>&lt;ul&gt;</code> after that last <code>&lt;p&gt;</code>? Then <code>:last-child</code> would now match the <code>&lt;ul&gt;</code> because that would now be the last child of <code>&lt;div&gt;</code>. Got it?
 </p>
 <p>
-  Now <code>:last-child</code> hopefully makes sense, &amp; you will be using it shorly below, so that will help you understand it even more. But what is <code>:last-of-type</code>?
+  Now <code>:last-child</code> hopefully makes sense, &amp; you will be using it shortly below, so that will help you understand it even more. But what is <code>:last-of-type</code>?
 </p>
 <p>
   What if I want to target the last <code>&lt;h2&gt;</code> in the <code>&lt;div&gt;</code> &amp; put a special border on top of it to distinguish that last implicit section in the <code>&lt;div&gt;</code>? And what if someone editing this page might put another <code>&lt;h2&gt;</code> &amp; a few <code>&lt;p&gt;</code>s after the current last <code>&lt;p&gt;</code> in the <code>&lt;div&gt;</code>, like this:
@@ -172,11 +172,11 @@ Original instructions at https://chnsa.ws/25r
   &lt;h2&gt;Nyarlathotep&lt;/h2&gt;
   &lt;p&gt;Abdul Alhazred&lt;/p&gt;
   &lt;p&gt;Randolph Carter&lt;/p&gt;
-  &lt;h2&gt;Hastur&lt;/h2&gt;
-  &lt;p&gt;The King in Yellow&lt;/p&gt;
+  &lt;h2&gt;Yog-Sothoth&lt;/h2&gt;
+  &lt;p&gt;Wilbur Whateley&lt;/p&gt;
   &lt;h2&gt;Cthulhu&lt;/h2&gt;
   &lt;p&gt;Deep Ones&lt;/p&gt;
-&lt;div&gt;</code></pre>
+&lt;/div&gt;</code></pre>
 <p>
   I could put a class on the last <code>&lt;h2&gt;</code>, but every time another <code>&lt;h2&gt;</code> was added or removed at the end, I&rsquo;d have to remove & re-apply the class, & there is no way I&rsquo;m going to do that. So how do I target not the last child but instead the last <code>&lt;h2&gt;</code> inside the <code>&lt;div&gt;</code>? With <code>:last-of-type</code>, specifically, <code>div > h2:last-of-type</code>.
 </p>
