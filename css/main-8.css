@@ -192,18 +192,6 @@ body > noscript:last-of-type {
   flex: 1;
 }
 
-@media (max-width: 767px) {
-  .container {
-    padding-left: .25rem;
-    padding-right: .25rem;
-  }
-
-  .row {
-    flex-direction: column;
-    row-gap: 1rem;
-  }
-}
-
 .card {
   border: 1px solid lightgray;
   border-radius: .5rem;
