@@ -1,3 +1,4 @@
+// https://chnsa.ws/273
 // To use, insert the following in <head>: <script src="/js/managers.js" defer></script>
 
 // Select all character cards
