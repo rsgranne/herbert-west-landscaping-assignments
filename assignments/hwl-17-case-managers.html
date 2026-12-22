@@ -1,6 +1,6 @@
 <!--
-main-9.css, about/index-1.html, about/privacy-policy-4.html, about/case-managers-1.html;
-~3,680 words;
+main-9.css, case-managers-1.txt, about/index-1.html, about/privacy-policy-4.html, about/case-managers-1.html;
+~4,080 words;
 managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping-assignments/main/js/managers.js
 -->
 <p>
@@ -243,21 +243,70 @@ managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping
 
 <h3>The cards</h3>
 <p>
-  Each manager gets a card. Here’s the first one:
+  Each manager gets a card, &amp; there are 12 managers. Don’t panic: you are <em>not</em> going to paste in 12 cards’ worth of stuff one little piece at a time. You’ll build the first 2 cards yourself, piece by piece, so that you understand what goes into a card &amp; why. After that, you’ll paste in the other 10 cards all at once. Grand total: 11 pastes.
 </p>
-<pre><code>&lt;div class="card" data-alignment="neutral" data-type="human" data-environment="earth"&gt;
-  &lt;img src="/images/about/managers/abdul-alhazred.webp" alt="An old man glares at the screen with a crazed look" width="1024" height="1024" class="card-img-top"&gt;
-  &lt;div class="card-body"&gt;
-    &lt;h3 class="card-title"&gt;Abdul Alhazred&lt;/h3&gt;
-    &lt;p class="card-text"&gt;
-      The mad Arab who was devoured after he wrote the &lt;i&gt;Necronomicon&lt;/i&gt;
-    &lt;/p&gt;
-    &lt;p class="card-text"&gt;
-      “The secrets of perfect lawn care lie hidden… but I’ll translate them for a small fee.”
-    &lt;/p&gt;
-    &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
+<p>
+  First, make the box that will hold all of the cards. Right after the <code>&lt;noscript&gt;</code>, still inside <code>.container</code>, enter this:
+</p>
+<pre><code>&lt;div class="managers"&gt;
+&lt;/div&gt;</code></pre>
+<p>
+  Inside <code>.managers</code>, enter the following Emmet abbreviation &amp; press <code>Return</code> (macOS)/<code>Enter</code> (Windows or Linux):
+</p>
+<p>
+  <code>(.card&gt;img.card-img-top+.card-body&gt;h3.card-title+p.card-text*2+button[type=button].btn.btn-success{Select})*2</code>
+</p>
+<blockquote>
+  <p>
+    <b>NOTE</b>: Just like on the Projects page, copy &amp; paste that; don’t type it! And if Emmet doesn’t kick in, delete the <code>2</code> at the end &amp; type it again, or press <code>Ctrl+Space</code>.
+  </p>
+</blockquote>
+<p>
+  Emmet gives you 2 empty cards, each of which looks like this:
+</p>
+<pre><code>&lt;div class=&quot;card&quot;&gt;
+  &lt;img src=&quot;&quot; alt=&quot;&quot; class=&quot;card-img-top&quot;&gt;
+  &lt;div class=&quot;card-body&quot;&gt;
+    &lt;h3 class=&quot;card-title&quot;&gt;&lt;/h3&gt;
+    &lt;p class=&quot;card-text&quot;&gt;&lt;/p&gt;
+    &lt;p class=&quot;card-text&quot;&gt;&lt;/p&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn btn-success&quot;&gt;Select&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+<p>
+  Now open <a href="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/case-managers-1.txt" target="_blank" rel="noopener">case-managers-1.txt</a>. Under the <code>1</code> you’ll find 5 things for Abdul Alhazred. Copy each one into the first empty card:
+</p>
+<ol>
+  <li>The first line of code, which starts with <code>&lt;div class="card"</code>: paste it over the card’s <code>&lt;div class="card"&gt;</code></li>
+  <li>The <code>&lt;img&gt;</code>: paste it over the empty <code>&lt;img src="" alt="" class="card-img-top"&gt;</code></li>
+  <li>The name: paste it inside the <code>&lt;h3&gt;</code></li>
+  <li>The description: paste it inside the first <code>&lt;p&gt;</code></li>
+  <li>The quote: paste it inside the second <code>&lt;p&gt;</code></li>
+</ol>
+<p>
+  Why paste the first line &amp; the <code>&lt;img&gt;</code> instead of typing in the values yourself? Because one typo in those values &amp; the card won’t show up when it should, or its picture won’t appear. When you’re done, the first card should look like this:
+</p>
+<pre><code>&lt;div class=&quot;card&quot; data-alignment=&quot;neutral&quot; data-type=&quot;human&quot; data-environment=&quot;earth&quot;&gt;
+  &lt;img src=&quot;/images/about/managers/abdul-alhazred.webp&quot; alt=&quot;An old man glares at the screen with a crazed look&quot; class=&quot;card-img-top&quot;&gt;
+  &lt;div class=&quot;card-body&quot;&gt;
+    &lt;h3 class=&quot;card-title&quot;&gt;Abdul Alhazred&lt;/h3&gt;
+    &lt;p class=&quot;card-text&quot;&gt;
+      The mad Arab who was devoured after he wrote the &lt;i&gt;Necronomicon&lt;/i&gt;
+    &lt;/p&gt;
+    &lt;p class=&quot;card-text&quot;&gt;
+      “The secrets of perfect lawn care lie hidden… but I’ll translate them for a small fee.”
+    &lt;/p&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn btn-success&quot;&gt;Select&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<p>
+  Now do the same thing with the second empty card, using what’s under the <code>2</code> for the Shoggoth.
+</p>
+<blockquote>
+  <p>
+    <b>NOTE</b>: Yes, the <code>&lt;img&gt;</code>s do not have <code>width</code> or <code>height</code> attributes. Just like on the Projects page, that is on purpose, as Bootstrap will handle the dimensions of the images.
+  </p>
+</blockquote>
 <p>
   A lot of this should look familiar. <code>card</code>, <code>card-body</code>, <code>card-title</code>, &amp; <code>card-text</code> are the same classes you used in the Flexbox assignment, so the CSS you wrote back then is already working here. <code>card-img-top</code> is new: Bootstrap uses it to round the top corners of a card’s image. Your <code>.card &gt; img</code> rule already does that, so <code>card-img-top</code> doesn’t do anything for us yet, but it will once we get to Bootstrap.
 </p>
@@ -265,166 +314,8 @@ managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping
   The important part is the three <code>data-</code> attributes on <code>&lt;div class="card"&gt;</code>. They use the same names as the ones on the buttons, &amp; that’s no accident. Abdul Alhazred is <code>data-alignment="neutral"</code>, <code>data-type="human"</code>, &amp; <code>data-environment="earth"</code>. When you click the Neutral button, the JavaScript goes looking for cards whose <code>data-alignment</code> is <code>neutral</code>. The values on the buttons &amp; on the cards have to match exactly (same spelling, same lowercase letters), or the filter won’t find the card.
 </p>
 <p>
-  Here are all 12 managers. Copy them &amp; paste them right after the <code>&lt;noscript&gt;</code>, still inside <code>.container</code>. I’m giving you the whole thing because typing 12 cards wouldn’t teach you anything you don’t already know.
+  You’ve built 2 cards, so you know exactly what’s in one. There’s no need to do that 10 more times! At the bottom of <code>case-managers-1.txt</code>, under <code>3–12</code>, are the other 10 cards, all in one chunk. Copy all of it &amp; paste it right after the Shoggoth’s card, still inside <code>.managers</code>. That’s paste number 11, &amp; you’re done.
 </p>
-<pre><code>&lt;div class="managers"&gt;
-  &lt;div class="card" data-alignment="neutral" data-type="human" data-environment="earth"&gt;
-    &lt;img src="/images/about/managers/abdul-alhazred.webp" alt="An old man glares at the screen with a crazed look" width="1024" height="1024" class="card-img-top"&gt;
-    &lt;div class="card-body"&gt;
-      &lt;h3 class="card-title"&gt;Abdul Alhazred&lt;/h3&gt;
-      &lt;p class="card-text"&gt;
-        The mad Arab who was devoured after he wrote the &lt;i&gt;Necronomicon&lt;/i&gt;
-      &lt;/p&gt;
-      &lt;p class="card-text"&gt;
-        “The secrets of perfect lawn care lie hidden… but I’ll translate them for a small fee.”
-      &lt;/p&gt;
-      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class="card" data-alignment="neutral" data-type="monster" data-environment="subterranean"&gt;
-    &lt;img src="/images/about/managers/shoggoth.webp" alt="A writhing mass of tentacles, eyes, and mouths, constantly shifting in form beneath the Earth" width="1024" height="1024" class="card-img-top"&gt;
-    &lt;div class="card-body"&gt;
-      &lt;h3 class="card-title"&gt;Shoggoth&lt;/h3&gt;
-      &lt;p class="card-text"&gt;
-        A shape-shifting creature created by the Elder Things, now out of control
-      &lt;/p&gt;
-      &lt;p class="card-text"&gt;
-        “Need a landscape overhaul? We specialize in transformations.”
-      &lt;/p&gt;
-      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class="card" data-alignment="evil" data-type="deity" data-environment="aquatic"&gt;
-    &lt;img src="/images/about/managers/cthulhu.webp" alt="A towering, tentacled figure with bat-like wings, exuding cosmic dread" width="1024" height="1024" class="card-img-top"&gt;
-    &lt;div class="card-body"&gt;
-      &lt;h3 class="card-title"&gt;Cthulhu&lt;/h3&gt;
-      &lt;p class="card-text"&gt;
-        A sleeping cosmic god whose awakening brings madness, chaos, &amp; destruction
-      &lt;/p&gt;
-      &lt;p class="card-text"&gt;
-        “Neglect your lawn, and soon all will bow before the madness that grows unchecked.”
-      &lt;/p&gt;
-      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class="card" data-alignment="good" data-type="human" data-environment="earth"&gt;
-    &lt;img src="/images/about/managers/inspector-legrasse.webp" alt="A rugged detective in a trench coat, holding a strange idol with determination" width="1024" height="1024" class="card-img-top"&gt;
-    &lt;div class="card-body"&gt;
-      &lt;h3 class="card-title"&gt;Inspector Legrasse&lt;/h3&gt;
-      &lt;p class="card-text"&gt;
-        A dedicated police investigator who uncovers dark cult activities
-      &lt;/p&gt;
-      &lt;p class="card-text"&gt;
-        “Your lawn may hide secrets, but trust me — I’ll get to the root of the problem.”
-      &lt;/p&gt;
-      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class="card" data-alignment="evil" data-type="monster" data-environment="space"&gt;
-    &lt;img src="/images/about/managers/star-vampire.webp" alt="A swirling, chaotic mass of white tentacles, eyes, and a huge fanged mouth, exuding cosmic horror" width="1024" height="1024" class="card-img-top"&gt;
-    &lt;div class="card-body"&gt;
-      &lt;h3 class="card-title"&gt;Star Vampire&lt;/h3&gt;
-      &lt;p class="card-text"&gt;
-        An invisible, predatory creature with a taste for life
-      &lt;/p&gt;
-      &lt;p class="card-text"&gt;
-        “In the void of space, no one can hear your lawn scream… but I will.”
-      &lt;/p&gt;
-      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class="card" data-alignment="cosmic" data-type="deity" data-environment="space"&gt;
-    &lt;img src="/images/about/managers/yog-sothoth.webp" alt="A swirling mass of glowing spheres and tendrils, radiating cosmic knowledge and otherworldly power" width="1024" height="1024" class="card-img-top"&gt;
-    &lt;div class="card-body"&gt;
-      &lt;h3 class="card-title"&gt;Yog-Sothoth&lt;/h3&gt;
-      &lt;p class="card-text"&gt;
-        An all-knowing, uncaring entity that exists beyond time and space
-      &lt;/p&gt;
-      &lt;p class="card-text"&gt;
-        “Every blade of grass is connected to the infinite — mow wisely.”
-      &lt;/p&gt;
-      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class="card" data-alignment="evil" data-type="deity" data-environment="earth"&gt;
-    &lt;img src="/images/about/managers/nyarlathotep.webp" alt="Nyarlathotep as a skeletal pharaoh with glowing eyes, surrounded by pyramids and swirling tendrils" width="1024" height="1024" class="card-img-top"&gt;
-    &lt;div class="card-body"&gt;
-      &lt;h3 class="card-title"&gt;Nyarlathotep&lt;/h3&gt;
-      &lt;p class="card-text"&gt;
-        A godlike, shapeshifting entity disguised as an ancient Egyptian pharaoh, delighting in manipulation and chaos
-      &lt;/p&gt;
-      &lt;p class="card-text"&gt;
-        “A lawn is like a kingdom — rule it well, or I will.”
-      &lt;/p&gt;
-      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class="card" data-alignment="neutral" data-type="deity" data-environment="subterranean"&gt;
-    &lt;img src="/images/about/managers/tsathaggua.webp" alt="Tsathoggua, a cosmic toad-like entity, sits in a glowing cavern with mushrooms and totems" width="1024" height="1024" class="card-img-top"&gt;
-    &lt;div class="card-body"&gt;
-      &lt;h3 class="card-title"&gt;Tsathoggua&lt;/h3&gt;
-      &lt;p class="card-text"&gt;
-        A lazy, ancient god known for slumbering deep underground, indifferent unless disturbed
-      &lt;/p&gt;
-      &lt;p class="card-text"&gt;
-        “Let it grow wild while you take a nap.”
-      &lt;/p&gt;
-      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class="card" data-alignment="good" data-type="human" data-environment="dreams"&gt;
-    &lt;img src="/images/about/managers/randolph-carter.webp" alt="A contemplative man in Victorian attire, surrounded by cosmic symbols and dreamlike imagery" width="1024" height="1024" class="card-img-top"&gt;
-    &lt;div class="card-body"&gt;
-      &lt;h3 class="card-title"&gt;Randolph Carter&lt;/h3&gt;
-      &lt;p class="card-text"&gt;
-        An explorer who travels to strange, otherworldly realms in the Dreamlands
-      &lt;/p&gt;
-      &lt;p class="card-text"&gt;
-        “A perfect lawn is like a dream — once you enter it, who knows what horrors you’ll find.”
-      &lt;/p&gt;
-      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class="card" data-alignment="evil" data-type="human" data-environment="earth"&gt;
-    &lt;img src="/images/about/managers/king-in-yellow.webp" alt="A tattered figure shrouded in flowing yellow robes, with claws and tendrils swirling around" width="1024" height="1024" class="card-img-top"&gt;
-    &lt;div class="card-body"&gt;
-      &lt;h3 class="card-title"&gt;The King in Yellow&lt;/h3&gt;
-      &lt;p class="card-text"&gt;
-        A mysterious, human-like figure whose cursed play drives readers mad
-      &lt;/p&gt;
-      &lt;p class="card-text"&gt;
-        “Read the instructions on your fertilizer bag carefully — madness lies in over-application.”
-      &lt;/p&gt;
-      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class="card" data-alignment="evil" data-type="deity" data-environment="earth"&gt;
-    &lt;img src="/images/about/managers/shub-niggurath.webp" alt="A monstrous, tangled mass with goat-like heads, tendrils, and dark creatures surrounding it" width="1024" height="1024" class="card-img-top"&gt;
-    &lt;div class="card-body"&gt;
-      &lt;h3 class="card-title"&gt;Shub-Niggurath&lt;/h3&gt;
-      &lt;p class="card-text"&gt;
-        The Black Goat of the Woods with a Thousand Young
-      &lt;/p&gt;
-      &lt;p class="card-text"&gt;
-        “My man Bleat! Love ya dude! Maaaaaaa!”
-      &lt;/p&gt;
-      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class="card" data-alignment="neutral" data-type="human" data-environment="earth"&gt;
-    &lt;img src="/images/about/managers/herbert-west.webp" alt="A crazed looking man in a lab coat intently examines a glowing green serum with a dead body covered by a sheet behind him" width="1024" height="1024" class="card-img-top"&gt;
-    &lt;div class="card-body"&gt;
-      &lt;h3 class="card-title"&gt;Herbert West&lt;/h3&gt;
-      &lt;p class="card-text"&gt;
-        A brilliant but unhinged scientist obsessed with the reanimation of dead bodies
-      &lt;/p&gt;
-      &lt;p class="card-text"&gt;
-        “With a little care and the right serum, even the most lifeless lawn can rise again!”
-      &lt;/p&gt;
-      &lt;button type="button" class="btn btn-success"&gt;Select&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre>
 <p>
   Save &amp; look at <code>case-managers.html</code> with Live Preview. Holy mackerel! Twelve enormous pictures, stacked one on top of the other, all the way down. Time for some CSS.
 </p>
