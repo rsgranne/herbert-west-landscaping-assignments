@@ -1,7 +1,7 @@
 <!--
 main-9.css, case-managers-1.txt, about/index-1.html, about/privacy-policy-4.html, about/case-managers-1.html;
 ~4,080 words;
-managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping-assignments/main/js/managers.js
+managers.js: https://chnsa.ws/273
 -->
 <p>
   When you are finished with this assignment, text me (314-780-0489) &amp; we will go over it together. <strong>You cannot submit this assignment otherwise.</strong>
@@ -510,7 +510,7 @@ managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping
   Create a new file in <code>js</code>: <code>managers.js</code>.
 </p>
 <p>
-  Copy the code from <a href="https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping-assignments/main/js/managers.js">https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping-assignments/main/js/managers.js</a> into <code>managers.js</code> &amp; save it.
+  Copy the code from <a href="https://chnsa.ws/273" rel="nofollow">https://chnsa.ws/273</a> into <code>managers.js</code> &amp; save it.
 </p>
 <p>
   Enter <code>&lt;script src="/js/managers.js" defer&gt;&lt;/script&gt;</code> in the <code>&lt;head&gt;</code> of <code>case-managers.html</code>, right below the <code>&lt;script&gt;</code> for <code>breadcrumb.js</code>.
@@ -533,18 +533,21 @@ managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping
   You don’t need to understand every line of <code>managers.js</code>, but you should be able to follow along with what it’s doing. Open it up:
 </p>
 <ul>
-  <li>Line 4 collects every card: every <code>&lt;div&gt;</code> that’s a child of <code>.managers</code>.</li>
-  <li>Lines 67–69 find the buttons in <code>.filters</code> &amp; tell every one of them to listen for clicks. There are 3 lines because there are 3 rows of buttons.</li>
-  <li>When you click a button, line 50 reads its <code>data-</code> attribute (the Evil button says <code>evil</code>) &amp; remembers that as the choice for that row.</li>
-  <li>Lines 15–19 swap <code>btn-primary</code> &amp; <code>btn-outline-primary</code>, so the button you clicked fills in &amp; the rest of its row goes back to outlines.</li>
-  <li>Lines 28–30 read each card’s three <code>data-</code> attributes, &amp; the lines after them compare those to the three choices. All matches anything.</li>
-  <li>Line 39 removes <code>is-hidden</code> from every card that matches all three choices, &amp; line 41 adds <code>is-hidden</code> to every card that doesn’t.</li>
+  <li>Line 5 collects every card: every <code>&lt;div&gt;</code> that’s a child of <code>.managers</code>.</li>
+  <li>Lines 68–70 find the buttons in <code>.filters</code> &amp; tell every one of them to listen for clicks. There are 3 lines because there are 3 rows of buttons.</li>
+  <li>When you click a button, line 51 reads its <code>data-</code> attribute (the Evil button says <code>evil</code>) &amp; remembers that as the choice for that row.</li>
+  <li>Lines 16–20 swap <code>btn-primary</code> &amp; <code>btn-outline-primary</code>, so the button you clicked fills in &amp; the rest of its row goes back to outlines.</li>
+  <li>Lines 29–31 read each card’s three <code>data-</code> attributes, &amp; the lines after them compare those to the three choices. All matches anything.</li>
+  <li>Line 40 removes <code>is-hidden</code> from every card that matches all three choices, &amp; line 42 adds <code>is-hidden</code> to every card that doesn’t.</li>
 </ul>
 <p>
   “Hey, Scott,” you may be asking, “where’s the code that moves the cards around when some of them disappear? I looked &amp; looked &amp; I can’t find it anywhere.” That’s because there isn’t any! The JavaScript only adds &amp; removes a class. Your CSS hides any card with that class, &amp; an element with <code>display: none</code> isn’t part of the layout at all. Grid lays out whatever is left, as if the hidden cards had never existed.
 </p>
 <p>
   JavaScript decides <em>what</em> to show; Grid decides <em>where</em>. That’s the really cool part.
+</p>
+<p>
+  It wasn’t always this easy. Not that long ago, before Grid, you would have had to do all of it with JavaScript: measure how wide the window is, work out how many cards fit in a row, calculate where every card that’s left should go, &amp; then do it all over again every time someone clicks a button or resizes the window. It was complicated, it broke easily, &amp; it was a royal pain in the you-know-what.
 </p>
 
 <h3><code>auto-fit</code> vs. <code>auto-fill</code></h3>
