@@ -14,38 +14,38 @@ managers.js: https://chnsa.ws/273
   <li>
     New HTML elements
     <ul>
-      <li><code>&lt;fieldset&gt;</code>: Groups related controls together</li>
-      <li><code>&lt;legend&gt;</code>: A caption for a <code>&lt;fieldset&gt;</code></li>
-      <li><code>&lt;button&gt;</code>: A clickable button</li>
+      <li><code>&lt;fieldset&gt;</code>: Groups related form controls together, like a label &amp; some checkboxes, or a label &amp; a text field</li>
+      <li><code>&lt;legend&gt;</code>: A caption for a <code>&lt;fieldset&gt;</code>, so people know what its grouped form controls are about</li>
+      <li><code>&lt;button&gt;</code>: A clickable button (that one’s easy!)</li>
     </ul>
   </li>
   <li>
     HTML attributes
     <ul>
-      <li><code>data-*</code>: Attributes you name yourself that hold your own information. You read about them in the Attributes &amp; Values section of my <a href="https://granneman.com/downloads/web-dev/HTML-Overview-Condensed.pdf"><i>HTML Overview Condensed</i></a> slides; now you’ll finally use them.</li>
+      <li><code>data-*</code>: Attributes you name yourself that hold your own information. We covered them in the Attributes &amp; Values section of my <a href="https://granneman.com/downloads/web-dev/HTML-Overview-Condensed.pdf"><i>HTML Overview Condensed</i></a> slides; now you’ll finally use them.</li>
       <li><code>role</code>: Tells screen readers what kind of thing an element is, such as a group of related buttons</li>
-      <li><code>aria-label</code>: Gives an element a name that screen readers read aloud</li>
+      <li><code>aria-label</code>: Gives an element a name that screen readers read aloud. You used it on your <code>&lt;nav&gt;</code> elements in the Links assignment; this time you’ll use it on groups of buttons.</li>
     </ul>
   </li>
   <li>
     CSS pseudo-classes
     <ul>
       <li><code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/:first-child" style="color:#d01a19;">:first-child</a></code>: Selects an element that is the first child of its parent; it’s the opposite of <code>:last-child</code>, which you used in the JavaScript includes assignment.</li>
-      <li><code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-of-type" style="color:#d01a19;">:nth-of-type()</a></code>: Selects an element based on its position among siblings of the same type, so <code>p:nth-of-type(2)</code> selects the second <code>&lt;p&gt;</code> inside its parent.</li>
+      <li><code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-of-type" style="color:#d01a19;">:nth-of-type()</a></code>: Selects an element based on its position among siblings of the same type, so <code>p:nth-of-type(2)</code> selects the second <code>&lt;p&gt;</code> inside its parent &amp; ignores elements of any other kind inside the parent.</li>
       <li><code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/:hover" style="color:#d01a19;">:hover</a></code>: Selects an element while the mouse pointer is over it. You used it on links in the Advanced Selectors assignment; this time you’ll use it on buttons.</li>
     </ul>
   </li>
   <li>
     CSS properties
     <ul>
-      <li><code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/flex-wrap" style="color:#d01a19;">flex-wrap</a></code>: Lets flex items wrap onto a new line when they run out of room, instead of squeezing together on one line.</li>
-      <li><code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/align-self" style="color:#d01a19;">align-self</a></code>: Aligns one flex item across its flex container, overriding whatever the container says for the rest of the items.</li>
-      <li><code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/text-indent" style="color:#d01a19;">text-indent</a></code>: Indents the first line of text in a block; a negative value pulls that first line out to the left instead.</li>
-      <li><code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/cursor" style="color:#d01a19;">cursor</a></code>: Changes the mouse pointer when it’s over an element, like the pointing hand you see over links.</li>
+      <li><code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/flex-wrap" style="color:#d01a19;">flex-wrap</a></code>: Lets flex items wrap onto a new line when they run out of room, instead of squeezing together on one line. We covered it in my <a href="https://granneman.com/downloads/web-dev/CSS-Layout-Flexbox-Condensed.pdf"><i>CSS Flexbox Condensed</i></a> slides.</li>
+      <li><code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/align-self" style="color:#d01a19;">align-self</a></code>: Aligns one flex item across its flex container, overriding whatever the container says for the rest of the items. We covered it in my <a href="https://granneman.com/downloads/web-dev/CSS-Layout-Flexbox-Condensed.pdf"><i>CSS Flexbox Condensed</i></a> slides too.</li>
+      <li><code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/text-indent" style="color:#d01a19;">text-indent</a></code>: Indents the first line of text in a block; a negative value pulls that first line out to the left instead. We covered it in my <a href="https://granneman.com/downloads/web-dev/CSS-Typography-Condensed.pdf"><i>CSS Typography Condensed</i></a> slides.</li>
+      <li><code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/cursor" style="color:#d01a19;">cursor</a></code>: Changes the mouse pointer when it’s over an element, like the pointing hand you see over links. This one’s brand new!</li>
     </ul>
   </li>
   <li>
-    The difference between <code>auto-fit</code> &amp; <code>auto-fill</code>
+    The difference between <code>auto-fit</code> &amp; <code>auto-fill</code>, which we covered in my <a href="https://granneman.com/downloads/web-dev/CSS-Layout-Grid-Condensed.pdf"><i>CSS Grid Layout Condensed</i></a> slides (you used <code>auto-fit</code> in the Grid assignment)
     <ul>
       <li><code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/repeat#auto-fit" style="color:#d01a19;">auto-fit</a></code>: Used with <code>repeat()</code> to make as many columns as will fit, then collapses any empty columns, so the items that are left stretch to fill the whole row.</li>
       <li><code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/repeat#auto-fill" style="color:#d01a19;">auto-fill</a></code>: Also makes as many columns as will fit, but keeps the empty columns, so the items that are left stay the width of one column.</li>
@@ -58,16 +58,23 @@ managers.js: https://chnsa.ws/273
   Herbert West Landscaping assigns every customer a case manager: the person (or… <em>thing</em>) you call when your lawn has a problem. Customers kept asking if they could pick their own, so we’re building a Case Managers page that shows all 12 of them, each on its own card.
 </p>
 <p>
-  Twelve cards are a lot to scroll through, though. What if you only want a manager who is good? Or human? Or one who won’t drag you to the bottom of the sea? So the page also gets filters: rows of buttons that hide every card that doesn’t match what you clicked.
+  Twelve cards are a lot to scroll through, though. What if you only want a manager who is good? Or human? Or one who won’t drag you to the bottom of the sea screaming? So the page also gets <em>filters</em>: rows of buttons that hide every card that doesn’t match what you clicked.
 </p>
 <p>
   Here’s who does what on this page, &amp; it’s worth understanding before we start:
 </p>
 <ol>
-  <li><b>HTML</b> holds the information. Each card says whether its manager is good or evil, a deity or a human, &amp; where it lives.</li>
-  <li><b>JavaScript</b> listens for clicks on the buttons, compares each card to the buttons you’ve chosen, &amp; adds a class to the cards that don’t match.</li>
-  <li><b>CSS</b> hides any card with that class.</li>
-  <li><b>Grid</b> rearranges the cards that are left. Automatically. Without a single line of JavaScript telling it to.</li>
+  <li>
+    <b>HTML</b> holds the information. Each card says the following about its manager:
+    <ul>
+      <li>Alignment (good, neutral, evil, or cosmic)</li>
+      <li>Type (deity, human, or monster)</li>
+      <li>Where it lives (e.g., space, aquatic, or dreams)</li>
+    </ul>
+  </li>
+  <li><b>JavaScript</b> listens for clicks on the buttons, compares each card to the buttons you’ve chosen, &amp; adds the class <code>is-hidden</code> to the cards that don’t match. (A perfect use for JavaScript!)</li>
+  <li><b>CSS</b> hides any card with the class <code>is-hidden</code>.</li>
+  <li><b>Grid</b> rearranges the cards that are left. Automatically. Without a single line of JavaScript telling it to. Sweet!</li>
 </ol>
 <p>
   That last step is the cool part, &amp; it’s why I wanted you to see Grid &amp; JavaScript working together. As with the JavaScript includes assignment, the purpose of this assignment is not to teach you JavaScript; it’s to teach you how to <em>use</em> JavaScript, &amp; to read it well enough to know what it’s doing.
