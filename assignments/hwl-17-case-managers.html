@@ -20,9 +20,9 @@ managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping
     </ul>
   </li>
   <li>
-    New HTML attributes
+    HTML attributes
     <ul>
-      <li><code>data-*</code>: Attributes you name yourself that hold your own information</li>
+      <li><code>data-*</code>: Attributes you name yourself that hold your own information. You read about them in the Attributes &amp; Values section of my <a href="https://granneman.com/downloads/web-dev/HTML-Overview-Condensed.pdf"><i>HTML Overview Condensed</i></a> slides; now you’ll finally use them.</li>
       <li><code>role</code>: Tells screen readers what kind of thing an element is, such as a group of related buttons</li>
       <li><code>aria-label</code>: Gives an element a name that screen readers read aloud</li>
     </ul>
@@ -226,10 +226,18 @@ managers.js: https://raw.githubusercontent.com/rsgranne/herbert-west-landscaping
   A <code>&lt;fieldset&gt;</code> groups related controls together, &amp; its <code>&lt;legend&gt;</code> gives that group a caption. Screen readers announce the <code>&lt;legend&gt;</code> when someone moves into the group, so they know what all those buttons are for. You usually see <code>&lt;fieldset&gt;</code> inside a <code>&lt;form&gt;</code>, but it’s perfectly valid HTML without one, &amp; we don’t need a <code>&lt;form&gt;</code>, since these buttons don’t send anything anywhere.
 </p>
 <p>
-  <code>&lt;button&gt;</code> creates, well, a button. Always give it a <code>type</code>. Inside a <code>&lt;form&gt;</code>, a <code>&lt;button&gt;</code> without a <code>type</code> acts like <code>type="submit"</code> &amp; tries to send the form somewhere when you click it. <code>type="button"</code> means “I’m just a button; JavaScript will tell me what to do.”
+  <code>&lt;button&gt;</code> creates, well, a button. Always give it a <code>type</code>. There are only 3 possible types:
+</p>
+<ul>
+  <li><code>submit</code>: Sends a form’s information to the server</li>
+  <li><code>reset</code>: Clears every field in a form back to how it started. This is a terrible button that should never be on a production form: one slip of the mouse &amp; everything someone typed is gone. If you ever put one on a real form, I will find out, &amp; I will haunt you.</li>
+  <li><code>button</code>: Does nothing on its own</li>
+</ul>
+<p>
+  Inside a <code>&lt;form&gt;</code>, a <code>&lt;button&gt;</code> without a <code>type</code> acts like <code>type="submit"</code> &amp; tries to send the form somewhere when you click it. <code>type="button"</code> means “I’m just a button; JavaScript will tell me what to do.”
 </p>
 <p>
-  Now look at the attributes on each button: <code>data-alignment</code>, <code>data-type</code>, &amp; <code>data-environment</code>. You’ve never seen those, because I made them up! HTML lets you invent your own attributes, as long as their names start with <code>data-</code>. The browser ignores them completely: they don’t change how anything looks or works. They exist to hold information for you &amp; your JavaScript. Here, each button holds the value it stands for: the Evil button has <code>data-alignment="evil"</code>, the Space button has <code>data-environment="space"</code>, &amp; so on. Keep that in mind, because it’s going to matter in a minute.
+  Now look at the attributes on each button: <code>data-alignment</code>, <code>data-type</code>, &amp; <code>data-environment</code>. I made them up! Remember <code>data-*</code> from the Attributes &amp; Values section of my <a href="https://granneman.com/downloads/web-dev/HTML-Overview-Condensed.pdf"><i>HTML Overview Condensed</i></a> slides? HTML lets you invent your own attributes, as long as their names start with <code>data-</code>, &amp; you get to invent their values too (in the slides, <code>data-lovecraft</code> could be <code>cthulhu</code>, <code>yog-sothoth</code>, or <code>nyarlathotep</code>, because I said so). The browser ignores them completely: they don’t change how anything looks or works. They exist to hold information for you &amp; your JavaScript. Here, each button holds the value it stands for: the Evil button has <code>data-alignment="evil"</code>, the Space button has <code>data-environment="space"</code>, &amp; so on. Keep that in mind, because it’s going to matter in a minute.
 </p>
 <p>
   To a screen reader, a <code>&lt;div&gt;</code> means nothing at all. <code>role="group"</code> tells it that the buttons inside belong together, &amp; <code>aria-label</code> gives the group a name, so a screen reader announces “Alignment, group” before it reads the buttons.
