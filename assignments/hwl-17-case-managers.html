@@ -1,6 +1,6 @@
 <!--
 main-9.css, case-managers-1.txt, about/index-1.html, about/privacy-policy-4.html, about/case-managers-1.html;
-~4,080 words;
+~4,570 words;
 managers.js: https://chnsa.ws/273
 -->
 <p>
@@ -570,9 +570,36 @@ managers.js: https://chnsa.ws/273
   Both are good to know. <code>auto-fit</code> is great when the number of items never changes, like the employees in the Grid assignment. <code>auto-fill</code> is safer when items come &amp; go, like our case managers.
 </p>
 
-<h2>Add your own manager</h2>
+<h2>Hire two new managers</h2>
 <p>
-  Herbert West Landscaping is hiring. In <code>images/about/managers</code> you’ll find pictures of 10 applicants who aren’t on the page yet. So that the filters work, I’ve already decided where each one fits:
+  Herbert West Landscaping is hiring! In <code>images/about/managers</code> you’ll find pictures of 10 applicants who aren’t on the page yet. You’re going to hire 2 of them: first the Elder Thing, whom everyone hires, &amp; then one more of your choice.
+</p>
+
+<h3>New hire #1: the Elder Thing</h3>
+<p>
+  Add a card for the Elder Thing at the end of <code>.managers</code>. Copy an existing card &amp; change:
+</p>
+<ul>
+  <li>The three <code>data-</code> attributes: <code>data-alignment="neutral"</code>, <code>data-type="monster"</code>, &amp; <code>data-environment="antarctica"</code></li>
+  <li>The <code>src</code> to <code>/images/about/managers/elder-thing.webp</code>, &amp; the <code>alt</code> (look at the picture &amp; describe it)</li>
+  <li>The name in the <code>&lt;h3&gt;</code> to <code>Elder Thing</code></li>
+  <li>The one-line description</li>
+  <li>The quote, which should be about lawn care, in the Elder Thing’s voice (have fun with it!)</li>
+</ul>
+<p>
+  Now go to the filters &amp; click… wait a minute. The Elder Thing lives in Antarctica, &amp; there’s no Antarctica button! What do you do when a manager needs a value that isn’t on any button yet? Easy: add this button to the Environment row, right before All:
+</p>
+<pre><code>&lt;button type="button" class="btn btn-outline-primary" data-environment="antarctica"&gt;Antarctica&lt;/button&gt;</code></pre>
+<p>
+  You don’t have to change the JavaScript for that! It reads the value straight from whatever button you click, so it works with any value you add, as long as the button &amp; the card match exactly.
+</p>
+<p>
+  Test it: click Antarctica. The Elder Thing shows up all by itself, &amp; Grid makes room.
+</p>
+
+<h3>New hire #2: your choice</h3>
+<p>
+  Now pick one of the other 9 applicants. So that the filters work, I’ve already decided where each one fits:
 </p>
 <table style="width: 100%; margin-bottom: 1rem; border-collapse: collapse;">
   <thead>
@@ -607,48 +634,41 @@ managers.js: https://chnsa.ws/273
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>aquatic</code></td>
     </tr>
     <tr>
-      <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>elder-thing.webp</code></td>
-      <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;">Elder Thing</td>
-      <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>neutral</code></td>
-      <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>monster</code></td>
-      <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>antarctica</code></td>
-    </tr>
-    <tr style="background-color: rgba(0, 0, 0, 0.05);">
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>hastur.webp</code></td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;">Hastur</td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>evil</code></td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>deity</code></td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>space</code></td>
     </tr>
-    <tr>
+    <tr style="background-color: rgba(0, 0, 0, 0.05);">
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>rhan-tegoth.webp</code></td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;">Rhan-Tegoth</td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>evil</code></td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>deity</code></td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>subterranean</code></td>
     </tr>
-    <tr style="background-color: rgba(0, 0, 0, 0.05);">
+    <tr>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>sleeper-cultist.webp</code></td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;">Sleeper Cultist</td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>evil</code></td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>human</code></td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>earth</code></td>
     </tr>
-    <tr>
+    <tr style="background-color: rgba(0, 0, 0, 0.05);">
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>star-spawn.webp</code></td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;">Star-Spawn</td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>evil</code></td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>monster</code></td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>aquatic</code></td>
     </tr>
-    <tr style="background-color: rgba(0, 0, 0, 0.05);">
+    <tr>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>wilbur-whateley.webp</code></td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;">Wilbur Whateley</td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>evil</code></td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>human</code></td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>earth</code></td>
     </tr>
-    <tr>
+    <tr style="background-color: rgba(0, 0, 0, 0.05);">
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>yig-father-of-serpents.webp</code></td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;">Yig, Father of Serpents</td>
       <td style="padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6;"><code>neutral</code></td>
@@ -658,7 +678,7 @@ managers.js: https://chnsa.ws/273
   </tbody>
 </table>
 <p>
-  Pick one &amp; add a card for it at the end of <code>.managers</code>. Copy an existing card &amp; change:
+  Add a card for your pick at the end of <code>.managers</code>. Copy an existing card &amp; change:
 </p>
 <ul>
   <li>The three <code>data-</code> attributes, using the values in the table</li>
@@ -667,13 +687,6 @@ managers.js: https://chnsa.ws/273
   <li>The one-line description</li>
   <li>The quote, which should be about lawn care, in your manager’s voice (have fun with it!)</li>
 </ul>
-<p>
-  Did you pick the Elder Thing? Then you may have noticed that it lives in Antarctica, &amp; there’s no Antarctica button! What do you do when your manager needs a value that isn’t on any button yet? Easy: add this button to the Environment row, right before All:
-</p>
-<pre><code>&lt;button type="button" class="btn btn-outline-primary" data-environment="antarctica"&gt;Antarctica&lt;/button&gt;</code></pre>
-<p>
-  You don’t have to change the JavaScript for that! It reads the value straight from whatever button you click, so it works with any value you add, as long as the button &amp; the card match exactly.
-</p>
 <p>
   Now test it: click the buttons that match your new manager. Your manager shows up, Grid makes room, &amp; you didn’t touch a single line of JavaScript.
 </p>
