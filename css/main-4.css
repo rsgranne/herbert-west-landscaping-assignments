@@ -61,6 +61,18 @@ footer a:hover {
   text-decoration: underline;
 }
 
+.visually-hidden-focusable {
+  position: absolute;
+  left: -10000px;
+}
+
+.visually-hidden-focusable:focus {
+  top: 1rem;
+  left: 1rem;
+  padding: .5rem 1rem;
+  background-color: white;
+}
+
 figure > p {
   margin-bottom: 0;
 }
