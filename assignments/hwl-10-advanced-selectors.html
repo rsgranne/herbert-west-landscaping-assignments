@@ -3,7 +3,7 @@
 main-3.css,
 column-count, column-gap, column-rule, column-rule-color, column-rule-style, column-rule-width, column-width, text-decoration,
 complex selectors using child & descendant combinators, pseudo-classes;
-1920 words 
+1940 words 
 -->
 <p>
   When you are finished with this assignment, text me (314-780-0489) &amp; we will go over it together. <strong>You cannot submit this assignment otherwise.</strong>
@@ -61,7 +61,7 @@ complex selectors using child & descendant combinators, pseudo-classes;
   <li><code>a:active</code>, which lets you style links while you <i>click</i> on them</li>
 </ul>
 <p>
-  You don’t have to use all four. Often you can just style <code>&lt;a&gt;</code> &amp; only use a pseudo-class for something specific. But if you use more than one, the order matters: <code>:link</code>, <code>:visited</code>, <code>:hover</code>, <code>:active</code>. All four have the same specificity, so when two of them apply to the same link, the one that comes last in your CSS wins. Put <code>:visited</code> after <code>:hover</code>, for instance, &amp; links you’ve already visited will never change when you hover over them. To remember the order, think <b>LoVe HAte</b>.
+  You don’t have to use all four. Often you can just style <code>&lt;a&gt;</code> &amp; only use a pseudo-class for something specific. But if you use more than one, the order matters: <code>:link</code>, <code>:visited</code>, <code>:hover</code>, <code>:active</code>. All four have the same specificity, so when two of them apply to the same link, the one that comes last in your CSS wins. Put <code>:visited</code> after <code>:hover</code>, for instance, &amp; links you’ve already visited will never change when you hover over them. That order is <i>LVHA</i>, &amp; there are <a href="https://en.wikipedia.org/wiki/Special:Search?search=mnemonic">mnemonics</a> to help you remember it: <i>Licks very hairy arms</i> (<i>that</i> is memorable!), <i>Lazy vultures hopped awkwardly</i> (great mental image!), or the classic <i>LoVe HAte</i> (which is pretty clever, I have to say).
 </p>
 <p>
   For example, let&rsquo;s say I have a black background for my webpage &amp; I want all my links to be yellow all of the time, unless one is being clicked on, in which case I want it to become orange. This is how I would do it (please note that <strong>this is an example!</strong>):
