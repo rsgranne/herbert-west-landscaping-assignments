@@ -1,0 +1,264 @@
+<!--
+search/index-1.html, includes/footer-3.html;
+~3,170 words;
+main.js: https://chnsa.ws/276
+-->
+<p>
+  <strong>BONUS</strong>: This assignment is extra credit, so it’s not required. Skip it &amp; your grade won’t suffer. Do it &amp; your grade will go up. And you’ll learn some cool stuff along the way!
+</p>
+<p>
+  When you are finished with this assignment, text me (314-780-0489) &amp; we will go over it together. <strong>You cannot submit this assignment otherwise.</strong>
+</p>
+<p>
+  In this assignment you will learn:
+</p>
+<ul>
+  <li>How to add search to a small website using a little JavaScript &amp; a free library named MiniSearch, with no server &amp; no database</li>
+  <li>Why this only works on a small website, &amp; what big websites do instead</li>
+  <li>
+    New HTML elements
+    <ul>
+      <li><code>&lt;search&gt;</code>: Marks the part of a page that’s used for searching. It’s one of the newest elements in HTML.</li>
+      <li><code>&lt;form&gt;</code>: Holds the controls people use to send information somewhere, like a search box &amp; its button</li>
+      <li><code>&lt;label&gt;</code>: The name of a form control, which screen readers read aloud</li>
+      <li><code>&lt;input&gt;</code>: A form control people type into (or click, or pick from, depending on its <code>type</code>)</li>
+      <li><code>&lt;button&gt;</code>: A clickable button. If you did the Case Managers assignment, you already know this one.</li>
+    </ul>
+  </li>
+  <li>
+    HTML attributes
+    <ul>
+      <li><code>action</code>: Where a <code>&lt;form&gt;</code> sends what people typed</li>
+      <li><code>name</code>: The name a form control’s value is sent under</li>
+      <li><code>for</code>: Connects a <code>&lt;label&gt;</code> to the form control with the matching <code>id</code></li>
+      <li><code>required</code>: Won’t let people send the form if this form control is empty</li>
+      <li><code>role="status"</code>: Tells screen readers to read aloud any text that changes inside the element</li>
+    </ul>
+  </li>
+  <li>How JavaScript can download pages, pull the text out of them, &amp; hand that text to a library that does the hard part</li>
+</ul>
+
+<h2>Reasoning</h2>
+<p>
+  The site map you built in the Links assignment gave people one more way to find a page: look at a list of everything &amp; pick. Search gives them another: type what you want &amp; let the website find it. Somebody who wants to know how Herbert West Landscaping deals with spiders shouldn’t have to guess whether that’s under Products, Services, or Tips. (It’s Pesticides, obviously. And Herbert West Landscaping’s attitude toward spiders may surprise you.)
+</p>
+<p>
+  Big websites search using software running on a server, but our website is just HTML, CSS, &amp; JavaScript files, with no server software of our own. So we’re going to do the whole thing in the visitor’s web browser. Here’s who does what:
+</p>
+<ol>
+  <li><b>The search form</b> sends what someone typed to the search page by adding it to the end of the URL, like <code>/search/index.html?q=spiders</code>.</li>
+  <li><b>The site map</b> tells JavaScript what pages exist. Your site map links to every page on the website, which makes it the perfect list to work from.</li>
+  <li><b>JavaScript</b> downloads every page on the site map &amp; pulls out each page’s title &amp; the text inside its <code>&lt;main&gt;</code>.</li>
+  <li><b>MiniSearch</b>, a free JavaScript library, builds an <i>index</i> from all that text. It works like the index at the back of a book: instead of reading every page to find a word, you look the word up in the index &amp; it tells you which pages it’s on. MiniSearch also ranks the pages, so the best match comes first.</li>
+  <li><b>JavaScript</b> lists the pages MiniSearch found, with links to them.</li>
+</ol>
+<p>
+  As with the JavaScript includes assignment, the purpose here is not to teach you JavaScript; it’s to teach you how to <em>use</em> JavaScript, &amp; to read it well enough to know what it’s doing.
+</p>
+
+<h3>This only works on a small website!</h3>
+<p>
+  Look at step 3 again. Every time someone searches, their web browser downloads <em>every page</em> on the site map. Herbert West Landscaping has about 15 pages, &amp; the HTML for all of them together is about an eighth the size of the big garden photo on the home page (JavaScript downloads only the HTML, not the images). That takes a moment on your computer, &amp; not much longer on a phone.
+</p>
+<p>
+  Now imagine a website with 5,000 pages. Every search would download all 5,000. Visitors would stare at “Searching…” while their phones burned through their data, &amp; the server would be pounded with downloads every time anyone searched for anything. That would be a terrible idea. Don’t do it.
+</p>
+<p>
+  So here’s my rule: this method is fine for a website of up to about 50 pages. Past that, use something else. Big websites build their index ahead of time, once, whenever the website changes, &amp; visitors download only the small part of it they need. My own website, granneman.com, has hundreds of pages, so I use a program named <a href="https://pagefind.app">Pagefind</a> that does exactly that.
+</p>
+<p>
+  The really big websites do something else entirely. Some build their own search systems, running on their own servers, using software like Elasticsearch. Some hand the job to Google, which can put its search results right on your website. And some pay a company that does nothing but search, like Algolia or Coveo, which can cost a ridiculous amount of money: big companies easily pay thousands of dollars a month. For a lawn care company whose employees include a Shoggoth &amp; a herd of goats that (mostly) know how to drive riding lawnmowers, that’s a lot of fertilizer money.
+</p>
+<p>
+  For a little website like Herbert West Landscaping, though, the simple way is perfect.
+</p>
+
+<!-- search/index.html -->
+<h2 style="font-family: Monaco, Menlo, Consolas, 'Courier New', monospace !important; color: #d01a19;">search/index.html</h2>
+<h3>Create the page</h3>
+<p>
+  In the root of your project folder, create a new folder named <code>search</code>. Inside it, create a new file named <code>index.html</code> using the <code>HTML.html</code> template. Then set it up, copying from <code>products/fertilizers.html</code>:
+</p>
+<ul>
+  <li>Change the <code>&lt;title&gt;</code> to <code>Search :: Herbert West Landscaping</code></li>
+  <li>Copy the <code>&lt;script&gt;</code> element for <code>main.js</code> from the <code>&lt;head&gt;</code> &amp; paste it right below the <code>&lt;link&gt;</code></li>
+  <li>Copy everything from right after <code>&lt;body&gt;</code> through <code>&lt;/header&gt;</code> (that’s the skip link &amp; the header) &amp; paste it right after <code>&lt;body&gt;</code></li>
+  <li>Copy the <code>&lt;script&gt;</code> &amp; <code>&lt;noscript&gt;</code> for the footer &amp; paste them right before <code>&lt;/body&gt;</code></li>
+</ul>
+<p>
+  You don’t have to touch the breadcrumb: <code>main.js</code> reads the URL &amp; makes Home ➤ Search all by itself.
+</p>
+<p>
+  Between <code>&lt;/header&gt;</code> &amp; the footer’s <code>&lt;script&gt;</code>, enter this:
+</p>
+<pre><code>&lt;main id="main"&gt;
+  &lt;h1&gt;Search for it (but some things should stay buried)&lt;/h1&gt;
+
+  &lt;search&gt;
+    &lt;form action="/search/index.html"&gt;
+      &lt;label for="q"&gt;Search for&lt;/label&gt;
+      &lt;input type="search" id="q" name="q" required&gt;
+      &lt;button type="submit"&gt;Search&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/search&gt;
+
+  &lt;p id="search-status" role="status"&gt;&lt;/p&gt;
+  &lt;ol id="search-results"&gt;&lt;/ol&gt;
+
+  &lt;noscript&gt;
+    &lt;p&gt;
+      Search needs JavaScript. Try the &lt;a href="/about/site-map.html"&gt;site map&lt;/a&gt; instead.
+    &lt;/p&gt;
+  &lt;/noscript&gt;
+&lt;/main&gt;</code></pre>
+<p>
+  There’s a lot that’s new in there, so let’s go through it.
+</p>
+
+<h3>The form</h3>
+<p>
+  We haven’t done forms in this class, &amp; we’re still not really going to. Just like with JavaScript, you’re going to use a form without learning everything about forms. If you want to learn more, take a look at my <a href="https://granneman.com/downloads/web-dev/Forms.pdf"><i>Forms: Collecting Information in a Usable Way</i></a> slides (don’t forget the <a href="https://granneman.com/downloads/web-dev/Forms.txt">notes</a> too).
+</p>
+<p>
+  <code>&lt;search&gt;</code> is brand new: every major web browser has supported it only since late 2023. It doesn’t change how anything looks. Like <code>&lt;nav&gt;</code>, it tells screen readers &amp; other software what this part of the page is for, so someone using a screen reader can jump straight to it. Before <code>&lt;search&gt;</code> existed, you had to write <code>&lt;form role="search"&gt;</code> instead. You’ll still see that all over the Web, so now you know what it means.
+</p>
+<p>
+  A <code>&lt;form&gt;</code> collects what people type &amp; sends it somewhere when they press the button. <code>action</code> says where: in this case, back to this very page. The form doesn’t send anything to a server that does something with it; it just loads <code>/search/index.html</code> with the search words added to the end of the URL.
+</p>
+<p>
+  <code>&lt;input type="search"&gt;</code> is a text box made for searching. <code>name="q"</code> is the name its contents are sent under. <code>q</code> stands for <i>query</i>, the word programmers use for whatever someone is searching for. Google has used <code>q</code> forever, so we will too.
+</p>
+<p>
+  <code>required</code> keeps people from searching for nothing. Try clicking Search with the box empty &amp; your web browser will tell you to fill it in.
+</p>
+<p>
+  The <code>&lt;label&gt;</code> is the name of the text box. Its <code>for</code> attribute matches the <code>id</code> of the <code>&lt;input&gt;</code>, which connects the two. That does two things: a screen reader reads “Search for” when someone moves into the text box, &amp; clicking the words “Search for” puts the cursor in the text box. Never leave a form control without a <code>&lt;label&gt;</code>! (That’s why I didn’t use a <code>placeholder</code>, the gray text inside a text box that disappears when you start typing. A <code>placeholder</code> is not a label &amp; never takes the place of one.)
+</p>
+<p>
+  <code>&lt;button type="submit"&gt;</code> is the button that sends the form. In the Case Managers assignment you used <code>type="button"</code>, which does nothing on its own; this time you want the button to send the form, so it’s <code>type="submit"</code>.
+</p>
+
+<h3>The results</h3>
+<p>
+  The empty <code>&lt;p&gt;</code> &amp; <code>&lt;ol&gt;</code> are where JavaScript will put the results. It writes something like “Found 2 pages for ‘spiders’” into the <code>&lt;p&gt;</code>, &amp; a link to each page it found into the <code>&lt;ol&gt;</code>. Why an ordered list? Because the order matters: the best match comes first.
+</p>
+<p>
+  <code>role="status"</code> is for people using screen readers. When JavaScript changes the text inside an element with <code>role="status"</code>, the screen reader reads the new text aloud, so someone who can’t see the page still finds out how many pages matched.
+</p>
+<p>
+  Remember <code>&lt;noscript&gt;</code> from the JavaScript includes assignment? Without JavaScript, this search can’t work, so we point people to the site map instead. See? The site map is already paying for itself.
+</p>
+<p>
+  Save &amp; use Live Preview to look at <code>search/index.html</code>. Type <code>spiders</code> into the box &amp; press Search. Nothing happens on the page yet, but look at the address bar: the URL now ends with <code>?q=spiders</code>. That’s the form doing its job. Now we need some JavaScript to do the rest.
+</p>
+
+<h3>Load MiniSearch</h3>
+<p>
+  MiniSearch is a JavaScript library: a bunch of code someone else wrote &amp; shared so that the rest of us don’t have to write it ourselves. Writing good search code is <em>hard</em>. Breaking text into words, ignoring capital letters, ranking the results so the best match comes first, forgiving typos… someone has already done all of that, for free, so we’re going to use it.
+</p>
+<p>
+  In the <code>&lt;head&gt;</code> of <code>search/index.html</code>, paste this right <em>above</em> the <code>&lt;script&gt;</code> for <code>main.js</code>:
+</p>
+<pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/minisearch@7.3.0/dist/umd/index.js" integrity="sha384-uMzRu8yp+SmVVA08PHq3hURD4jIhQc1QQFICQjvRRyC30+oBdJKZYTQlLGIKCB9u" crossorigin="anonymous" defer&gt;&lt;/script&gt;</code></pre>
+<p>
+  Copy &amp; paste that; don’t type it! Here’s what it does:
+</p>
+<ul>
+  <li>MiniSearch lives on jsDelivr, a free service that hosts JavaScript libraries for anyone who wants to use them. You’ll use jsDelivr again when we get to Bootstrap.</li>
+  <li><code>minisearch@7.3.0</code> asks for one exact version of MiniSearch. If MiniSearch changes in the future, our website will keep getting the version we tested it with.</li>
+  <li><code>integrity</code> is a security check. That long string is a fingerprint of the exact file we expect. If someone ever broke into jsDelivr &amp; changed MiniSearch into something evil, the fingerprint wouldn’t match &amp; the web browser would refuse to run it. <code>crossorigin="anonymous"</code> has to be there for <code>integrity</code> to work.</li>
+  <li><code>defer</code> works just like it does on <code>main.js</code>: download now, run when the page is ready. And here’s why the order matters: scripts with <code>defer</code> run in the order they appear on the page. MiniSearch has to be loaded before <code>main.js</code> tries to use it, so its <code>&lt;script&gt;</code> goes first.</li>
+</ul>
+<p>
+  Why add MiniSearch to this page only, &amp; not to every page? Because the search page is the only page that uses it. Why make everyone looking at the Seed page download a search library they’ll never use?
+</p>
+
+<!-- main.js -->
+<h2 style="font-family: Monaco, Menlo, Consolas, 'Courier New', monospace !important; color: #d01a19;">main.js</h2>
+<p>
+  Time for the JavaScript that does the searching. It goes in <code>main.js</code>, of course, so that every page still loads just one JavaScript file of our own.
+</p>
+<p>
+  Open <code>js/main.js</code>, delete everything in it, copy the code from <a href="https://chnsa.ws/276" rel="nofollow">https://chnsa.ws/276</a> into it, &amp; save it. It’s the same <code>main.js</code> you already had, with a new section at the end: <i>4. Site search</i>. (If you skipped the Case Managers assignment, you’ll also get section 3, <i>Manager-card filters</i>. That’s fine: on pages without filter buttons, it doesn’t do anything.)
+</p>
+<p>
+  Use Live Preview to look at <code>search/index.html</code>, &amp; try these searches:
+</p>
+<ol>
+  <li><code>spiders</code>: Pesticides comes first, of course. Look at the message above the results: it says how many pages it searched, which should be 15 (or 13, if you skipped the Case Managers assignment).</li>
+  <li><code>pest</code>: You didn’t type a whole word, but MiniSearch still finds Pesticides.</li>
+  <li><code>fertlizer</code>: Spelled wrong, &amp; it still finds Fertilizers.</li>
+  <li><code>Cthulhu</code>: How many pages mention the Great Old One? Capital letters don’t matter, by the way: <code>cthulhu</code> works just as well.</li>
+  <li><code>xyzzy</code>: Nothing. Nothing at all. (If you find something, you’ve got bigger problems than search.)</li>
+</ol>
+<p>
+  Click a result to make sure it takes you to the right page. Your results might not be in exactly the same order as mine, &amp; that’s fine.
+</p>
+
+<h3>How it works</h3>
+<p>
+  You don’t need to understand every line of the Site search section of <code>main.js</code>, but you should be able to follow along with what it’s doing. Open it up &amp; start at the bottom, because that’s where it starts too:
+</p>
+<ul>
+  <li>Lines 402–404 check whether this page has an element with the <code>id</code> <code>search-results</code>. Only the search page does, so on every other page, the search code does nothing at all.</li>
+  <li>Line 342 gets the words after <code>?q=</code> in the URL. If there aren’t any, nobody has searched yet, so it stops there.</li>
+  <li>Line 355 puts those words back in the search box, so people can see what they searched for &amp; change it.</li>
+  <li>Lines 293–310 download the site map &amp; collect the URL of every link inside its <code>&lt;main&gt;</code>. Only links that start with <code>/</code> go to pages on our website, so line 299 looks for just those.</li>
+  <li>Lines 361–366 go through those URLs one at a time &amp; download each page. Lines 313–333 do the downloading: they grab the page’s <code>&lt;title&gt;</code> (minus the <code>:: Herbert West Landscaping</code> part) &amp; all the text inside its <code>&lt;main&gt;</code>. The header &amp; footer are the same on every page, so searching them would be pointless.</li>
+  <li>Lines 369–373 hand all of that to MiniSearch, which builds the index.</li>
+  <li>Lines 378–382 search the index. <code>prefix</code> lets <code>pest</code> find <code>pesticides</code>. <code>fuzzy</code> forgives small typos: <code>0.1</code> allows about one mistake for every 10 letters. <code>boost</code> makes a match in a page’s title count twice as much as a match in its text, because if the word is in the title, the page is probably about that word.</li>
+  <li>Lines 385–397 say how many pages matched &amp; build a link to each one.</li>
+</ul>
+<p>
+  Look at lines 294 &amp; 295 &amp; you’ll see something new: <code>await</code>. Downloading a page takes time, &amp; JavaScript normally doesn’t wait around for slow things; it starts them &amp; keeps going. <code>await</code> tells it, “Wait right here until this finishes, &amp; then keep going.” A function that uses <code>await</code> has to be marked <code>async</code> (short for <i>asynchronous</i>), as you can see on line 293. In the JavaScript includes assignment, <code>includeHTML</code> did the same kind of waiting with <code>.then()</code>; <code>async</code> &amp; <code>await</code> are a newer way to do it that’s a lot easier to read.
+</p>
+<p>
+  Now look at line 394: <code>link.textContent = match.title;</code>. Why <code>textContent</code> &amp; not <code>innerHTML</code>, which you saw in <code>main.js</code> when it builds the breadcrumb? <code>innerHTML</code> treats text as HTML, while <code>textContent</code> treats it as plain text. The status message on line 386 includes whatever someone typed into the search box, &amp; you must <em>never</em> turn what a stranger typed into HTML on your page. If you did, a bad guy could “search” for some sneaky HTML that runs JavaScript, put that search in a URL, &amp; trick someone else into clicking it. Then the bad guy’s JavaScript would run on <em>your</em> website. Want to see for yourself? Search for <code>&lt;b&gt;spiders&lt;/b&gt;</code>: the status message shows the tags as plain text instead of making anything bold. Safe!
+</p>
+
+<h3>See for yourself why it only works on a small website</h3>
+<p>
+  Let’s watch the downloading happen:
+</p>
+<ol>
+  <li>Open <code>search/index.html</code> in your regular web browser, not in Live Preview’s little browser inside VS Code. Copy the URL from Live Preview’s address bar &amp; paste it into your web browser.</li>
+  <li>Open your web browser’s developer tools (<code>Option+Command+I</code> on a Mac, <code>Ctrl+Shift+I</code> on Windows or Linux) &amp; click the Network tab.</li>
+  <li>Search for <code>spiders</code>.</li>
+</ol>
+<p>
+  See that list? That’s every file the web browser downloaded: the search page, the CSS, the JavaScript, MiniSearch, the site map, &amp; then every single page on the site map, one after another. Count them. Now search for something else &amp; watch it happen all over again, because every search starts from scratch.
+</p>
+<p>
+  Fifteen pages? No problem. Five thousand? Now you see why I told you to never, ever do this on a big website. I wasn’t just being dramatic. (Well, maybe a little. But I was right.)
+</p>
+
+<!-- footer.html -->
+<h2 style="font-family: Monaco, Menlo, Consolas, 'Courier New', monospace !important; color: #d01a19;">includes/footer.html</h2>
+<p>
+  People need a way to get to the search page. Open <code>includes/footer.html</code>. In the Legal section, right after the paragraph containing the Site Map link, add a new paragraph containing the word <code>Search</code>, linked to <code>/search/index.html</code>.
+</p>
+<p>
+  Save, &amp; then use Live Preview to look at a few pages: every page now has a Search link in its footer. Remember when we moved the footer into its own file in the JavaScript includes assignment? You just changed every page on the website by editing one file. That’s the payoff!
+</p>
+
+<h2>What about the site map?</h2>
+<p>
+  The search page isn’t on the site map, &amp; that’s on purpose. The site map lists the pages people come to read, &amp; nobody reads a search page. Besides, it would be pretty silly for search to download the search page &amp; then search it for <code>spiders</code>.
+</p>
+<p>
+  But the site map matters more now than ever, because search can only find what’s on it. Let’s prove that:
+</p>
+<ol>
+  <li>Search for <code>Cthulhu</code> &amp; write down which pages it finds.</li>
+  <li>Open <code>about/site-map.html</code> &amp; cut the entire <code>&lt;li&gt;</code> for one of those pages (cut it; don’t delete it, because you’re going to put it back!). Save.</li>
+  <li>Search for <code>Cthulhu</code> again. That page is gone from the results, &amp; the number of pages searched went down by 1.</li>
+  <li>Paste the <code>&lt;li&gt;</code> back where it was &amp; save. Search again to make sure the page came back.</li>
+</ol>
+<p>
+  So from now on, every time you add a page to the website, add it to the site map too. If you don’t, people looking at the site map won’t see the page, &amp; search will never find it. Two jobs, one list. Efficient!
+</p>
+<blockquote>
+  <p>
+    <b>NOTE</b>: When we build the Bootstrap navbar in class, it comes with a search box of its own, right in the header of every page. Out of the box, it doesn’t do anything. Since you did this assignment, you can make it work: add <code>action="/search/index.html"</code> to its <code>&lt;form&gt;</code> &amp; <code>name="q"</code> to its <code>&lt;input&gt;</code>. Then anyone can search from any page, &amp; land right here with their results. (Yes, that box uses a <code>placeholder</code> instead of a <code>&lt;label&gt;</code>. It gets away with it because it has an <code>aria-label</code>, which gives it a name screen readers read aloud, &amp; because a lone box next to a Search button is something everyone recognizes. A whole form full of boxes with only placeholders? Never.)
+  </p>
+</blockquote>

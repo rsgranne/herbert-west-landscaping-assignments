@@ -4,7 +4,8 @@
 // 1. HTML includes
 // 2. Breadcrumbs
 // 3. Manager-card filters
-// 4. Form validation
+// 4. Site search
+// 5. Form validation
 
 // ===================================================================
 // 1. HTML includes
@@ -274,7 +275,137 @@ setupFilterButtons('data-type', document.querySelectorAll('.filters button[data-
 setupFilterButtons('data-environment', document.querySelectorAll('.filters button[data-environment]'));
 
 // ===================================================================
-// 4. Form validation
+// 4. Site search
+// ===================================================================
+
+// Searches every page linked from the site map, using MiniSearch (https://lucaong.github.io/minisearch/).
+// The search page needs <input id="q" name="q">, <p id="search-status">, & <ol id="search-results">,
+// & it must load MiniSearch in its <head> right before main.js:
+// <script src="https://cdn.jsdelivr.net/npm/minisearch@7.3.0/dist/umd/index.js" integrity="sha384-uMzRu8yp+SmVVA08PHq3hURD4jIhQc1QQFICQjvRRyC30+oBdJKZYTQlLGIKCB9u" crossorigin="anonymous" defer></script>
+//
+// ONLY USE THIS ON A SMALL SITE! Every search downloads every page on the site map.
+// That’s fine for a few dozen pages, but it’s a terrible idea for hundreds or thousands.
+
+// The page that links to every page we want to search
+const siteMapURL = '/about/site-map.html';
+
+// Gets the address of every page linked from the <main> of the site map
+// `async` lets a function use `await`, which waits for something slow (like a download) to finish before going on
+async function getPageURLs() {
+  const response = await fetch(siteMapURL);
+  const html = await response.text();
+  const siteMap = new DOMParser().parseFromString(html, 'text/html');
+
+  // Only links that start with / go to pages on this website
+  const links = siteMap.querySelectorAll('main a[href^="/"]');
+
+  // Collect each address once, even if the site map links to it more than once
+  const urls = [];
+  links.forEach(link => {
+    const url = link.getAttribute('href');
+    if (!urls.includes(url)) {
+      urls.push(url);
+    }
+  });
+  return urls;
+}
+
+// Downloads one page & returns the parts worth searching: its <title> & the text inside its <main>
+async function getPage(url) {
+  const response = await fetch(url);
+
+  // If a page is missing, skip it instead of stopping the whole search
+  if (!response.ok) {
+    console.warn(`⚠️ Couldn’t download ${url}, so search skipped it.`);
+    return null;
+  }
+
+  const html = await response.text();
+  const page = new DOMParser().parseFromString(html, 'text/html');
+  const main = page.querySelector('main');
+
+  return {
+    id: url,
+    url: url,
+    // “Seasonal Services :: Herbert West Landscaping” becomes “Seasonal Services”
+    title: page.title.replace(' :: Herbert West Landscaping', ''),
+    text: main ? main.textContent : ''
+  };
+}
+
+// Searches for the words after ?q= in the address, like /search/index.html?q=spiders
+async function runSearch() {
+  const searchBox = document.getElementById('q');
+  const status = document.getElementById('search-status');
+  const results = document.getElementById('search-results');
+
+  // Get the words after ?q=, & stop if there aren’t any (nobody has searched yet)
+  const query = new URLSearchParams(window.location.search).get('q');
+  if (!query || query.trim() === '') {
+    return;
+  }
+
+  // Stop if MiniSearch didn’t load
+  if (typeof MiniSearch === 'undefined') {
+    status.textContent = 'Sorry, search isn’t working right now.';
+    console.error('MiniSearch didn’t load. Check the <script> for it in the <head>.');
+    return;
+  }
+
+  // Put the words back in the search box, so the visitor can see them & change them
+  searchBox.value = query;
+  status.textContent = 'Searching…';
+
+  // Download every page on the site map, one after another
+  const urls = await getPageURLs();
+  const pages = [];
+  for (const url of urls) {
+    const page = await getPage(url);
+    if (page) {
+      pages.push(page);
+    }
+  }
+
+  // Build the index: fields are what MiniSearch searches; storeFields are what it gives back with each result
+  const miniSearch = new MiniSearch({
+    fields: ['title', 'text'],
+    storeFields: ['title', 'url']
+  });
+  miniSearch.addAll(pages);
+
+  // prefix: “pest” finds “pesticides”
+  // fuzzy: “fertlizer” still finds “fertilizer” (0.1 allows 1 typo for every 10 letters, rounded)
+  // boost: a match in the title counts twice as much as a match in the text
+  const matches = miniSearch.search(query, {
+    prefix: true,
+    fuzzy: 0.1,
+    boost: { title: 2 }
+  });
+
+  // Say how many pages matched
+  const pageOrPages = matches.length === 1 ? 'page' : 'pages';
+  status.textContent = `Found ${matches.length} ${pageOrPages} for “${query}” (out of ${pages.length} pages searched).`;
+
+  // List the matching pages, best match first
+  // textContent, never innerHTML: what a visitor types must never become HTML on your page
+  matches.forEach(match => {
+    const listItem = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = match.url;
+    link.textContent = match.title;
+    listItem.appendChild(link);
+    results.appendChild(listItem);
+  });
+}
+
+// Search only on the search page, the only page with #search-results
+// (because this script is deferred, the page is ready by the time this runs)
+if (document.getElementById('search-results')) {
+  runSearch().catch(error => console.error('Search failed:', error));
+}
+
+// ===================================================================
+// 5. Form validation
 // ===================================================================
 
 // https://chnsa.ws/26g
