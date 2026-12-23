@@ -71,6 +71,29 @@
   Anything that is not inside <code>&lt;footer&gt;</code>, <code>&lt;header&gt;</code>, or <code>&lt;section&gt;</code> should be nested inside <code>&lt;main&gt;</code>. Again refer to the image above.
 </p>
 
+<h2>Skip link</h2>
+<p>
+  Landmarks like <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, &amp; <code>&lt;footer&gt;</code> let people who use screen readers jump straight to the part of the page they want. But what about people who can’t use a mouse &amp; press Tab to move from link to link instead? On our site, they have to tab through the logo, every link in the primary nav, &amp; every link in the breadcrumb before they get to the content. On every single page. Ugh.
+</p>
+<p>
+  The fix is a <i>skip link</i>: a link that’s the very first thing on the page &amp; jumps straight to <code>&lt;main&gt;</code>. Do this on every page:
+</p>
+<ol>
+  <li>Add <code>id="main"</code> to <code>&lt;main&gt;</code>, so it looks like this: <code>&lt;main id="main"&gt;</code>. An <code>id</code> is a unique name for an element. Only one element on a page can have a particular <code>id</code>. You’ll learn a lot more about <code>id</code>s in the CSS Overview slides.</li>
+  <li>Right after <code>&lt;body&gt;</code>, <em>before anything else</em>, add this:
+    <pre><code>&lt;a href="#main" class="visually-hidden-focusable"&gt;Skip to main content&lt;/a&gt;</code></pre>
+    The <code>#</code> tells the browser to jump to the element on this page with that <code>id</code>.</li>
+</ol>
+<p>
+  Before you test it, Safari users have one extra step. By default, Safari’s Tab key skips over links, so go to Safari &gt; Settings &gt; Advanced &amp; turn on <i>Press Tab to highlight each item on a webpage</i>. I always have that turned on, &amp; it’s a good idea regardless. Since you can’t count on everyone doing that (although most people with disabilities would definitely know to), you can also press Option+Tab instead of Tab.
+</p>
+<p>
+  Now save, open the page in Live Preview, &amp; press Tab once. The skip link should be the first thing that gets highlighted. Press Return (Mac) or Enter (Windows) &amp; the page jumps to <code>&lt;main&gt;</code>.
+</p>
+<p>
+  Right now everyone can see the link at the top of the page. We’ll hide it from mouse users later, once you know a little more CSS. And that odd class name? It comes from Bootstrap, the CSS framework we’ll use at the end of the semester.
+</p>
+
 <h2>Examples</h2>
 <p>
   Following are links to what various pages should now look like (note that you may not see obvious visual changes from earlier versions of these pages):
