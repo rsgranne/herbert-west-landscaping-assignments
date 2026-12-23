@@ -3,7 +3,7 @@
 main-3.css,
 column-count, column-gap, column-rule, column-rule-color, column-rule-style, column-rule-width, column-width, text-decoration,
 complex selectors using child & descendant combinators, pseudo-classes;
-1940 words 
+2110 words 
 -->
 <p>
   When you are finished with this assignment, text me (314-780-0489) &amp; we will go over it together. <strong>You cannot submit this assignment otherwise.</strong>
@@ -95,6 +95,35 @@ a:active {
 </p>
 <p>
   <img style="max-width: 30vw; height: auto; border: 1px solid black;" src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/footer-a-hover.webp" alt="A link in the footer if you are hovering over it">
+</p>
+
+<!-- skip link -->
+<h2>Hiding the skip link</h2>
+<p>
+  There’s one more pseudo-class you need to know: <code>:focus</code>, which matches an element while it has keyboard focus, which is to say, when someone has tabbed to it. We’re going to use it to hide the skip link you added in the Sectioning assignment until someone actually needs it.
+</p>
+<p>
+  Add this to <code>main.css</code>:
+</p>
+<pre><code>.visually-hidden-focusable {
+  position: absolute;
+  left: -10000px;
+}
+
+.visually-hidden-focusable:focus {
+  top: 1rem;
+  left: 1rem;
+  padding: .5rem 1rem;
+  background-color: white;
+}</code></pre>
+<p>
+  We haven’t covered <code>position</code> yet. For now, just know that <code>position: absolute</code> takes the link out of the normal flow of the page, &amp; <code>left: -10000px</code> shoves it way off the left side of the screen. Nobody can see it there, but the Tab key &amp; screen readers can still reach it. As soon as it gets focus, the second rule pulls it back onto the screen.
+</p>
+<p>
+  Why not just use <code>display: none</code>? Because that hides the link from <em>everyone</em>, keyboard users &amp; screen readers included, which defeats the whole purpose!
+</p>
+<p>
+  Press Tab on any page to test it. When we get to Bootstrap, its own <code>.visually-hidden-focusable</code> class takes over, &amp; you’ll delete these two rules.
 </p>
 
 <!-- pesticides-3.html -->
