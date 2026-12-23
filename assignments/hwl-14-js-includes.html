@@ -1,6 +1,6 @@
 <!--
 x.css, x.html;
-~3,560 words;
+~3,800 words;
 Original instructions at https://chnsa.ws/25r
 main.js: https://chnsa.ws/274
 -->
@@ -357,13 +357,24 @@ main.js: https://chnsa.ws/274
 <!-- Roll it out to every page -->
 <h3>Roll it out to every page</h3>
 <p>
-  Now use find &amp; replace to make the same changes on every other page. Click the magnifying glass in the Activity Bar on the left side of VS Code to open Search, &amp; then click the <b>›</b> to the left of the search box to open the Replace box underneath it:
+  Now you need to make the same changes on every other page. You could open every file &amp; do it all by hand, but that’s tedious &amp; error-prone. Instead, you’re going to use VS Code’s find &amp; replace, which can change every file in your website at once.
+</p>
+<p>
+  Here’s how it works. Click the magnifying glass in the Activity Bar on the left side of VS Code to open Search, &amp; then click the <b>›</b> to the left of the search box to open the Replace box underneath it:
 </p>
 <p><img style="width: 400px; max-width: 100%; height: auto; border: 1px solid black;" src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/vscode-search-view-in-activity-bar-and-sidebar.webp" alt="VS Code’s Search view, opened from the magnifying glass in the Activity Bar, with the Search box above the Replace box" width="800" height="402"></p>
 <p>
-  For each change below, paste what you’re looking for into Search &amp; what you want instead into Replace, &amp; look over the results. When you’re ready, click the Replace All button to the right of the Replace box. To leave a file out, hover over it in the results &amp; click its ✕:
+  You paste what you’re looking for into Search &amp; what you want instead into Replace. VS Code lists every match in every file underneath, with what’s there now crossed out next to what will replace it, so you can look over the results before anything changes. When you’re ready, click the Replace All button to the right of the Replace box. If you need to leave a file out, hover over it in the results &amp; click its ✕.
 </p>
+<blockquote>
+  <p>
+    <b>NOTE</b>: This screenshot comes from an older assignment, so it shows a different search than yours. Ignore what’s in the boxes &amp; the results; it’s here to show you where the buttons are &amp; what they do.
+  </p>
+</blockquote>
 <p><img style="width: 660px; max-width: 100%; height: auto; border: 1px solid black;" src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/vscode-search-view-replace-hr-2-annotated.webp" alt="VS Code’s Search view with labels: the button to the right of the Replace box replaces in all files, the button next to a file replaces in just that file, &amp; the ✕ removes that replacement" width="1729" height="1080"></p>
+<p>
+  Now that you know how it works, make these four changes, one at a time:
+</p>
 <ol>
   <li>Find <code>&lt;/head&gt;</code> &amp; replace it with <code>&lt;script src="/js/main.js" defer&gt;&lt;/script&gt;</code> followed by <code>&lt;/head&gt;</code>. Before you replace, click the ✕ next to <code>fertilizers.html</code> in the search results to leave it out, since it already has that line.</li>
   <li>Find <code>&lt;footer&gt; … &lt;/footer&gt;</code> &amp; replace it with the <code>&lt;script&gt;</code> &amp; <code>&lt;noscript&gt;</code> lines from the Footer section above. Before you replace, click the ✕ next to <code>footer.html</code> in the search results to leave it out. Otherwise you’ll replace your footer with a script that includes… your footer.</li>
