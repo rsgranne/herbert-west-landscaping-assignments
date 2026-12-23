@@ -1,3 +1,4 @@
+// https://chnsa.ws/275
 // To use, include <script src="/js/main.js" defer></script> in the <head>.
 //
 // 1. HTML includes
