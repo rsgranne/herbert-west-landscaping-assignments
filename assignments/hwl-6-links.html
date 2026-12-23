@@ -1,6 +1,7 @@
 <!-- 
 /index-6,
 /about/privacy-policy-1,
+/about/site-map-1,
 /contact/index-1,
 /products/
 * index-1,
@@ -12,7 +13,7 @@
 * landscape-maintenance-3,
 * seasonal-1,
 /tips/index-1;
-1590 words -->
+2070 words -->
 <p>
   When you are finished with this assignment, text me (314-780-0489) &amp; we will go over it together. <strong>You cannot submit this assignment otherwise.</strong>
 </p>
@@ -21,6 +22,7 @@
 </p>
 <ul>
   <li><code>/about/privacy-policy.html</code></li>
+  <li><code>/about/site-map.html</code></li>
   <li><code>/contact/index.html</code></li>
   <li><code>/products/index.html</code></li>
   <li><code>/projects/index.html</code></li>
@@ -201,6 +203,69 @@
 <p>
   Now update all the pages you’ve done so far so they link to that Privacy Policy.
 </p>
+<h3>Site Map</h3>
+<p>
+  The Legal section gets one more link: Site Map. A <i>site map</i> is a single page that links to every page on a website, arranged the same way the website is. Some people find things using a website’s navigation, some people search, &amp; some people would rather see everything in one list &amp; pick. Accessibility guidelines say a website should give people more than one way to find a page, &amp; a site map is the simplest way to do that.
+</p>
+<p>
+  Inside the <code>about</code> folder, create a new webpage using the <code>HTML.html</code> template named <code>site-map.html</code>. Copy the header &amp; footer from <code>privacy-policy.html</code>, &amp; then add this:
+</p>
+<ul>
+  <li><code>&lt;title&gt;</code>: <code>Site Map :: Herbert West Landscaping</code></li>
+  <li><code>&lt;h1&gt;</code>: <code>Every page we’re willing to admit exists</code></li>
+  <li>The breadcrumb: Home ➤ About ➤ Site Map. Just as on the Privacy Policy page, don’t link About, because there’s no About page yet.</li>
+</ul>
+<p>
+  After the <code>&lt;h1&gt;</code>, use an unordered list with nested lists inside it (remember those?) to build this outline. Every item is a link to its page, except About:
+</p>
+<ul>
+  <li>Home</li>
+  <li>
+    Services
+    <ul>
+      <li>Custom Services</li>
+      <li>Landscape Maintenance</li>
+      <li>Seasonal Services</li>
+    </ul>
+  </li>
+  <li>Projects</li>
+  <li>
+    Products
+    <ul>
+      <li>Seed</li>
+    </ul>
+  </li>
+  <li>Tips</li>
+  <li>
+    About
+    <ul>
+      <li>Privacy Policy</li>
+    </ul>
+  </li>
+  <li>Contact</li>
+</ul>
+<p>
+  The links follow the same rules as your navigation: Home uses the shortest link you possibly can, &amp; a folder name like Services links to the index page in that folder. Start each <code>href</code> with a <code>/</code> &amp; let autocomplete do the work.
+</p>
+<p>
+  Seasonal Services doesn’t exist yet, because you’ll make it below in <i>Building out the website</i>, so autocomplete won’t find it. Leave it as plain text for now &amp; come back to link it once you’ve made the page.
+</p>
+<p>
+  Notice that the site map doesn’t list itself. You’re already on it, &amp; it would be silly to link to the page you’re on (sound familiar?).
+</p>
+<p>
+  Finally, add the link to the footer of every page. In the Legal section, right after the paragraph containing the Privacy Policy link, add a new paragraph containing the words <code>Site Map</code>, linked to <code>site-map.html</code>.
+</p>
+<blockquote>
+  <p>
+    <b>NOTE</b>: The site map is never really finished. Every time we add a page to the website, you’ll add it to the site map too, &amp; I’ll remind you when.
+  </p>
+</blockquote>
+<blockquote>
+  <p>
+    <b>NOTE</b>: You’re building this site map by hand, &amp; keeping it up to date by hand, because that’s how you learn what a site map is. In the real world, most content management systems (CMSes), like Concrete or Drupal, can build a site map page for you automatically, either on their own or with an add-on. Every time someone adds a page, it appears on the site map without anyone touching it. That makes a lot of sense on a big website that several people work on, &amp; even on a small one maintained by a single person, because people forget. (I’d never forget, of course. Not me. Nope.)
+  </p>
+</blockquote>
 <h3>Social</h3>
 <p>
   You will link all of the icons listed in the footer in the Social section. To do this, simply surround each image with an <code>&lt;a&gt;</code> that contains the correct URL as the value for the <code>href</code> attribute. Since Herbert West Landscaping doesn’t really exist (What?! It doesn’t?!), just link to each company’s home page:
