@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="description" content="">
+
+    <title>Search :: Herbert West Landscaping</title>
+
+    <link rel="stylesheet" href="/css/main-9.css">
+    <script src="https://cdn.jsdelivr.net/npm/minisearch@7.3.0/dist/umd/index.js" integrity="sha384-uMzRu8yp+SmVVA08PHq3hURD4jIhQc1QQFICQjvRRyC30+oBdJKZYTQlLGIKCB9u" crossorigin="anonymous" defer></script>
+    <script src="/js/main.js" defer></script>
+  </head>
+
+  <body>
+
+    <a href="#main" class="visually-hidden-focusable">Skip to main content</a>
+
+    <header id="header">
+      <nav aria-label="primary">
+        <!-- Branding -->
+        <a href="/"><img src="/images/hwl-logo.svg" alt="Herbert West Landscaping logo" width="115" height="30"></a>
+        <!-- Main navigation -->
+        <ul>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/projects/">Projects</a></li>
+          <li><a href="/products/">Products</a></li>
+          <li><a href="/tips/">Tips</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- /js/main.js inserts the breadcrumb here -->
+    </header>
+
+    <main id="main">
+      <h1>Search for it (but some things should stay buried)</h1>
+
+      <search>
+        <form action="/search/index.html">
+          <label for="q">Search for</label>
+          <input type="search" id="q" name="q" required>
+          <button type="submit">Search</button>
+        </form>
+      </search>
+
+      <p id="search-status" role="status"></p>
+      <ol id="search-results"></ol>
+
+      <noscript>
+        <p>
+          Search needs JavaScript. Try the <a href="/about/site-map.html">site map</a> instead.
+        </p>
+      </noscript>
+    </main>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        includeHTML('/includes/footer-2.html', 'main');
+      });
+    </script>
+    <noscript>
+      <p>
+        You cannot see the footer without enabling JavaScript.
+      </p>
+    </noscript>
+
+  </body>
+
+</html>
