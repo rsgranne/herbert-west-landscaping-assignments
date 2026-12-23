@@ -3,7 +3,7 @@
 /services/seasonal-3,
 /tips/index-3;
 main-5.css;
-2,140 words 
+2,180 words 
 -->
 <p>
   When you are finished with this assignment, text me (314-780-0489) &amp; we will go over it together. <strong>You cannot submit this assignment otherwise.</strong>
@@ -188,29 +188,21 @@ main-5.css;
 <p>
   So now what? Well, we need to set the <code>margin-top</code> &amp; <code>margin-bottom</code> for <code>&lt;p&gt;</code> to <code>0</code> in our CSS. That will remove the extra space above &amp; below the text. Now we could do this:
 </p>
-<p>
 <pre><code>.pull-quote > p {
   margin-top: 0;
   margin-bottom: 0;
 }</code></pre>
+<p>
+  But there is a more efficient way to do this. We can use the <code>margin-block</code> logical shorthand property to set the <code>margin-top</code> &amp; <code>margin-bottom</code> to <code>0</code> in one declaration:
+</p>
+<pre><code>.pull-quote > p {
+  margin-block: 0;
+}</code></pre>
+<p>
+  Save &amp; look at the pull quote. The extra space above &amp; below the text is gone.
 </p>
 <p>
-  But there is a more efficient way to do this. We can use the <code>margin-block</code> logical shorthand property to set the <code>margin-top</code> &amp; <code>margin-bottom</code> to <code>0</code> in one declaration.
-</p>
-<p>
-
-</p>
-<p>
-
-</p>
-<p>
-
-</p>
-<p>
-
-</p>
-<p>
-
+  You’ll hear a lot more about logical properties like <code>margin-block</code> in the next class, when we get to the <a href="https://granneman.com/downloads/web-dev/CSS-Layout-Condensed.pdf">CSS Layout Condensed</a> slides.
 </p>
 <p>
   And that&rsquo;s it! We&rsquo;ve added a pull quote to <code>seasonal.html</code>, &amp; we&rsquo;ve styled it to our liking. For reference, check out the <a href="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/seasonal-3.pdf">finished version of <code>seasonal.html</code></a>. There was a lot to what we did, but it&rsquo;s not that difficult, &amp; these are all things you will use over &amp; over again.
