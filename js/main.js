@@ -1,4 +1,4 @@
-// https://chnsa.ws/271
+// All of this file, as a Gist: https://chnsa.ws/271
 // To use, include <script src="/js/main.js" defer></script> in the <head>.
 //
 // 1. HTML includes
@@ -11,7 +11,7 @@
 // 1. HTML includes
 // ===================================================================
 
-// https://chnsa.ws/25p
+// Just this section, as its own Gist: https://chnsa.ws/25p
 // Function to include HTML content below a specified element, ID, or class
 function includeHTML(url, targetElement = null) {
   // Fetch the external HTML file
@@ -108,7 +108,7 @@ function includeHTML(url, targetElement = null) {
 // 2. Breadcrumbs
 // ===================================================================
 
-// https://chnsa.ws/25q
+// Just this section, as its own Gist: https://chnsa.ws/25q
 // The page also needs <header id="header">, because the breadcrumb is added to the end of it.
 // On the home page, use <body class="no-breadcrumb">, because the home page shouldn’t have a breadcrumb.
 
@@ -206,6 +206,7 @@ if (!document.body.classList.contains('no-breadcrumb')) {
 // 3. Manager-card filters
 // ===================================================================
 
+// Just this section, as its own Gist: https://chnsa.ws/273
 // Select all character cards
 const characterCards = document.querySelectorAll('.managers > div');
 
@@ -408,7 +409,7 @@ if (document.getElementById('search-results')) {
 // 5. Form validation
 // ===================================================================
 
-// https://chnsa.ws/26g
+// Just this section, as its own Gist: https://chnsa.ws/26g
 // The form must be <form name="form" method="" novalidate>, with no onsubmit or onclick: this script runs validate() for you.
 // novalidate turns off the browser’s own checks, which point out only one problem at a time, so this script can list them all at once.
 function validate() {
