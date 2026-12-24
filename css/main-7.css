@@ -1,4 +1,4 @@
-@font-face {
+/* @font-face {
   font-display: swap;
   font-family: Body;
   font-style: normal;
@@ -36,12 +36,12 @@
   font-style: italic;
   font-weight: 700;
   src: url('/fonts/rokkitt-v39-latin-700italic.woff2') format('woff2');
-}
+} */
 
 html {
   font-family: "Source Sans 3", Verdana, Geneva, Tahoma, sans-serif;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  font-family: Body, sans-serif;
+  /* font-family: Body, sans-serif; */
   line-height: 1.4;
 }
 
@@ -52,7 +52,7 @@ h4,
 h5,
 h6 {
   /* font-family: "Source Serif 4", "Iowan Old Style", Constantia, Georgia, serif; */
-  font-family: Heading, serif;
+  /* font-family: Heading, serif; */
   line-height: 1.5;
 }
 
