@@ -279,6 +279,7 @@ setupFilterButtons('data-environment', document.querySelectorAll('.filters butto
 // 4. Site search
 // ===================================================================
 
+// Just this section, as its own Gist: https://chnsa.ws/277
 // Searches every page linked from the site map, using MiniSearch (https://lucaong.github.io/minisearch/).
 // The search page needs <input id="q" name="q">, <p id="search-status">, & <ol id="search-results">,
 // & it must load MiniSearch in its <head> right before main.js:
