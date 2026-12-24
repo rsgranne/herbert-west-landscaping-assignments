@@ -148,7 +148,7 @@ main-5.css;
   We have the margins all sorted out, but the text is still too close to the edges of the pull quote&rsquo;s box. Let&rsquo;s add a <code>padding</code> of <code>.5rem</code> to all four sides, which should be easy. Wait a minute — now the pull quote looks like this:
 </p>
 <p>
-  <img src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/pull-quote-padding-problem.webp" alt="Pull quote with too much padding on top & bottom" style="border: 1px solid black; width: 30%; height: auto;">
+  <img src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/pull-quote-padding-problem.webp" alt="Pull quote with too much padding on top & bottom" style="border: 1px solid black; width: 30%; height: auto;">
 </p>
 <p>
   That is <strong>way</strong> too much padding on the top &amp; bottom. But why is that there? We set the <code>padding</code> for all <i>four</i> sides to <code>.5rem</code>, so why are the top &amp; bottom so large?
@@ -160,7 +160,7 @@ main-5.css;
   If you right-clicked on the pull quote in Live Preview &amp; selected <i>Inspect</i>, you will see something like the following (if you do not, make sure you click on the Elements tab in the Inspector, then find the <code>&lt;aside class="pull-quote"&gt;</code> element &amp; click on it; in the other area, click on the <i>Computed</i> tab &amp; scroll down to see the box illustration).
 </p>
 <p>
-  <img src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/pull-quote-padding-aside.webp" alt="Browser Inspector showing the computed CSS for the pull quote" style="border: 1px solid black; width: 90%; height: auto;">
+  <img src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/pull-quote-padding-aside.webp" alt="Browser Inspector showing the computed CSS for the pull quote" style="border: 1px solid black; width: 90%; height: auto;">
 </p>
 <p>
   There is a lot going on in that image, but I want you to notice how the colors around the rendered pull quote &amp; match the colors in the box illustration: the margin is orange, the border is yellow, the padding is green, &amp; the content is blue. Also notice how the box illustration has numbers that tell you the number of pixels for the margin, border, padding, &amp; content. Those numbers match what we’ve been setting in our styles, namely:
@@ -177,7 +177,7 @@ main-5.css;
   Hmmm. Let’s take a closer look at that <code>&lt;p&gt;</code> tag inside the pull quote. In the Inspector, simply click on the <code>&lt;p&gt;</code> tag to select it, &amp; you should see the following:
 </p>
 <p>
-  <img src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/pull-quote-padding-p.webp" alt="Browser Inspector showing computed CSS for paragraph in pull quote" style="border: 1px solid black; width: 90%; height: auto;">
+  <img src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/pull-quote-padding-p.webp" alt="Browser Inspector showing computed CSS for paragraph in pull quote" style="border: 1px solid black; width: 90%; height: auto;">
 </p>
 <p>
   You will see that the <code>&lt;p&gt;</code> has a <code>margin-top</code> &amp; <code>margin-bottom</code> of <code>17.6px</code>. That’s why the pull quote has so much space above &amp; below the text! <code>17.6</code> is sure an oddly specific number, though. Normally the top & bottom margin for a paragraph is <code>16px</code>. Why is ours larger?
