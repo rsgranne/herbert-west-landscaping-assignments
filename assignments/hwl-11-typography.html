@@ -276,7 +276,7 @@ system font stack;
   <br><a href="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/projects-multi-column-3-card-text.webp"><i>See larger version of image</i></a>
 </p>
 <p>
-  Now the problem is that the multi-column rule is unnecessary &amp; looks too cluttered, given the borders around <code>.col</code>. We need to get rid of that rule. However, when we styled <code>.multi-column</code> in the previous assignment (around all the colors on <code>landscape-maintenance.html</code>), we wanted the rule there, but now we don’t. We can’t just remove <code>column-rule: 2px dotted hsl(150, 70%, 31%);</code> from <code>.multi-column</code>, since we want the rule to appear most of the time when we use that class. So what’s the solution?
+  Now the problem is that the multi-column rule is unnecessary &amp; looks too cluttered, given the borders around <code>.col</code>. We need to get rid of that rule. However, when we styled <code>.multi-column</code> in the previous assignment (around all the colors on <code>landscape-maintenance.html</code>), we wanted the rule there, but now we don’t. We can’t just remove <code>column-rule: 2px dotted hsl(147deg 63% 31%);</code> from <code>.multi-column</code>, since we want the rule to appear most of the time when we use that class. So what’s the solution?
 </p>
 <p>
   The answer is to add the <code>no-rule</code> class to <code>&lt;div class="multi-column"&gt;</code> so that it looks like this: <code>&lt;div class="multi-column no-rule"&gt;</code>.

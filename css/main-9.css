@@ -59,20 +59,20 @@ h6 {
 footer {
   background-color: yellow;
   background-color: #eee;
-  border-top: 2px solid hsl(150, 70%, 31%);
+  border-top: 2px solid hsl(147deg 63% 31%);
 }
 
 aside {
-  background-color: #1D824B;
+  background-color: hsl(147deg 63% 31%);
   color: #eee;
 }
 
 .pull-quote {
   background-color: initial;
-  color: #1D824B;
+  color: hsl(147deg 63% 31%);
 
-  border-top: .5rem solid #1D824B;
-  border-bottom: .5rem solid #1D824B;
+  border-top: .5rem solid hsl(147deg 63% 31%);
+  border-bottom: .5rem solid hsl(147deg 63% 31%);
 
   float: left;
   width: 20ch;
@@ -126,7 +126,7 @@ figcaption {
 }
 
 footer a {
-  color: hsl(150, 70%, 31%);
+  color: hsl(147deg 63% 31%);
   text-decoration: none;
 }
 
@@ -158,7 +158,7 @@ figure > p {
   column-count: 3;
   column-width: auto;
   column-gap: 40px;
-  column-rule: 2px dotted hsl(150, 70%, 31%);
+  column-rule: 2px dotted hsl(147deg 63% 31%);
   list-style-type: none;
   padding: 0;
   margin-bottom: 2rem;
@@ -343,25 +343,25 @@ body > noscript:last-of-type {
 
 .btn-primary {
   color: white;
-  background-color: hsl(216, 98%, 52%);
-  border-color: hsl(216, 98%, 52%);
+  background-color: hsl(216deg 98% 52%);
+  border-color: hsl(216deg 98% 52%);
 }
 
 .btn-outline-primary {
-  color: hsl(216, 98%, 52%);
+  color: hsl(216deg 98% 52%);
   background-color: transparent;
-  border-color: hsl(216, 98%, 52%);
+  border-color: hsl(216deg 98% 52%);
 }
 
 .btn-outline-primary:hover {
   color: white;
-  background-color: hsl(216, 98%, 52%);
+  background-color: hsl(216deg 98% 52%);
 }
 
 .btn-success {
   color: white;
-  background-color: hsl(150, 70%, 31%);
-  border-color: hsl(150, 70%, 31%);
+  background-color: hsl(147deg 63% 31%);
+  border-color: hsl(147deg 63% 31%);
 }
 
 .btn-group {

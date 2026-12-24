@@ -20,16 +20,16 @@ footer {
 }
 
 aside {
-  background-color: #1D824B;
+  background-color: hsl(147deg 63% 31%);
   color: #eee;
 }
 
 .pull-quote {
   background-color: initial;
-  color: #1D824B;
+  color: hsl(147deg 63% 31%);
 
-  border-top: .5rem solid #1D824B;
-  border-bottom: .5rem solid #1D824B;
+  border-top: .5rem solid hsl(147deg 63% 31%);
+  border-bottom: .5rem solid hsl(147deg 63% 31%);
 
   float: left;
   width: 20ch;
@@ -83,7 +83,7 @@ figcaption {
 }
 
 footer a {
-  color: hsl(150, 70%, 31%);
+  color: hsl(147deg 63% 31%);
   text-decoration: none;
 }
 
@@ -115,7 +115,7 @@ figure > p {
   column-count: 3;
   column-width: auto;
   column-gap: 40px;
-  column-rule: 2px dotted hsl(150, 70%, 31%);
+  column-rule: 2px dotted hsl(147deg 63% 31%);
   list-style-type: none;
   padding: 0;
   margin-bottom: 2rem;
