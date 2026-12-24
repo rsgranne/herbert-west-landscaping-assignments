@@ -172,7 +172,7 @@ main.js: https://chnsa.ws/274
   I could put a class on the last <code>&lt;h2&gt;</code>, but every time another <code>&lt;h2&gt;</code> was added or removed at the end, I&rsquo;d have to remove & re-apply the class, & there is no way I&rsquo;m going to do that. So how do I target not the last child but instead the last <code>&lt;h2&gt;</code> inside the <code>&lt;div&gt;</code>? With <code>:last-of-type</code>, specifically, <code>div > h2:last-of-type</code>.
 </p>
 <p>
-  If <code>div > *:last-child</code> specifies the last child element of the <code>&lt;div&gt;</code>, no matter what element that may be, then <code>div h2:last-of-type</code> targets only the last <code>&lt;h2&gt;</code> that&rsquo;s a child of <code>&lt;div&gt;</code>.
+  If <code>div > *:last-child</code> specifies the last child element of the <code>&lt;div&gt;</code>, no matter what element that may be, then <code>div > h2:last-of-type</code> targets only the last <code>&lt;h2&gt;</code> that&rsquo;s a child of <code>&lt;div&gt;</code>.
 </p>
 <p>
   In other words, <code>div > *:last-child</code> tells the browser to count every element that&rsquo;s a child of <code>&lt;div&gt;</code> &amp; then choose the last one. However, <code>div > h2:last-of-type</code> tells the rendering engine to count only the <code>&lt;h2&gt;</code>s inside the <code>&lt;div&gt;</code> &amp; then select the last one of those.
@@ -266,13 +266,13 @@ main.js: https://chnsa.ws/274
   In short, <code>li:not(:last-child)::after</code> tells the rendering engine to insert <code>\00A0➤\00A0</code> after every <code>&lt;li&gt;</code>, but <em>not</em> after the one that is the last child of its parent. To understand exactly how it means that, read on.
 </p>
 <p>
-  First let&rsquo;s look at the declaration: <code>content: "\00A0➤\00A0";</code>. <code>content</code> tells the rendering engine to insert whatever its value is. <code>00A0</code> is the Unicode number for a non-breaking space (in HTML we&rsquo;d use <code>&amp;nbsp</code>, remember?). To insert Unicode ID numbers in CSS, you preface them with a <code>\</code> (a backslash). In the middle of the value is ➤, a Unicode character identified as &ldquo;<a href="https://www.fileformat.info/info/unicode/char/27a4/index.htm" rel="nofollow">Black Right Arrowhead</a>&rdquo;. Therefore, this declaration tells the rendering engine to insert a non-breaking space, then a ➤, &amp; then a non-breaking space.
+  First let&rsquo;s look at the declaration: <code>content: "\00A0➤\00A0";</code>. <code>content</code> tells the rendering engine to insert whatever its value is. <code>00A0</code> is the Unicode number for a non-breaking space (in HTML we&rsquo;d use <code>&amp;nbsp;</code>, remember?). To insert Unicode ID numbers in CSS, you preface them with a <code>\</code> (a backslash). In the middle of the value is ➤, a Unicode character identified as &ldquo;<a href="https://www.fileformat.info/info/unicode/char/27a4/index.htm" rel="nofollow">Black Right Arrowhead</a>&rdquo;. Therefore, this declaration tells the rendering engine to insert a non-breaking space, then a ➤, &amp; then a non-breaking space.
 </p>
 <p>
   Now let&rsquo;s examine the selector.
 </p>
 <p>
-  <code>.breadcrumb li</code> is easy: select every <code>&lt;li&gt;</code> that is a descendant of a <code>&lt;breadcrumb&gt;</code>. It&rsquo;s everything after the <code>li</code> that&rsquo;s a wee bit complicated.
+  <code>.breadcrumb li</code> is easy: select every <code>&lt;li&gt;</code> that is a descendant of an element with the <code>breadcrumb</code> class. It&rsquo;s everything after the <code>li</code> that&rsquo;s a wee bit complicated.
 </p>
 <p>
   <code>::after</code> is a <em>pseudo-element</em> (you can tell by the <code>::</code> in front of it). If it simply said <code>li::after</code>, that would tell the rendering engine to insert the value of the <code>content</code> property (in this case, <code>\00A0➤\00A0</code>) after every <code>&lt;li&gt;</code>.
@@ -281,7 +281,7 @@ main.js: https://chnsa.ws/274
   Remember that our breadcrumb looks like this:
 </p>
 <p>
-  Home / Products / Fertilizers
+  HomeProductsFertilizers
 </p>
 <p>
   If the selector was simply <code>.breadcrumb li::after</code>, it would now look like this:
@@ -309,7 +309,7 @@ main.js: https://chnsa.ws/274
   Going back to <code>Home ➤ Products ➤ Fertilizers ➤</code>, we want to insert a ➤ after every <code>&lt;li&gt;</code> <em>except</em> the last child. That&rsquo;s where <code>:not(:last-child)</code> comes in.
 </p>
 <p>
-  <code>:not()</code> is another <em>pseudo-class</em> that let&rsquo;s you specify DOM objects you do <em>not</em> want to select. You specify what you do not want to target by putting that selector inside the <code>()</code> after <code>:not</code>. In other words, <code>li:not(:last-child)</code> tells the rendering element that you want to select every <code>&lt;li&gt;</code> <em>except</em> the <code>&lt;li&gt;</code> that is the last child of a parent.
+  <code>:not()</code> is another <em>pseudo-class</em> that lets you specify DOM objects you do <em>not</em> want to select. You specify what you do not want to target by putting that selector inside the <code>()</code> after <code>:not</code>. In other words, <code>li:not(:last-child)</code> tells the rendering engine that you want to select every <code>&lt;li&gt;</code> <em>except</em> the <code>&lt;li&gt;</code> that is the last child of a parent.
 </p>
 <p>
   Putting it all together, <code>li:not(:last-child)::after</code> specifies that you want to insert <code>\00A0➤\00A0</code> after every <code>&lt;li&gt;</code>, but <em>not</em> after the one that is the last child of its parent (and of course, those <code>&lt;li&gt;</code> elements have to be the descendant of an element with a class of <code>breadcrumb</code>).

@@ -26,7 +26,7 @@
   Near the bottom of the page it said “Less than 5% of our customers complain. Want to? Email us.”. We are going to change the words <code>Less than 5%</code> to <code>&lt;5%</code>.
 </p>
 <p>
-  The problem is that our change has a problematic character in it: <code>&lt;</code>. You might notice that once you put <code>&lt;</code> into Visual Studio Code, things look weird when you press Save. Why? A less-than character (<code>&lt;</code>) confuses Visual Studio Code because it thinks you&rsquo;re starting an HTML tag that doesn&rsquo;t really exist. The way to fix this problem is by changing the less-than symbol into a character reference, so don't forget to do that.
+  The problem is that our change has a problematic character in it: <code>&lt;</code>. You might notice that once you put <code>&lt;</code> into Visual Studio Code, things look weird when you press Save. Why? A less-than character (<code>&lt;</code>) confuses the browser&rsquo;s HTML parser, because it thinks you&rsquo;re starting an HTML tag that doesn&rsquo;t really exist (Visual Studio Code&rsquo;s color coding gets confused for the same reason). The way to fix this problem is by changing the less-than symbol into a character reference, so don’t forget to do that.
 </p>
 <hr>
 <p>

@@ -12,11 +12,11 @@ main-5.css;
   In this assignment you will use these CSS properties:
 </p>
 <ul>
-  <li><code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/border-bottom">border-bottom</a></code> &amp; <code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/border-top">border-top</a></code>: We&rsquo;ve previously used <code>border-left</code> to create a borders on the left of a <code>blockquote</code>. Now we will use <code>border-bottom</code> &amp; <code>border-top</code> to create borders on the bottom &amp; top of an element (this should seem kinda obvious!).</li>
+  <li><code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/border-bottom">border-bottom</a></code> &amp; <code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/border-top">border-top</a></code>: We&rsquo;ve previously used <code>border-left</code> to create a border on the left of a <code>blockquote</code>. Now we will use <code>border-bottom</code> &amp; <code>border-top</code> to create borders on the bottom &amp; top of an element (this should seem kinda obvious!).</li>
   <li><code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/float">float</a></code>: Specifies that an element should be taken from the <i>normal flow</i> (which refers to the way elements are positioned by default in the webpage based on their order in the HTML code) &amp; instead positioned to the left or right inside its container, with the rest of the content flowing around it. You can only float in one direction, either <code>left</code> or <code>right</code>, &amp; that is it.</li>
   <li><code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/font-weight">font-weight</a></code>: Specifies the weight, or boldness, of a font. The values can be either keywords (<code>normal</code>, <code>bold</code>, <code>bolder</code>, &amp; <code>lighter</code>; of these, I find <code>bolder</code> &amp; <code>lighter</code> to be pretty vague &amp; not very useful) or numeric. The numbers range from <code>100</code> to <code>900</code>, incrementing by <code>100</code> each time (so <code>100</code>, <code>200</code>, <code>300</code>, all the way up to <code>900</code>). <code>400</code> is equivalent to <code>normal</code>, which is the default weight. <code>700</code> is equivalent to <code>bold</code>. <code>100</code> is also called <code>thin</code> &amp; is very light, while <code>900</code> is also called <code>black</code> &amp; is very heavy.</li>
   <li><code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/line-height" style="color:#d01a19;">line-height</a></code>: You used this once in the Basic Typography assignment; now we’ll put it to work across the whole site. It specifies the vertical space between lines of text within a block-level element. The value should be a number without units, like <code>1.3</code>. <code>1.3</code> would mean 1.3 times the total height of the font, which is measured from the bottom descender to the top ascender.</li>
-  <li><code>margin-block</code>: You’ve learned about block boxes &amp; how they stack vertically. You have also used <code>margin-top</code> &amp; <code>margin-bottom</code> to set the margin on the top &amp; bottom of a block-level element. Top & bottom are physical directions, however, &amp; they work well with English. But in some Chinese texts, you read from right to left, so <i>the block direction is right to left</i>. Uh oh! <code>margin-top</code> &amp; <code>margin-bottom</code> won’t work for those texts. To fix that problem, we use <code>margin-block</code>, a logical shorthand property instead of a physical shorthand property. that sets the <code>margin-top</code> &amp; <code>margin-bottom</code> in one declaration. It’s a logical property because it works with the direction of the text, so it will set the <code>margin-top</code> &amp; <code>margin-bottom</code> for the top &amp; bottom of the text, regardless of the direction of the text.</li>
+  <li><code>margin-block</code>: You’ve learned about block boxes &amp; how they stack vertically. You have also used <code>margin-top</code> &amp; <code>margin-bottom</code> to set the margin on the top &amp; bottom of a block-level element. Top & bottom are physical directions, however, &amp; they work well with English. But in some Chinese texts, you read from right to left, so <i>the block direction is right to left</i>. Uh oh! <code>margin-top</code> &amp; <code>margin-bottom</code> won’t work for those texts. To fix that problem, we use <code>margin-block</code>, a logical shorthand property (instead of a physical one) that sets the <code>margin-top</code> &amp; <code>margin-bottom</code> in one declaration. It’s a logical property because it works with the direction of the text, so it will set the <code>margin-top</code> &amp; <code>margin-bottom</code> for the top &amp; bottom of the text, regardless of the direction of the text.</li>
   <li><code><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/text-transform" style="color:#d01a19;">text-transform</a></code>: Specifies capitalization of text. There are 4 values: <code>capitalize</code> (Every Word), <code>uppercase</code> (ALL CAPS), <code>lowercase</code>, &amp; <code>none</code> (do not change the current capitalization).</li>
 </ul>
 
@@ -57,17 +57,17 @@ main-5.css;
   The problem is that when we styled <code>aside</code> earlier in our CSS, we used that as our selector. Therefore, we will have to add a class to the <code>&lt;aside&gt;</code> on the <code>seasonal.html</code> page that specifically indicates that this <code>&lt;aside&gt;</code> is a pull quote. So how about a class named, uh, <code>pull-quote</code>?
 </p>
 <p>
-  Earlier we styled <code>&lt;aside&gt;</code> to have a <code>background-color</code> of <code>#1D824B</code> (a dark green) &amp; a <code>color</code> of <code>#eee</code> (off-white). We don&rsquo;t want to do that with our pull quote <code>&lt;aside&gt;</code>. Instead, we want the background of the pull quote to be the same color as the webpage, which in this case is white. Then we&rsquo;ll re-use the dark green color that is the background color of <code>&lt;aside&gt;</code> and apply it to the color of the text in our pull quote. Clever, I know!
+  Earlier we styled <code>&lt;aside&gt;</code> to have a <code>background-color</code> of <code>hsl(147deg 63% 31%)</code> (a dark green) &amp; a <code>color</code> of <code>#eee</code> (off-white). We don&rsquo;t want to do that with our pull quote <code>&lt;aside&gt;</code>. Instead, we want the background of the pull quote to be the same color as the webpage, which in this case is white. Then we&rsquo;ll re-use the dark green color that is the background color of <code>&lt;aside&gt;</code> and apply it to the color of the text in our pull quote. Clever, I know!
 </p>
 <p>
   Based on that previous paragraph, you might think that we will do this in <code>main.css</code>:
 </p>
 <pre><code>.pull-quote {
   background-color: white;
-  color: #1D824B;
+  color: hsl(147deg 63% 31%);
 }</code></pre>
 <p>
-  This would work, but what if we change the background color of the webpage to an off-white, or something else? Then our white background would stick out like a billy goat at a ballet, &amp; no one wants <em>that</em>. Instead of <code>white</code>, we&rsquo;re going to a special CSS value that works with virtually every CSS property: <code>initial</code>.
+  This would work, but what if we change the background color of the webpage to an off-white, or something else? Then our white background would stick out like a billy goat at a ballet, &amp; no one wants <em>that</em>. Instead of <code>white</code>, we&rsquo;re going to use a special CSS value that works with virtually every CSS property: <code>initial</code>.
 </p>
 <p>
   <code>initial</code> can be <em>really</em> useful. When you apply <code>initial</code> to a CSS property (e.g., <code>background-color</code>, <code>margin</code>, or even something complex like <code>animation</code>), you tell the browser&rsquo;s rendering engine to apply the initial (default) value for that property. And how can you find out what the default value would be? Use MDN!
@@ -103,7 +103,7 @@ main-5.css;
       <li><code>24px</code> &times; <code>.83</code> is <code>19.9px</code>, which, lo &amp; behold!, is the size of the top &amp; bottom margins for <code>&lt;h2&gt;</code>!</li>
     </ul>
     <p>
-      So that&rsquo;s <code>&lt;p&gt;</code> &amp; <code>&lt;h2&gt;</code>. But what about <code>&lt;blockquote&gt;</code>? Sure, the CSS defaults for <code>&lt;margin&gt;</code> are <code>0</code> on all four sides, but the Web browser defaults for blockquote are:
+      So that&rsquo;s <code>&lt;p&gt;</code> &amp; <code>&lt;h2&gt;</code>. But what about <code>&lt;blockquote&gt;</code>? Sure, the CSS defaults for <code>margin</code> are <code>0</code> on all four sides, but the Web browser defaults for blockquote are:
     </p>
     <pre><code>blockquote {
   display: block;
@@ -127,10 +127,10 @@ main-5.css;
   Let&rsquo;s specify the typeface used in <code>.pull-quote</code>. We&rsquo;ll use <code>font-family: "Iowan Old Style","Palatino Linotype", "URW Palladio L", P052, "Noto Serif", serif;</code> as our font stack. Why those particular fonts? <code>Iowan Old Style</code> is for all Apple devices, <code>Palatino Linotype</code> is for Windows, <code>URW Palladio L</code> &amp; <code>P052</code> are both for Linux, <code>Noto Serif</code> is for Android, &amp; <code>serif</code> is for everything else. This font stack focuses on Old Style serif typefaces, which, according to <a href="https://github.com/system-fonts/modern-font-stacks#old-style">Modern Font Stacks</a>, are &ldquo;characterized by diagonal stress, low contrast between thick and thin strokes, and rounded serifs, and were developed in the Renaissance period&rdquo;.
 </p>
 <p>
-  Let’s add two more declarations about the typefece. To make the pull quote stand out more, let&rsquo;s add a <code>font-weight</code> of <code>600</code> &amp; a <code>font-size</code> of <code>1.1rem</code>, which will make the pull quote a bit darker &amp; a bit larger than the body text. But wait! What if the font that gets applied to the pull quote is not available in a weight of <code>600</code>? In that case, the rendering engine will apply a weight of <code>700</code> to the pull quote, because that&rsquo;s the next available weight that is closest to <code>600</code>.
+  Let’s add two more declarations about the typeface. To make the pull quote stand out more, let&rsquo;s add a <code>font-weight</code> of <code>600</code> &amp; a <code>font-size</code> of <code>1.1rem</code>, which will make the pull quote a bit darker &amp; a bit larger than the body text. But wait! What if the font that gets applied to the pull quote is not available in a weight of <code>600</code>? In that case, the rendering engine will apply a weight of <code>700</code> to the pull quote, because that&rsquo;s the next available weight that is closest to <code>600</code>.
 </p>
 <p>
-  Now that we have overridden the styles we early set for <code>&lt;aside&gt;</code>, let&rsquo;s add more. First of all, let&rsquo;s add a nice border to the top &amp; bottom of <code>.pull-quote</code> that is <code>.5em</code> wide, solid, &amp; a color of <code>#1D824B</code>. That looks nice.
+  Now that we have overridden the styles we set earlier for <code>&lt;aside&gt;</code>, let&rsquo;s add more. First of all, let&rsquo;s add a nice border to the top &amp; bottom of <code>.pull-quote</code> that is <code>.5rem</code> wide, solid, &amp; a color of <code>hsl(147deg 63% 31%)</code>. That looks nice.
 </p>
 <p>
   Sometimes pull quotes take up the full width of its container, but that&rsquo;s not the case here. Instead, we are going to float the pull quote to the left, which is pretty common. There is one big potential gotcha, however: a floated element must have a width, or things will not go as planned. If you&rsquo;re floating an image, you don&rsquo;t need to specify that, because an image already possesses an intrinsic width. But if you&rsquo;re floating any other element, like a <code>&lt;p&gt;</code> or <code>&lt;div&gt;</code>, you definitely need to specify a <code>width</code> in your CSS.
@@ -167,14 +167,14 @@ main-5.css;
 </p>
 <ul>
   <li>The margin, from the top going clockwise, is <code>0</code>, <code>12</code> (<code>.75rem</code> — remember that <code>1rem</code> by default is <code>16px</code>), <code>8</code> (<code>.5rem</code>), <code>0</code>.</li>
-  <li>The border is <code>8px</code> (<code>.5rem</code>)on the top & bottom, & <code>0</code> on the right & left.</li>
+  <li>The border is <code>8px</code> (<code>.5rem</code>) on the top & bottom, & <code>0</code> on the right & left.</li>
   <li>The padding is <code>8px</code> (<code>.5rem</code>) on all four sides.</li>
 </ul>
 <p>
   That all looks fine, but it still doesn’t answer our question. But take a look at the blue content box in the illustration. See all that space above & below the text? Where’s that coming from?
 </p>
 <p>
-  Hmmm. Let’s take a closer look at that <code>&lt;p&gt;</code> tag inside the pull quote. In the Inspector, simple click on the <code>&lt;p&gt;</code> tag to select it, &amp; you should see the following:
+  Hmmm. Let’s take a closer look at that <code>&lt;p&gt;</code> tag inside the pull quote. In the Inspector, simply click on the <code>&lt;p&gt;</code> tag to select it, &amp; you should see the following:
 </p>
 <p>
   <img src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/pull-quote-padding-p.webp" alt="Browser Inspector showing computed CSS for paragraph in pull quote" style="border: 1px solid black; width: 90%; height: auto;">

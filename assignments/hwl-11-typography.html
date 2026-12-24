@@ -42,7 +42,7 @@ system font stack;
 </p>
 <ul>
   <li>If you use a Mac with a version of macOS since 10.11 El Capitan (which rolled out in 2015!), then you are looking at Apple’s <i>San Francisco</i> typeface in menus, the Finder, the Desktop, &amp; basically anywhere on your Mac that is part of macOS (San Francisco has also been the default on iOS since version 9, also released in 2015).</li>
-  <li>If you use a PC with a version of Windows from Vista (also available since 2007) on up to today, then you constantly see a typeface named <i>Segoe UI</i> in the user interface.</li>
+  <li>If you use a PC with a version of Windows from Vista (released in 2007) on up to today, then you constantly see a typeface named <i>Segoe UI</i> in the user interface.</li>
   <li>Most Android phones have used Roboto since 2011, when it first appeared on Android 4.0 “Ice Cream Sandwich”.</li>
 </ul>
 <p>
@@ -51,7 +51,7 @@ system font stack;
 <pre><code>system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"</code></pre>
 
 <p>
-  Remember, the browser’s rendering engine will start with the first specified font &amp; go down the list until if gets to one it supports. Let’s break that font stack down so we understand why Bootstrap chose those fonts, with each operating system listed after each font.
+  Remember, the browser’s rendering engine will start with the first specified font &amp; go down the list until it gets to one it supports. Let’s break that font stack down so we understand why Bootstrap chose those fonts, with each operating system listed after each font.
 </p>
 <ul>
   <li>
@@ -89,7 +89,7 @@ system font stack;
   </p>
 </blockquote>
 <p>
-  After changing the font stack for the <code>html</code> selector, we have now changed the font family for every bit of text on the page except the headings. Oops! To use native typefaces for the headings, we need to comment out what you had earlier for <code>h1, h2, h3</code> &amp; so on. Don’t remember how to do that? Look in the CSS Overview presentation & search for the word &ldquo;comment&rdquo;. Or, in Visual Studio Code, click anywhere in the line you want to comment, or select the lines or text you want to comment, &amp; press <code>&#8984;/</code> (Mac) or <code>Ctrl+/</code> (Windows/Linux).
+  After changing the font stack for the <code>html</code> selector, we have now changed the font family for every bit of text on the page except the headings. Oops! To use native typefaces for the headings, we need to comment out what you had earlier for <code>h1, h2, h3</code> &amp; so on. Don’t remember how to do that? Look in the CSS Overview presentation &amp; search for the word “comment”. Or, in Visual Studio Code, click anywhere in the line you want to comment, or select the lines or text you want to comment, &amp; press <code>&#8984;/</code> (Mac) or <code>Ctrl+/</code> (Windows/Linux).
 </p>
 
 <!-- /projects/index-3.html -->
@@ -272,7 +272,7 @@ system font stack;
   Now that you have the selector in place, set padding on the top &amp; bottom to <code>0</code>, & on the right &amp; left to <code>1rem</code>. To fix the distance between the lines of text, set the <code>line-height</code> to <code>1.5</code>. Save & peek at it, &amp; it should look like this:
 </p>
 <p>
-  <img style="max-width: 100%; height: auto; border: 1px solid black;" src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/projects-multi-column-3-card-text.webp" alt="An example of margin collapsing between two adjacent siblings">
+  <img style="max-width: 100%; height: auto; border: 1px solid black;" src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/projects-multi-column-3-card-text.webp" alt="The project boxes with padded text, still separated by dotted column rules">
   <br><a href="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/projects-multi-column-3-card-text.webp"><i>See larger version of image</i></a>
 </p>
 <p>
@@ -285,7 +285,7 @@ system font stack;
   Then, in <code>main.css</code>, add a compound selector named <code>.multi-column.no-rule</code>. Remember, that will match any element with both the <code>multi-column</code> class <em>and</em> the <code>no-rule</code> class. Now, to override the column rule we already have in place for <code>.multi-column</code>, put this declaration in place for our new compound selector: <code>column-rule-width: 0;</code>. Save it &amp; look at the result in your browser, which should look like this:
 </p>
 <p>
-  <img style="max-width: 100%; height: auto; border: 1px solid black;" src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/projects-multi-column-4-no-rule.webp" alt="An example of margin collapsing between two adjacent siblings">
+  <img style="max-width: 100%; height: auto; border: 1px solid black;" src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/projects-multi-column-4-no-rule.webp" alt="The project boxes with the dotted column rules gone">
   <br><a href="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/projects-multi-column-4-no-rule.webp"><i>See larger version of image</i></a>
 </p>
 <p>

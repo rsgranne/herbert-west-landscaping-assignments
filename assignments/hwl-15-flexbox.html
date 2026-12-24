@@ -134,10 +134,7 @@
   That looks better, but there is too much space between <code>.card-title</code> and <code>.card-text</code>, and too much space below <code>.card-text</code>. That shouldn’t be too hard to fix.
 </p>
 <p>
-  For <code>.card-title</code>, let’s give it a <code>margin-top</code> of <code>0</code>. Notice that there is less space now between the image & the name of each family now.
-</p>
-<p>
-  For <code>.card-body</code>, let’s give it a <code>margin-top</code> of <code>0</code>. Check it out. Looking good.
+  For <code>.card-title</code>, let’s give it a <code>margin-top</code> of <code>0</code>. Notice that there is less space now between the image & the name of each family.
 </p>
 <p>
   As for <code>.card-text</code>, we need to zero out the bottom margin. Do that, and now you should see this:
@@ -197,7 +194,7 @@
 <ul>
   <li>We want our flex items to be able to <i>shrink</i> as needed, so <code>flex-shrink: 1</code> (which is the default)</li>
   <li>We want our flex items to be able to <i>grow</i> as needed, so <code>flex-grow: 1</code> (the opposite of the default)</li>
-  <li>We want the initial size of our flex to <i>ignore the size of content</i>, so shrinking and growing can occur without content causing an issue. That means <code>flex-basis: 0</code>.</li>
+  <li>We want the initial size of our flex items to <i>ignore the size of content</i>, so shrinking and growing can occur without content causing an issue. That means <code>flex-basis: 0</code>.</li>
 </ul>
 <p>
   So add those declarations to <code>.row > section</code>. Save it and look at the results using Live Preview. Great Googly-Moogly, they’re all the same width! And the images are all the same size too!

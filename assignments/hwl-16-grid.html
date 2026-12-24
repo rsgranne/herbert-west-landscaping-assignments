@@ -96,7 +96,7 @@
   First, all of the grid items are crammed next to each other. To give them some space, we need to use the <code>gap</code> property. We could use <code>column-gap</code> &amp; <code>row-gap</code> separately, but why do that when we have the <code>gap</code> shortcut? <code>gap</code> allows us to specify 2 values after it, like <code>10px 20px</code>, which would set the space between rows and then columns, or we can just use one value, like <code>20px</code>, which would apply to both rows and columns. So let’s do that last one.
 </p>
 <p>
-  OK, that looks a lot better. However, the bottom two flex items are right against the border on top of the <code>&lt;footer&gt;</code>, so we need to put some margin under our grid container of about <code>2rem</code>.
+  OK, that looks a lot better. However, the bottom two grid items are right against the border on top of the <code>&lt;footer&gt;</code>, so we need to put some margin under our grid container of about <code>2rem</code>.
 </p>
 <p>
   Finally, there is too much space between the images &amp; <code>.card-text</code>. You might think that simply applying <code>margin-top: 0</code> to <code>.card-text</code> (which we defined in an earlier assignment) might fix the problem. It would here, but it would make <code>.card-text</code> too close on other webpages! We need to change the top margin to <code>0</code> for <code>.card-text</code>, but only if <code>.card-text</code> is a descendant of <code>.employees</code>. Set that in place, and your grid should now look something like this:
@@ -163,7 +163,7 @@
   <img style="max-width: 50%; height: auto; border: 1px solid black;" src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/grid-employees-4x1-no-bottom-margin-annotated.webp" alt="Images of 4 employees on a phone, stacked on top of each other, without a bottom margin">
 </p>
 <p>
-  We now have used grid to create a layout for phones with viewports up to 767px wide (1&times;4, or 1 column &amp; 4 rows, or each grid item stacked). We did not specify a viewport width with our original grid code, so right now that 2&times;2 grid is going to appear with any viewport 768px or larger, even if looks kind of silly (I’ll bet those employee images look ridiculously large on your laptop or desktop screen). Time to make things look better on laptops and desktops.
+  We now have used grid to create a layout for phones with viewports up to 767px wide (1&times;4, or 1 column &amp; 4 rows, or each grid item stacked). We did not specify a viewport width with our original grid code, so right now that 2&times;2 grid is going to appear with any viewport 768px or larger, even if it looks kind of silly (I’ll bet those employee images look ridiculously large on your laptop or desktop screen). Time to make things look better on laptops and desktops.
 </p>
 <p>
   At the beginning of this assignment I stated that the pixel widths for laptops and desktops range from 1200px&ndash;1399px wide, and that the layout we wanted for that viewport size was 2 rows with 3 columns. If we go ahead now and use <code>@media</code> to specify a layout for that range in viewport size, we will therefore limit our 2&times;2 grid to viewports that are between 768px and 1199px.

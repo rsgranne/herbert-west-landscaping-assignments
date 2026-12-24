@@ -6,7 +6,7 @@
   Every path to an image or video in this assignment should start with a <code>/</code> (for instance, <code>/images/hwl-logo.svg</code>). Type the <code>/</code> &amp; let VS Code autocomplete the rest. That’s called a <i>root-relative path</i>, &amp; it works on every page, no matter what folder the page is in. For more, look for <i>Root-Relative URLs</i> in the Links section of the <a href="https://granneman.com/downloads/web-dev/HTML-Overview-Condensed.pdf" target="_blank" rel="noopener">HTML Overview Condensed slides</a>.
 </p>
 <p>
-  <strong>IMPORTANT</strong>: As of this writing (March 2023), there is a <a href="https://github.com/microsoft/vscode-livepreview/issues/189">bug</a> associated with using Live Preview to view <code>&lt;video&gt;</code> in Safari; namely, if you use Live Preview to view a webpage with <code>&lt;video&gt;</code> in it, the video will not display! If you instead uploaded your webpage to a Web server in the cloud & then opened it in Safari, the video would work fine. In other words, this is more of a <a href="https://github.com/microsoft/vscode-livepreview/issues/189">problem with Live Preview</a> than with Safari. What’s the solution: use Live Preview to open the page with <code>&lt;video&gt;</code> in Safari, & then copy the address & paste it into a new tab in Firefox or a Chromium-based browser (e.g., Brave, Edge, Chrome).
+  <strong>IMPORTANT</strong>: As of December 2026, there is a <a href="https://github.com/microsoft/vscode-livepreview/issues/189">bug</a> associated with using Live Preview to view <code>&lt;video&gt;</code> in Safari; namely, if you use Live Preview to view a webpage with <code>&lt;video&gt;</code> in it, the video will not display! If you instead uploaded your webpage to a Web server in the cloud & then opened it in Safari, the video would work fine. In other words, this is more of a <a href="https://github.com/microsoft/vscode-livepreview/issues/189">problem with Live Preview</a> than with Safari. What’s the solution: use Live Preview to open the page with <code>&lt;video&gt;</code> in Safari, & then copy the address & paste it into a new tab in Firefox or a Chromium-based browser (e.g., Brave, Edge, Chrome).
 </p>
 <p>
   When you are finished with this assignment, text me (314-780-0489) &amp; we will go over it together. <strong>You cannot submit this assignment otherwise.</strong>
@@ -46,13 +46,13 @@
   Things should look like this once you have moved the <code>images</code> folder, with all the folders collapsed:
 </p>
 <p>
-  <img style="max-width: 40vw; height: auto;" src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/root-images+index+services.webp" alt="Collapsed folder structure after uploading the images folder for Herbert West Landscaping assignment 4">
+  <img style="max-width: 40vw; height: auto;" src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/root-images+index+services.webp" alt="Collapsed folder structure after uploading the images folder for Herbert West Landscaping project">
 </p>
 <p>
   This is what your folder structure should look like if you expand all the folders (I&rsquo;m pretty sure this is only possible on a Mac; sorry, Windows users):
 </p>
 <p>
-  <img style="max-width: 40vw; height: auto;" src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/root-images-expanded+index+services-cs-lm.webp" alt="Folder structure after uploading the images folder for Herbert West Landscaping assignment 4">
+  <img style="max-width: 40vw; height: auto;" src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/root-images-expanded+index+services-cs-lm.webp" alt="Folder structure after uploading the images folder for Herbert West Landscaping project">
 </p>
 <p>
   You will notice that all images are available as either SVG or WebP. <strong>Read the following carefully</strong>:
@@ -81,10 +81,10 @@
   This is what your folder structure should look like if you expand all the folders:
 </p>
 <p>
-  <img style="max-width: 40vw; height: auto;" src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/root-images-expanded+index+services-cs-lm+video-expanded.webp" alt="Folder structure after uploading the images folder for Herbert West Landscaping assignment 4">
+  <img style="max-width: 40vw; height: auto;" src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/root-images-expanded+index+services-cs-lm+video-expanded.webp" alt="Folder structure after uploading the images folder for Herbert West Landscaping project">
 </p>
 <p>
-  You will notice that the video is available in two formats: WebM &amp; MP4. When you embed those into a webpage (detailed below), you will use the <code>&lt;video&gt;</code> element with the <code>poster</code>, <code>width</code>, &amp; <code>controls</code> attributes. In addition, since you have two videos, you will reference each one using the <code>&lt;source&gt;</code> element with the <code>src</code> &amp; <code>type</code> attributes.
+  You will notice that the video is available in two formats: WebM &amp; MP4. When you embed those into a webpage (detailed below), you will use the <code>&lt;video&gt;</code> element with the <code>poster</code>, <code>width</code>, <code>height</code>, &amp; <code>controls</code> attributes. In addition, since you have two videos, you will reference each one using the <code>&lt;source&gt;</code> element with the <code>src</code> &amp; <code>type</code> attributes.
 </p>
 
 <h2>Footer on every page</h2>
@@ -112,7 +112,7 @@
   </p>
 </blockquote>
 <p>
-  When you look at the resulting webpage using Live Preview, you will find that the SVG logo for Facebook is enormous. Look at the code, &amp; you&rsquo;ll see that width &amp; height is never defined (the <code>viewBox</code> defines the dimensions of the <i>SVG viewport</i>, which causes the problem). There are a few ways we could fix this:
+  When you look at the resulting webpage using Live Preview, you will find that the SVG logo for Facebook is enormous. Look at the code, &amp; you&rsquo;ll see that width &amp; height are never defined, so the browser makes the SVG as wide as the space it&rsquo;s in. (The <code>viewBox</code> doesn&rsquo;t set the size; it only sets up the SVG&rsquo;s internal coordinate system.) There are a few ways we could fix this:
 </p>
 <ul>
   <li>Add <code>width="48" height="48"</code> to the <code>&lt;svg&gt;</code> element so that it looks like this: <code>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="48" height="48"&gt;</code> &larr; For now, do this! (Leave <code>xmlns="http://www.w3.org/2000/svg"</code> alone. A standalone SVG file needs it, but inside an HTML page it’s harmless.)</li>
@@ -126,7 +126,7 @@
 }
 </code></pre>
 <ul>
-  <li>Link to the SVG using <code>&lt;img&gt;</code> &amp; include the <code>width</code> &amp; <code>height</code> attributes, like you will do with the the other 3 logos (coming up next!)</li>
+  <li>Link to the SVG using <code>&lt;img&gt;</code> &amp; include the <code>width</code> &amp; <code>height</code> attributes, like you will do with the other 3 logos (coming up next!)</li>
 </ul>
 <p>
   When you&rsquo;re finished, the four social media icons should look like this (we&rsquo;ll take care of the little dots when we get to CSS):
@@ -184,7 +184,7 @@
 
 <h2>Services</h2>
 <p>
-  In previous assignments we created a <code>services</code> folder &amp; then created two files in that folder named <code>custom-services.html</code> & <code>landscape-maintenance.html</code>. We are now going to create another webpage in the <code>services</code> folder using the <code>HTML.html</code> template named <code>index.html</code> Yes, there will be an <code>index.html</code> in the main root folder of your project &amp; a different <code>index.html</code> inside <code>services</code> (for more on why we&rsquo;re doing this, look up <i>Default Pages</i> in the <a href="https://granneman.com/downloads/web-dev/HTML-Overview-Condensed.pdf" target="_blank" rel="noopener">HTML Overview Condensed slides</a>; we&rsquo;ll be covering it when we get to Links, which is coming right up).
+  In previous assignments we created a <code>services</code> folder &amp; then created two files in that folder named <code>custom-services.html</code> & <code>landscape-maintenance.html</code>. We are now going to create another webpage in the <code>services</code> folder using the <code>HTML.html</code> template named <code>index.html</code>. Yes, there will be an <code>index.html</code> in the main root folder of your project &amp; a different <code>index.html</code> inside <code>services</code> (for more on why we&rsquo;re doing this, look up <i>Default Pages</i> in the <a href="https://granneman.com/downloads/web-dev/HTML-Overview-Condensed.pdf" target="_blank" rel="noopener">HTML Overview Condensed slides</a>; we&rsquo;ll be covering it when we get to Links, which is coming right up).
 </p>
 <p>
   There should now be three files inside <code>services</code>, like this:
@@ -266,7 +266,7 @@
   After the <code>&lt;h1&gt;</code>, place the <code>seed.webp</code> image that’s inside <code>products</code>. The image is 2500&times;499, but we want it to display as <code>800&times;160</code>. What would a good value for <code>alt</code> be?
 </p>
 <p>
-  After the paragraph that starts &ldquo;After a good night’s sleep&rdquo; but before the heading that says “We’re taking over the world!”, you are going to insert <code>&lt;video&gt;</code>. There are two formats: WebM (the video sister to WebP’s image format) and MP4, which should be presented in that order using <code>&lt;source&gt;</code>. The <code>&lt;video&gt;</code> should be sized to <code>800&times;450</code>. The <code>poster</code> image is <code>seed-video-poster.webp</code>.
+  After the paragraph that starts &ldquo;After a good night’s sleep&rdquo; but before the heading that says “We’re taking over the world!”, you are going to insert <code>&lt;video&gt;</code>. There are two formats: WebM (the video sister to WebP’s image format) &amp; MP4, which should be presented in that order using <code>&lt;source&gt;</code>. The <code>&lt;video&gt;</code> should be sized to <code>800&times;450</code>. The <code>poster</code> image is <code>seed-video-poster.webp</code>.
 </p>
 <p>
   <strong>NOTE</strong>: If you are using Safari with Live Preview, please read my second note labeled IMPORTANT at the top of this page in order to reduce frustration & confusion.
@@ -278,5 +278,5 @@
   Above the paragraph that starts with &ldquo;We started in a small town&rdquo; insert the image named <code>seed-distribution-1956.webp</code>. It should display at <code>800&times;396</code>.
 </p>
 <p>
-  <code>&lt;main&gt;</code> goes above the <code>&lt;h1&gt;</code>, while <code>&lt;/main&gt;</code> goes right above <code>&lt;h2&gt;We’ve taking over the world!&lt;/h2&gt;</code>.
+  <code>&lt;main&gt;</code> goes above the <code>&lt;h1&gt;</code>, while <code>&lt;/main&gt;</code> goes right above <code>&lt;h2&gt;We’re taking over the world!&lt;/h2&gt;</code>.
 </p>

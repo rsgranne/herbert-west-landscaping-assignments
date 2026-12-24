@@ -46,7 +46,7 @@ complex selectors using child & descendant combinators, pseudo-classes;
   We are going to change the color of the links in the <code>&lt;footer&gt;</code>. Before we can do that, though, you need to learn about that special little element <code>&lt;a&gt;</code>, with its four <i>states</i> & associated <i>pseudo-classes</i>. <i>States</i> are the various conditions that the <code>&lt;a&gt;</code> element can be in due to a user’s interactivity with it or due to their browsing history. The four states an <code>&lt;a&gt;</code> can be in are:
 </p>
 <ul>
-  <li><i>unvisited</i>, which is how links appear before you&rsquo;ve clicked on them; be default, all browsers make unvisited links blue &amp; underlined</li>
+  <li><i>unvisited</i>, which is how links appear before you&rsquo;ve clicked on them; by default, all browsers make unvisited links blue &amp; underlined</li>
   <li><i>visited</i>, which is how links appear if you have already visited the webpage they are pointing at; by default, those links are purple &amp; underlined</li>
   <li><i>hover</i>, which occurs when your mouse hovers over the link (obviously this doesn&rsquo;t work on mobile!); by default the cursor changes into a hand</li>
   <li><i>active</i>, which occurs during the very brief moment you actually <i>click</i> on the link; by default the link becomes red &amp; you continue to see the hand cursor</li>
@@ -75,7 +75,7 @@ a:active {
 }
 </code></pre>
 <p>
-  However, we are not going to do that on our webiste, because again, that is an example.
+  However, we are not going to do that on our website, because again, that is an example.
 </p>
 <p>
   Instead, <em>this</em> is what you are going to do to all of the <code>&lt;a&gt;</code>s inside the <code>&lt;footer&gt;</code>:
@@ -148,7 +148,7 @@ a:active {
   Margin collapsing is really useful, as it helps maintain a consistent layout while removing unnecessary space between elements. For more on this concept, look for the “Margin Collapsing” section in the <i><a href="https://granneman.com/presentations/all-presentations#css-layout-the-visual-formatting-model">CSS Layout: The Visual Formatting Model</a></i> presentation.
 </p>
 <p>
-  With that explained, hopefully now you understand why, even after you set <code>margin-top: 0;</code> for the <code>figcaption</code>, there was still space left between the <code>&lt;p&gt;</code> containing the <code>&lt;img&gt;</code> &amp; <code>&lt;figcaption&gt;</code>! You need to change any <code>&lt;p&gt;</code> that is the child of a <code>&lt;figure&gt;</code> so that it&rsquo;s bottom margin is also <code>0</code>. Try that &amp; fire up Live Preview to check your work, &amp; you should be a happy camper.
+  With that explained, hopefully now you understand why, even after you set <code>margin-top: 0;</code> for the <code>figcaption</code>, there was still space left between the <code>&lt;p&gt;</code> containing the <code>&lt;img&gt;</code> &amp; <code>&lt;figcaption&gt;</code>! You need to change any <code>&lt;p&gt;</code> that is the child of a <code>&lt;figure&gt;</code> so that its bottom margin is also <code>0</code>. Try that &amp; fire up Live Preview to check your work, &amp; you should be a happy camper.
 </p>
 
 <!-- /services/landscape-maintenance-6.html -->
@@ -192,10 +192,10 @@ a:active {
   <li>Add a margin to the bottom equal to <code>2rem</code></li>
 </ul>
 <p>
-  Save that &amp; take a look via Live Preview. Hmmm. That column rule is a bit too strong, so let’s change change <code>solid</code> to <code>dotted</code>. Save &amp; take another look. I like that better. It’s not as heavy.
+  Save that &amp; take a look via Live Preview. Hmmm. That column rule is a bit too strong, so let’s change <code>solid</code> to <code>dotted</code>. Save &amp; take another look. I like that better. It’s not as heavy.
 </p>
 <p>
-  This list might’ve looked fine as a bulleted list when it was running down the page, but now that it’s in 3 columns, those bullets create a lot of visual noise on the page&thinsp;&mdash;&thinsp;and they're too close to the column rules. Let’s set <code>list-style-type: none;</code> so that the bullets go bye-bye. Take a look.
+  This list might’ve looked fine as a bulleted list when it was running down the page, but now that it’s in 3 columns, those bullets create a lot of visual noise on the page&thinsp;&mdash;&thinsp;& they’re too close to the column rules. Let’s set <code>list-style-type: none;</code> so that the bullets go bye-bye. Take a look.
 </p>
 <p>
   Now we have two problems:
