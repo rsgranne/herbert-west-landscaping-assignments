@@ -95,6 +95,7 @@ figure > p {
   column-rule: 2px dotted hsl(150, 70%, 31%);
   list-style-type: none;
   padding: 0;
+  margin-bottom: 2rem;
 }
 
 .multi-column > li {
