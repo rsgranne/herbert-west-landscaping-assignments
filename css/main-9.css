@@ -212,8 +212,7 @@ body > noscript:last-of-type {
 /* Cards */
 
 .container {
-  padding-left: .75rem;
-  padding-right: .75rem;
+  width: 100%;
   margin-bottom: 2rem;
 }
 
