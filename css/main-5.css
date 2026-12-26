@@ -32,7 +32,7 @@ aside {
   border-bottom: .5rem solid hsl(147deg 63% 31%);
 
   float: left;
-  width: 20ch;
+  max-width: 20ch;
 
   margin: 0 .75rem .5rem 0;
   padding: .5rem;
