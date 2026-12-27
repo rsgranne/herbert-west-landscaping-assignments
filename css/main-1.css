@@ -12,12 +12,10 @@ h6 {
 }
 
 footer {
-  background-color: yellow;
   background-color: #eee;
 }
 
 aside {
-  /* background-color: #D8FFEB; */
   background-color: hsl(147deg 63% 31%);
   color: #eee;
 }
