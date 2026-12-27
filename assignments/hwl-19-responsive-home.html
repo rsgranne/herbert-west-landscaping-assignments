@@ -1,3 +1,75 @@
 <p>
   We will work on this together in class during the last several weeks of our course. When we finish the Home page (<code>/index.html</code>), show it to me so I can grade your work.
 </p>
+
+<h2>Responsive Mode</h2>
+<p>
+  I’ve been telling you to just grab the right (or left) edge of your Web browser &amp; drag to get a sense of your responsive layout. That’s a great way to watch a layout change, but it’s not the most accurate representation. To get closer to what your layout will <em>really</em> look like on a tablet or phone, put your browser into <i>responsive mode</i>. I’ll cover each of the three major types of browsers.
+</p>
+
+<h3>Chromium-Based Browsers (e.g., Chrome, Brave, Edge)</h3>
+<p>
+  Open the <i>Inspector</i> (also known as <i>DevTools</i>) by right-clicking in the webpage &amp; clicking on Inspect, or by pressing <code>⌥⌘I</code> (macOS) or <code>Ctrl+Shift+I</code> (Windows). Then click on the <i>Toggle Device Toolbar</i> button in the upper left of the Inspector, shown below, or press <code>⇧⌘M</code> (macOS) or <code>Ctrl+Shift+M</code> (Windows):
+</p>
+<figure>
+  <img style="max-width: 50%; height: auto; border: 1px solid black;" src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/inspector-chromium-brave-toggle-device-toolbar-annotated.webp" alt="The Toggle Device Toolbar in the Chromium Inspector, called out">
+  <figcaption>
+    A box drawn around the Toggle Device Toolbar in the Chromium Inspector (DevTools)
+  </figcaption>
+</figure>
+<p>
+  Your webpage is now in a smaller viewport with a toolbar above it.
+</p>
+<ul>
+  <li><b>Pick a device</b>: Open the Dimensions menu &amp; try these, in this order:
+    <ol>
+      <li><i>iPhone SE</i>, a small phone. The columns on the home page are stacked. Can you still read everything? Does anything run off the edge?</li>
+      <li><i>iPhone 16 Pro Max</i>, a big phone. Everything’s still stacked, but it has more room.</li>
+      <li><i>iPad Mini</i>, a small tablet. Still stacked! Keep this one open.</li>
+    </ol>
+  </li>
+  <li><b>Rotate it</b>: With the iPad Mini still showing, click the Rotate button to go from portrait to landscape. Now the columns are side by side, because the viewport is wider than <code>992px</code>, which is Bootstrap’s <code>lg</code> breakpoint. Click it again to go back.</li>
+  <li><b>Type a width</b>: Choose Responsive from the Dimensions menu, then type a number into the first box &amp; press Return or Enter. Try <code>991</code> &amp; then <code>992</code> to see the exact spot where the layout changes.</li>
+</ul>
+<p>
+  To leave responsive mode, click the Toggle Device Toolbar button again.
+</p>
+
+<h3>Safari</h3>
+<p>
+  Go to Develop &gt; Enter Responsive Design Mode, or press <code>⌃⌘R</code>. If you don’t see the Develop menu, go to Safari &gt; Settings &gt; Advanced &amp; turn on “Show features for web developers.”
+</p>
+<ul>
+  <li><b>Pick a device</b>: Open the menu of viewport sizes above the webpage &amp; try <i>iPhone SE</i>, then <i>iPhone Pro Max</i>, then <i>iPad mini</i>.</li>
+  <li><b>Rotate it</b>: With the iPad mini still showing, click the rotate button. If you hover over it, it says “Rotate viewport.” Click it again to go back.</li>
+  <li><b>Type a width</b>: Click the width above the webpage, type <code>991</code>, &amp; press Return. Then try <code>992</code>.</li>
+</ul>
+<p>
+  To leave, go to Develop &gt; Exit Responsive Design Mode.
+</p>
+
+<h3>Firefox</h3>
+<p>
+  There are three ways to get there:
+</p>
+<ul>
+  <li>Press <code>⌥⌘M</code> (macOS) or <code>Ctrl+Shift+M</code> (Windows). This is the quickest.</li>
+  <li>Go to Tools &gt; Browser Tools &gt; Responsive Design Mode (macOS), or click the <code>☰</code> menu &amp; go to More Tools &gt; Responsive Design Mode (Windows).</li>
+  <li>Open the Inspector &amp; look at the right end of its toolbar, just before the <code>•••</code> &amp; the <code>✕</code>. You’ll see a teeny tiny phone in front of a tablet. If you hover over it, it says “Responsive Design Mode.” Click it.</li>
+</ul>
+<p>
+  Once you’re in responsive mode:
+</p>
+<ul>
+  <li><b>Pick a device</b>: Open the menu that says Responsive, at the left end of the toolbar above the webpage, &amp; try <i>iPhone SE</i>, then <i>Galaxy S25 Ultra</i>, then <i>iPad Mini</i>.</li>
+  <li><b>Rotate it</b>: With the iPad Mini still showing, click the button just to the right of the width &amp; height. If you hover over it, it says “Rotate viewport.” Click it again to go back.</li>
+  <li><b>Type a width</b>: Click the first number, type <code>991</code>, &amp; press Return or Enter. Then try <code>992</code>.</li>
+</ul>
+<p>
+  To leave, click the <code>✕</code> at the right end of that same toolbar.
+</p>
+
+<h3>Test on a Real Phone, Too</h3>
+<p>
+  Remember that responsive mode is only a simulation. Before you call a website finished, look at it on a real phone. You can’t do that with Live Preview, because its address (<code>127.0.0.1</code>) only works on your own computer. Once your website is on a server, though, you can open it on any phone, &amp; you should.
+</p>

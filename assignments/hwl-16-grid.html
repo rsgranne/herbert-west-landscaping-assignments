@@ -107,29 +107,6 @@
 <p>
   We have set up our grid, and it works, but the problem is that it is always 2&times;2, no matter how wide our browser’s viewport is. Grab the right edge of your browser and drag it to the left to make the viewport smaller. No matter how small you make it, there are still two rows &amp; two columns. Let’s fix that.
 </p>
-<!-- <blockquote>
-  <p>
-    I’ve been telling you to just grab the right (or left) edge of your Web browser and drag to get a sense of your responsive layout. While that works in a pinch, it’s not the most accurate representation. If you want to see what your layout will <em>really</em> look like on a tablet or phone, then you need to put your browser into <i>responsive mode</i>.
-  </p>
-  <p>
-    I’ll go into detail about how to get into and use responsive mode in Chromium-based browsers like Chrome and Brave first, because I know most of you use those. After that, I’ll cover the other two major browsers, Safari &amp; Firefox.
-  </p>
-  <p>
-    Open the <i>Inspector</i> (also known as <i>Chrome DevTools</i>) by right-clicking in the webpage and clicking on Inspect, or by pressing <code>⌥⌘I</code> (macOS)/<code>Ctrl+Shift+I</code> (Windows). Once the Inspector is open, click on the <i>Toggle Device Toolbar</i> button in the upper left of the Inspector window, shown below:
-  </p>
-  <figure>
-    <img style="max-width: 50%; height: auto; border: 1px solid black;" src="https://granneman.com/downloads/web-dev-assignments/herbert-west-landscaping/images/inspector-chromium-brave-toggle-device-toolbar-annotated.webp" alt="The Toggle Device Toolbar in the Chromium Inspector, called out">
-    <figcaption>
-      A box drawn around the Toggle Device Toolbar in the Chromium Inspector (DevTools)
-    </figcaption>
-  </figure>
-  <p>
-    Once you do that,
-  </p>
-  <p>
-
-  </p>
-</blockquote> -->
 <p>
   Our fix will rely on <code>@media</code>, a CSS <i>at-rule</i> (for more on at-rules, jump to the <i>Media Types &amp; Media Features</i> section in the <i><a href="https://granneman.com/downloads/web-dev/Responsive-Web-Design.pdf">Responsive Web Design</a></i> presentation). <code>@media</code> allows you to apply parts of your stylesheet if certain conditions are met. For instance, you could use <code>@media print</code> to only apply certain styles if a webpage is printed. In our case, we are going to use <code>@media</code> queries that change which styles are used depending upon the width of the viewport looking at <code>fertilizers.html</code>.
 </p>
